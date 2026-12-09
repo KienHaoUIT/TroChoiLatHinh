@@ -500,7 +500,7 @@ Lưu ý:
 
 ---
 
-## 10. Xử lý sự cố
+## 9. Xử lý sự cố
 
 **Không kết nối được SQL Server**
 - Nguyên nhân thường gặp: instance sai tên, dịch vụ chưa chạy, dùng SQL Authentication.
@@ -540,7 +540,7 @@ Lưu ý:
 
 ---
 
-## 11. Ghi chú
+## 10. Ghi chú
 
 - MVVM, `ICommand`, hiệu ứng, biểu đồ cột đều được viết tay trong đồ án; chỉ có một gói NuGet là `Microsoft.Data.SqlClient`.
 - Biểu đồ thống kê dùng `ItemsControl` + `DataTemplate` + `UniformGrid`, chiều cao cột `Border` được `Binding` theo số ván — không cần thư viện chart.
