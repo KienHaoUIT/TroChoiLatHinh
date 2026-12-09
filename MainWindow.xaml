@@ -1,0 +1,25 @@
+<Window x:Class="TroChoiLatHinh.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:view="clr-namespace:TroChoiLatHinh.View"
+        Title="Animal Memory Game"
+        Width="1120"
+        Height="850"
+        MinWidth="850"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MauNen}"
+        FontFamily="Segoe UI"
+        Foreground="{DynamicResource MauChu}">
+
+    <!-- Shell: chỉ bố trí và điều hướng 7 màn hình. -->
+    <Grid Margin="14" ClipToBounds="True">
+        <view:TrangChuView Visibility="{Binding LaManHinhTrangChu, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:TroChoiView Visibility="{Binding LaManHinhChoi, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:KetQuaView Visibility="{Binding LaManHinhKetQua, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:LichSuView Visibility="{Binding LaManHinhLichSu, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:BangXepHangView Visibility="{Binding LaManHinhBangXepHang, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:ThongKeView Visibility="{Binding LaManHinhThongKe, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:CaiDatView Visibility="{Binding LaManHinhCaiDat, Converter={StaticResource ChuyenBoolean}}"/>
+    </Grid>
+</Window>

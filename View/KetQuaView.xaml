@@ -1,0 +1,135 @@
+<UserControl x:Class="TroChoiLatHinh.View.KetQuaView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:gd="clr-namespace:TroChoiLatHinh.GiaoDien"
+             HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <Grid Style="{StaticResource HieuUngManHinh}">
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Border Background="{DynamicResource MauTrang}"
+                    BorderBrush="{DynamicResource MauVien}"
+                    BorderThickness="1"
+                    CornerRadius="24"
+                    Padding="20"
+                    MaxWidth="650"
+                    MinWidth="420"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+                <StackPanel>
+                    <TextBlock Text="🏆" Style="{StaticResource CupChienThang}"
+                               FontSize="62"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="CHÚC MỪNG BẠN!"
+                               Style="{StaticResource TieuDeLon}"
+                               HorizontalAlignment="Center"
+                               Margin="0,8,0,5"/>
+
+                    <TextBlock Text="Bạn đã tìm đủ các cặp động vật."
+                               Style="{StaticResource MoTa}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,14"/>
+
+                    <TextBlock Text="{Binding DanhGiaKetQua}"
+                               FontFamily="Segoe UI"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource MauXanh}"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,16"/>
+
+                    <Border Background="{DynamicResource MauNenPhu}"
+                            CornerRadius="16"
+                            Padding="18">
+                        <StackPanel>
+                            <TextBlock 
+                                       Style="{StaticResource TieuDeNho}"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,12">
+                    <TextBlock.Text><Binding Path="TenNguoiChoi" Mode="OneWay" StringFormat="Người chơi: {0}"/></TextBlock.Text>
+                </TextBlock>
+
+                            <TextBlock Text="{Binding TenCheDo}"
+                                       Foreground="{DynamicResource MauXanh}"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,8"/>
+
+                            <UniformGrid Columns="2" Rows="2">
+                                <Border Style="{StaticResource TheXanh}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Số lượt lật"
+                                                   Style="{StaticResource MoTa}"/>
+                                        <TextBlock Text="{Binding SoLuotLat}"
+                                                   FontSize="23"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauXanhDam}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource TheMint}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Thời gian"
+                                                   Style="{StaticResource MoTa}"/>
+                                        <TextBlock Text="{Binding ThoiGianHienThi}"
+                                                   FontSize="23"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauXanhDam}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource TheVang}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Số cặp"
+                                                   Style="{StaticResource MoTa}"/>
+                                        <TextBlock Text="{Binding SoCapDaTim}"
+                                                   FontSize="23"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauXanhDam}"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource TheHong}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="Điểm số"
+                                                   Style="{StaticResource MoTa}"/>
+                                        <TextBlock Text="{Binding DiemSo}"
+                                                   FontSize="23"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauXanhDam}"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="{Binding TomTatGoiY}" Style="{StaticResource MoTa}"
+                               TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    <TextBlock Text="{Binding ThongBaoKetQua}"
+                               Foreground="{DynamicResource MauChuPhu}"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               Margin="0,14,0,16"/>
+
+                    <Button Content="🔄  CHƠI LẠI"
+                            Command="{Binding ChoiLaiCommand}"
+                            Style="{StaticResource NutChinh}"
+                            Margin="0,0,0,9"
+                            Height="44"/>
+
+                    <Button Content="⌂  VỀ TRANG CHỦ"
+                            Command="{Binding VeTrangChuCommand}"
+                            Style="{StaticResource NutMint}"
+                            Height="42"/>
+                </StackPanel>
+            </Border>
+            </ScrollViewer>
+            <!-- Pháo giấy phủ trên màn hình kết quả, không nhận chuột. -->
+            <Viewbox Stretch="Uniform" IsHitTestVisible="False" Panel.ZIndex="10"
+                     Visibility="{Binding BatHieuUngChuyenDong, Converter={StaticResource ChuyenBoolean}}">
+                <gd:PhaoGiay/>
+            </Viewbox>
+        </Grid>
+</UserControl>
