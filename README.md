@@ -480,56 +480,7 @@ flowchart LR
 
 ---
 
-## 8. Cách viết code (tóm tắt)
-
-**1. View chỉ Binding, không giữ logic.** Nút bấm trỏ thẳng vào lệnh của ViewModel:
-
-```xml
-<Button Content="Bắt đầu"
-        Command="{Binding BatDauCommand}" />
-```
-
-**2. `ViewModelBase` chuẩn hóa thông báo thay đổi.** Chỉ cần `SetProperty` là giao diện tự cập nhật:
-
-```csharp
-public string TenNguoiChoi
-{
-    get => _tenNguoiChoi;
-    set
-    {
-        if (SetProperty(ref _tenNguoiChoi, value))
-            BatDauCommand.CapNhatTrangThai();
-    }
-}
-```
-
-**3. Lệnh bất đồng bộ có sẵn "phanh".** `LenhBatDongBo` nhận một `Func<object?, Task>`, một hàm báo lỗi và điều kiện chạy; cờ `_dangChay` chặn bấm lặp, `try/catch` bắt mọi ngoại lỗi:
-
-```csharp
-XemLichSuCommand = new LenhBatDongBo(
-    _ => XemLichSuAsync(),
-    BaoLoiLenh,
-    _ => !DangTaiLichSu && !DangLuuKetQua);
-```
-
-**4. SQL tham số hóa + `async/await`.** Không nối chuỗi, không `.Result`, dùng `SqlDbType` tường minh:
-
-```csharp
-using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
-await ketNoi.OpenAsync();
-using SqlCommand lenh = new SqlCommand(cauLenhSql, ketNoi);
-lenh.Parameters.Add("@TenNguoiChoi", SqlDbType.NVarChar, 50)
-    .Value = ketQua.TenNguoiChoi;
-await lenh.ExecuteNonQueryAsync();
-```
-
-**5. Đồng hồ tách khỏi giao diện.** `Stopwatch` đo thời gian chơi thật, `DispatcherTimer` chỉ làm nhiệm vụ vẽ lại; hạn chờ được so với `_thoiGianHoatDong.Elapsed` nên tạm dừng là dừng cả đồng hồ lẫn hạn chờ, tiếp tục là chạy đúng phần còn lại.
-
-**6. Hiệu ứng đặt trong XAML.** `ControlTemplate` của thẻ chứa hai mặt, `ScaleTransform` tâm ở giữa, `Storyboard` + `DoubleAnimationUsingKeyFrames` cho cú lật 220 ms; `DataTrigger` theo `DaLat`, `DaGhep`, `GhepSai`, `DangGoiY` quyết định hiệu ứng nào chạy. Toàn bộ nằm trong `TaiNguyen\MauGiaoDien.xaml`, không cần thư viện animation ngoài.
-
----
-
-## 9. Cài đặt trò chơi
+## 8. Cài đặt trò chơi
 
 Tệp cấu hình: `%LOCALAPPDATA%\TroChoiLatHinh\caidat.json` (lưu riêng theo tài khoản Windows, không ảnh hưởng chuỗi kết nối SQL).
 
