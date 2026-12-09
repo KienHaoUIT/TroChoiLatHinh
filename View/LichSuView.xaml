@@ -1,0 +1,149 @@
+<UserControl x:Class="TroChoiLatHinh.View.LichSuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:gd="clr-namespace:TroChoiLatHinh.GiaoDien"
+             HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <Border Style="{StaticResource HieuUngManHinh}"
+                Background="{DynamicResource MauTrang}"
+                BorderBrush="{DynamicResource MauVien}"
+                BorderThickness="1"
+                CornerRadius="22"
+                Padding="16">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DockPanel Grid.Row="0" Margin="0,0,0,18">
+                    <Button Content="← Quay lại"
+                            DockPanel.Dock="Right"
+                            Command="{Binding QuayLaiCommand}"
+                            Style="{StaticResource NutPhu}"/>
+
+                    <StackPanel>
+                        <TextBlock Text="📋 LỊCH SỬ CHƠI"
+                                   Style="{StaticResource TieuDeLon}"
+                                   FontSize="25"/>
+                        <TextBlock Text="Các kết quả đã lưu trong SQL Server"
+                                   Style="{StaticResource MoTa}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                    <!-- Tìm kiếm và lọc trực tiếp tại SQL Server. -->
+                    <Border Background="{DynamicResource MauNenPhu}" BorderBrush="{DynamicResource MauVien}"
+                            BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,0,12">
+                        <StackPanel>
+                            <Grid IsEnabled="{Binding CoTheThaoTacLichSu}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="Tìm theo tên người chơi" Style="{StaticResource MoTa}" Margin="0,0,0,4"/>
+                                    <TextBox Text="{Binding TuKhoaLichSu, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource ONhapLieu}" MaxLength="50" Height="42"
+                                             ToolTip="Nhập một phần tên, sau đó nhấn Tìm kiếm hoặc Enter">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding TimKiemLichSuCommand}"/>
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                                    <TextBlock Text="Chế độ chơi" Style="{StaticResource MoTa}" Margin="0,0,0,4"/>
+                                    <ComboBox ItemsSource="{Binding CacCheDoLoc}" DisplayMemberPath="Value"
+                                              SelectedValuePath="Key" SelectedValue="{Binding CheDoLocLichSu, Mode=TwoWay}"
+                                              Height="42" FontSize="14" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="Tìm kiếm" Command="{Binding TimKiemLichSuCommand}"
+                                        Style="{StaticResource NutMint}" Height="42" VerticalAlignment="Bottom" Margin="0,0,8,0"/>
+                                <Button Grid.Column="3" Content="Bỏ lọc" Command="{Binding XoaBoLocLichSuCommand}"
+                                        Style="{StaticResource NutPhu}" Height="42" VerticalAlignment="Bottom"/>
+                            </Grid>
+                            <TextBlock Text="{Binding MoTaBoLocLichSu}" Style="{StaticResource MoTa}"
+                                       TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="Chọn một dòng trong bảng để sửa tên hoặc xóa kết quả."
+                               Style="{StaticResource MoTa}" Margin="0,0,0,8"/>
+                    <DockPanel LastChildFill="True">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Lưu tên" Command="{Binding SuaKetQuaCommand}"
+                                    Style="{StaticResource NutMint}" Margin="8,0,0,0"/>
+                            <Button Content="Xóa kết quả" Command="{Binding XoaKetQuaCommand}"
+                                    Style="{StaticResource NutHong}" Margin="8,0,0,0"/>
+                            <Button Content="Làm mới" Command="{Binding LamMoiLichSuCommand}"
+                                    Style="{StaticResource NutPhu}" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBox Text="{Binding TenNguoiChoiMoi, UpdateSourceTrigger=PropertyChanged}"
+                                 MaxLength="50" ToolTip="Tên người chơi mới"
+                                 IsEnabled="{Binding CoTheThaoTacLichSu}"
+                                 Style="{StaticResource ONhapLieu}"/>
+                    </DockPanel>
+                    <ProgressBar Height="4" IsIndeterminate="True" Margin="0,8,0,0"
+                                 Visibility="{Binding DangTaiLichSu, Converter={StaticResource ChuyenBoolean}}"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding DanhSachKetQua}"
+                          SelectedItem="{Binding KetQuaDangChon, Mode=TwoWay}"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          IsEnabled="{Binding CoTheThaoTacLichSu}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          BorderBrush="{DynamicResource MauVien}"
+                          RowBackground="{DynamicResource MauTrang}"
+                          AlternatingRowBackground="{DynamicResource MauNenPhu}"
+                          ColumnHeaderHeight="38"
+                          RowHeight="38">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Người chơi"
+                                            Binding="{Binding TenNguoiChoi}"
+                                            MinWidth="115" Width="*"/>
+
+                        <DataGridTextColumn Header="Chế độ"
+                                            Binding="{Binding CheDoHienThi}"
+                                            Width="90"/>
+
+                        <DataGridTextColumn Header="Số lượt"
+                                            Binding="{Binding SoLuotLat}"
+                                            Width="75"/>
+
+                        <DataGridTextColumn Header="Thời gian"
+                                            Binding="{Binding ThoiGianHienThi}"
+                                            Width="95"/>
+
+                        <DataGridTextColumn Header="Số cặp"
+                                            Binding="{Binding SoCapTimDuoc}"
+                                            Width="65"/>
+
+                        <DataGridTextColumn Header="Điểm"
+                                            Binding="{Binding DiemSo}"
+                                            Width="75"/>
+
+                        <DataGridTextColumn Header="Ngày chơi"
+                                            Binding="{Binding NgayChoiHienThi}"
+                                            Width="145"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="3"
+                           Text="{Binding ThongBaoLichSu}"
+                           Foreground="{DynamicResource MauChuPhu}"
+                           Margin="3,14,3,0"
+                           TextWrapping="Wrap"/>
+            </Grid>
+        </Border>
+</UserControl>

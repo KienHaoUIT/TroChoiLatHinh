@@ -1,0 +1,71 @@
+<UserControl x:Class="TroChoiLatHinh.View.CaiDatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:gd="clr-namespace:TroChoiLatHinh.GiaoDien"
+             HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <Border Style="{StaticResource HieuUngManHinh}"
+                Background="{DynamicResource MauTrang}" BorderBrush="{DynamicResource MauVien}"
+                BorderThickness="1" CornerRadius="24" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Border Background="{StaticResource NenTieuDe}" CornerRadius="18" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="⚙ CÀI ĐẶT TRÒ CHƠI" FontSize="27" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="Giao diện, âm thanh và hiệu ứng theo sở thích của bạn" Foreground="White" Margin="0,5,0,0" FontSize="15"/>
+                    </StackPanel>
+                </Border>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,15,0,12">
+                    <StackPanel MaxWidth="700">
+                        <Border Style="{StaticResource TheXanh}" Padding="18">
+                            <StackPanel>
+                                <CheckBox Content="Bật giao diện tối (Dark Mode)" IsChecked="{Binding GiaoDienToi, Mode=TwoWay}" FontWeight="SemiBold" FontSize="17" Foreground="{DynamicResource MauChu}"/>
+                                <TextBlock Text="Đổi màu ngay lập tức; lưu lựa chọn cùng các cài đặt khác." Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource TheXanh}" Padding="18">
+                            <StackPanel>
+                                <CheckBox Content="Bật nhạc nền" IsChecked="{Binding BatNhacNen, Mode=TwoWay}" FontWeight="SemiBold" FontSize="17" Foreground="{DynamicResource MauChu}"/>
+                                <DockPanel Margin="0,12,0,4">
+                                    <TextBlock DockPanel.Dock="Right"  FontWeight="Bold">
+                    <TextBlock.Text><Binding Path="AmLuongNhacNen" Mode="OneWay" StringFormat="{}{0:0}%"/></TextBlock.Text>
+                </TextBlock>
+                                    <TextBlock Text="Âm lượng nhạc nền" Style="{StaticResource MoTa}"/>
+                                </DockPanel>
+                                <Slider Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding BatNhacNen}" Value="{Binding AmLuongNhacNen, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource TheMint}" Padding="18">
+                            <StackPanel>
+                                <CheckBox Content="Bật âm thanh ghép cặp và chiến thắng" IsChecked="{Binding BatAmThanh, Mode=TwoWay}" FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource MauChu}"/>
+                                <DockPanel Margin="0,12,0,4">
+                                    <TextBlock DockPanel.Dock="Right"  FontWeight="Bold">
+                    <TextBlock.Text><Binding Path="AmLuongHieuUng" Mode="OneWay" StringFormat="{}{0:0}%"/></TextBlock.Text>
+                </TextBlock>
+                                    <TextBlock Text="Âm lượng hiệu ứng âm thanh" Style="{StaticResource MoTa}"/>
+                                </DockPanel>
+                                <Slider Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True" IsEnabled="{Binding BatAmThanh}" Value="{Binding AmLuongHieuUng, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <Button Content="♫ Nghe thử" Command="{Binding NgheThuCommand}" Style="{StaticResource NutPhu}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource TheVang}" Padding="18">
+                            <StackPanel>
+                                <CheckBox Content="Bật hiệu ứng chuyển động" IsChecked="{Binding BatHieuUngChuyenDong, Mode=TwoWay}" FontWeight="SemiBold" FontSize="17" Foreground="{DynamicResource MauChu}"/>
+                                <TextBlock Text="Lật thẻ, rung, nhún, pháo giấy, cúp và chuyển màn hình. Khi tắt, màu báo đúng/sai vẫn hiển thị." Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="{Binding ThongBaoCaiDat}" Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <WrapPanel HorizontalAlignment="Right">
+                        <Button Content="Khôi phục mặc định" Command="{Binding KhoiPhucCaiDatCommand}" Style="{StaticResource NutPhu}" Margin="0,0,8,0"/>
+                        <Button Content="✓ Lưu và quay lại" Command="{Binding LuuCaiDatCommand}" Style="{StaticResource NutChinh}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+</UserControl>
