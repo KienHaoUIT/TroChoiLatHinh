@@ -24,6 +24,12 @@ namespace TroChoiLatHinh.ViewModel
         private int _tongDiemThuongCombo;
         private int _diemComboVuaCong;
         private bool _hienThongBaoCombo;
+        private bool _dangTimeAttack;
+        private bool _daThuaTimeAttack;
+        private int _thoiGianGioiHanGiay;
+        private int _thoiGianThuongGiay;
+        private int _thoiGianConLaiGiay;
+        private int _diemThuongTimeAttack;
         // Hạn tính theo thời gian hoạt động, không tính thời gian tạm dừng.
         private TimeSpan _hanLatSai;
         private TimeSpan _hanGoiY;
@@ -53,9 +59,11 @@ namespace TroChoiLatHinh.ViewModel
         public bool DangCoCombo => _chuoiCombo >= 2;
         public bool HienThongBaoCombo => _hienThongBaoCombo;
         public string NhanComboHienTai => _chuoiCombo >= 2 ? $"🔥 COMBO ×{_chuoiCombo}" : "Chưa có combo";
-        public string ChuThongBaoCombo => LaCheDoChoiDon
-            ? $"🔥 COMBO ×{_chuoiCombo}!  +{_diemComboVuaCong} điểm"
-            : $"🔥 COMBO ×{_chuoiCombo}!  Cực cháy!";
+        public string ChuThongBaoCombo => !LaCheDoChoiDon
+            ? $"🔥 COMBO ×{_chuoiCombo}!  Cực cháy!"
+            : _dangTimeAttack
+                ? $"🔥 COMBO ×{_chuoiCombo}!  +{_diemComboVuaCong}đ  +3s"
+                : $"🔥 COMBO ×{_chuoiCombo}!  +{_diemComboVuaCong} điểm";
         public string MoTaComboSidebar => _chuoiCombo >= 2
             ? (LaCheDoChoiDon
                 ? $"Đang cộng dồn +{TongDiemThuongCombo} điểm • Cao nhất ×{ComboCaoNhat}"
@@ -66,6 +74,69 @@ namespace TroChoiLatHinh.ViewModel
         public string TomTatCombo => ComboCaoNhat >= 2
             ? $"🔥 Combo cao nhất: ×{ComboCaoNhat} • Điểm thưởng combo: +{TongDiemThuongCombo}"
             : "Chưa đạt chuỗi Combo (ghép đúng 2+ cặp liên tiếp)";
+
+        public bool DangTimeAttack => _dangTimeAttack;
+        public bool DaThuaTimeAttack => _daThuaTimeAttack;
+        public bool SapHetGio => _dangTimeAttack && !_daThuaTimeAttack && _thoiGianConLaiGiay is > 0 and <= 10;
+        public int ThoiGianConLaiGiay => _thoiGianConLaiGiay;
+        public int DiemThuongTimeAttack => _diemThuongTimeAttack;
+        public string MoTaTimeAttackTrangChu => $"⏱ Time Attack: {LayGioiHanTimeAttack(KichThuocBan)}s (+2s/cặp, +3s khi Combo)";
+        public string NhanDongHo => _dangTimeAttack ? "⏱ CÒN LẠI" : "⏱ THỜI GIAN";
+        public string ThoiGianHienThiBanChoi => _dangTimeAttack
+            ? TimeSpan.FromSeconds(_thoiGianConLaiGiay).ToString(@"mm\:ss")
+            : ThoiGianHienThi;
+        public string TenCheDoHienThiChoi => _dangTimeAttack ? $"{TenCheDo} • ⏱ Time Attack" : TenCheDo;
+        public string BieuTuongKetQua => _daThuaTimeAttack ? "⏰" : "🏆";
+        public string TieuDeKetQua => _daThuaTimeAttack ? "HẾT GIỜ RỒI!" : "CHÚC MỪNG BẠN!";
+        public bool HienPhaoGiayKetQua => !_daThuaTimeAttack && BatHieuUngChuyenDong;
+        public string TomTatTimeAttack => !_dangTimeAttack
+            ? string.Empty
+            : _daThuaTimeAttack
+                ? $"⏱ Time Attack: đã cộng thưởng +{_thoiGianThuongGiay}s nhưng hết giờ"
+                : $"⏱ Time Attack: còn dư {_thoiGianConLaiGiay}s • Thưởng +{_diemThuongTimeAttack} điểm";
+
+        private static int LayGioiHanTimeAttack(int kichThuocBan) => kichThuocBan switch
+        {
+            2 => 12,
+            3 => 25,
+            4 => 50,
+            5 => 85,
+            6 => 130,
+            _ => 25
+        };
+
+        private void KhoiTaoTimeAttackChoVan(bool batTimeAttack)
+        {
+            _dangTimeAttack = batTimeAttack;
+            _daThuaTimeAttack = false;
+            _thoiGianGioiHanGiay = batTimeAttack ? LayGioiHanTimeAttack(KichThuocBan) : 0;
+            _thoiGianThuongGiay = 0;
+            _thoiGianConLaiGiay = _thoiGianGioiHanGiay;
+            _diemThuongTimeAttack = 0;
+            CapNhatTrangThaiTimeAttack();
+        }
+
+        private bool KiemTraHetGioTimeAttack()
+            => _dangTimeAttack
+               && !_daThuaTimeAttack
+               && (_thoiGianGioiHanGiay + _thoiGianThuongGiay) - _thoiGianHoatDong.Elapsed.TotalSeconds <= 0;
+
+        private void CapNhatTrangThaiTimeAttack()
+        {
+            OnPropertyChanged(nameof(DangTimeAttack));
+            OnPropertyChanged(nameof(DaThuaTimeAttack));
+            OnPropertyChanged(nameof(SapHetGio));
+            OnPropertyChanged(nameof(ThoiGianConLaiGiay));
+            OnPropertyChanged(nameof(DiemThuongTimeAttack));
+            OnPropertyChanged(nameof(MoTaTimeAttackTrangChu));
+            OnPropertyChanged(nameof(NhanDongHo));
+            OnPropertyChanged(nameof(ThoiGianHienThiBanChoi));
+            OnPropertyChanged(nameof(TenCheDoHienThiChoi));
+            OnPropertyChanged(nameof(BieuTuongKetQua));
+            OnPropertyChanged(nameof(TieuDeKetQua));
+            OnPropertyChanged(nameof(HienPhaoGiayKetQua));
+            OnPropertyChanged(nameof(TomTatTimeAttack));
+        }
 
         private bool CoTheTamDung() => LaManHinhChoi && !_daDong && !DangLuuKetQua
             && !DangDauOnline && SoCapDaTim < SoCapCanTim && !_dangTamDung;
@@ -116,6 +187,11 @@ namespace TroChoiLatHinh.ViewModel
         {
             _chuoiCombo++;
             if (_chuoiCombo > _comboCaoNhat) _comboCaoNhat = _chuoiCombo;
+            if (_dangTimeAttack)
+            {
+                _thoiGianThuongGiay += _chuoiCombo >= 2 ? 3 : 2;
+                CapNhatThoiGian();
+            }
             int thuong = LaCheDoChoiDon ? TinhDiem.TinhThuongCombo(_chuoiCombo) : 0;
             _tongDiemThuongCombo += thuong;
             _diemComboVuaCong = thuong;
@@ -154,7 +230,26 @@ namespace TroChoiLatHinh.ViewModel
             OnPropertyChanged(nameof(HienThongBaoCombo));
         }
 
-        private void CapNhatThoiGian() => ThoiGianGiay = (int)_thoiGianHoatDong.Elapsed.TotalSeconds;
+        private void CapNhatThoiGian()
+        {
+            ThoiGianGiay = (int)_thoiGianHoatDong.Elapsed.TotalSeconds;
+            if (_dangTimeAttack)
+            {
+                double conLai = (_thoiGianGioiHanGiay + _thoiGianThuongGiay) - _thoiGianHoatDong.Elapsed.TotalSeconds;
+                int giayConLai = Math.Max(0, (int)Math.Ceiling(conLai));
+                if (_thoiGianConLaiGiay != giayConLai)
+                {
+                    _thoiGianConLaiGiay = giayConLai;
+                    OnPropertyChanged(nameof(ThoiGianConLaiGiay));
+                    OnPropertyChanged(nameof(SapHetGio));
+                }
+                OnPropertyChanged(nameof(ThoiGianHienThiBanChoi));
+            }
+            else
+            {
+                OnPropertyChanged(nameof(ThoiGianHienThiBanChoi));
+            }
+        }
 
         private void DatTamDung(bool giaTri)
         {
@@ -266,10 +361,14 @@ namespace TroChoiLatHinh.ViewModel
             _soGoiYDaDung = 0;
             _chuoiCombo = _comboCaoNhat = _tongDiemThuongCombo = _diemComboVuaCong = 0;
             _hienThongBaoCombo = false;
+            _dangTimeAttack = false;
+            _daThuaTimeAttack = false;
+            _thoiGianGioiHanGiay = _thoiGianThuongGiay = _thoiGianConLaiGiay = _diemThuongTimeAttack = 0;
             _hanGoiY = _hanLatSai = _hanCombo = TimeSpan.Zero;
             DatTamDung(false);
             CapNhatSoGoiY();
             CapNhatCombo();
+            CapNhatTrangThaiTimeAttack();
         }
     }
 }

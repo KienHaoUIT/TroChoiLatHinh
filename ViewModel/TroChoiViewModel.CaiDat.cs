@@ -89,6 +89,7 @@ namespace TroChoiLatHinh.ViewModel
                 if (value == _caiDat.BatHieuUngChuyenDong) return;
                 _caiDat.BatHieuUngChuyenDong = value;
                 OnPropertyChanged(); DanhDauCaiDat();
+                OnPropertyChanged(nameof(HienPhaoGiayKetQua));
             }
         }
 

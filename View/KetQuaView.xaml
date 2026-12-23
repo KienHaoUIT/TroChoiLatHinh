@@ -19,11 +19,11 @@
                     Effect="{StaticResource BongKhungNhe}">
 
                 <StackPanel>
-                    <TextBlock Text="🏆" Style="{StaticResource CupChienThang}"
+                    <TextBlock Text="{Binding BieuTuongKetQua}" Style="{StaticResource CupChienThang}"
                                FontSize="62"
                                HorizontalAlignment="Center"/>
 
-                    <TextBlock Text="CHÚC MỪNG BẠN!"
+                    <TextBlock Text="{Binding TieuDeKetQua}"
                                Style="{StaticResource TieuDeLon}"
                                HorizontalAlignment="Center"
                                Margin="0,8,0,4"/>
@@ -46,7 +46,7 @@
                                 <Run Text="👤 "/><Run Text="{Binding TenNguoiChoi, Mode=OneWay}"/>
                             </TextBlock>
 
-                            <TextBlock Text="{Binding TenCheDo}"
+                            <TextBlock Text="{Binding TenCheDoHienThiChoi}"
                                        Foreground="{DynamicResource MauXanh}"
                                        FontWeight="SemiBold"
                                        HorizontalAlignment="Center"
@@ -96,6 +96,21 @@
                                Foreground="{DynamicResource MauChuVang}"
                                TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0"/>
 
+                    <TextBlock Text="{Binding TomTatTimeAttack}"
+                               FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource MauXanhDam}"
+                               TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DangTimeAttack}" Value="False">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
                     <TextBlock Text="{Binding ThongBaoKetQua}"
                                Style="{StaticResource MoTa}"
                                FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap"
@@ -115,9 +130,9 @@
             </Border>
         </ScrollViewer>
 
-        <!-- Pháo giấy phủ trên màn hình kết quả, không nhận chuột. -->
+        <!-- Pháo giấy phủ trên màn hình kết quả, không nhận chuột (chỉ hiện khi chiến thắng). -->
         <Viewbox Stretch="Uniform" IsHitTestVisible="False" Panel.ZIndex="10"
-                 Visibility="{Binding BatHieuUngChuyenDong, Converter={StaticResource ChuyenBoolean}}">
+                 Visibility="{Binding HienPhaoGiayKetQua, Converter={StaticResource ChuyenBoolean}}">
             <gd:PhaoGiay/>
         </Viewbox>
     </Grid>

@@ -34,7 +34,7 @@
                 <TextBlock Style="{StaticResource MoTa}" Margin="0,2,0,0">
                     <Run Text="👤 "/><Run Text="{Binding TenNguoiChoi, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauChu}"/>
                     <Run Text="  •  "/>
-                    <Run Text="{Binding TenCheDo, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauXanh}"/>
+                    <Run Text="{Binding TenCheDoHienThiChoi, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauXanh}"/>
                 </TextBlock>
             </StackPanel>
         </DockPanel>
@@ -61,12 +61,34 @@
                 </StackPanel>
             </Border>
 
-            <Border Style="{StaticResource TheVang}" Padding="12,8">
+            <Border Padding="12,8">
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource TheVang}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SapHetGio}" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource MauHong}"/>
+                                <Setter Property="BorderBrush" Value="#E5484D"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <TextBlock Text="⏱ THỜI GIAN" FontSize="11.5" FontWeight="SemiBold"
+                    <TextBlock Text="{Binding NhanDongHo}" FontSize="11.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource MauChuPhu}" HorizontalAlignment="Center"/>
-                    <TextBlock Text="{Binding ThoiGianHienThi}" FontSize="24" FontWeight="Bold"
-                               Foreground="{DynamicResource MauChuVang}" HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding ThoiGianHienThiBanChoi}" FontSize="24" FontWeight="Bold"
+                               HorizontalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource MauChuVang}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SapHetGio}" Value="True">
+                                        <Setter Property="Foreground" Value="{DynamicResource MauChuHong}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
                 </StackPanel>
             </Border>
         </UniformGrid>

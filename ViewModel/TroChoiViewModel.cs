@@ -52,6 +52,7 @@ namespace TroChoiLatHinh.ViewModel
         public LenhCoBan ChonCheDo5x5Command { get; }
         public LenhCoBan ChonCheDo6x6Command { get; }
         public LenhCoBan BatDauCommand { get; }
+        public LenhCoBan BatDauTimeAttackCommand { get; }
         public LenhCoBan LatLaBaiCommand { get; }
         public LenhCoBan ChoiLaiCommand { get; }
         public LenhCoBan VeTrangChuCommand { get; }
@@ -87,7 +88,10 @@ namespace TroChoiLatHinh.ViewModel
 
             // Chỉ cho bắt đầu khi người chơi đã nhập tên.
             BatDauCommand = new LenhCoBan(
-                _ => BatDauGame(),
+                _ => BatDauGame(false),
+                _ => !string.IsNullOrWhiteSpace(TenNguoiChoi));
+            BatDauTimeAttackCommand = new LenhCoBan(
+                _ => BatDauGame(true),
                 _ => !string.IsNullOrWhiteSpace(TenNguoiChoi));
 
             // Chỉ cho lật lá bài bình thường khi game đang chạy.
@@ -105,7 +109,7 @@ namespace TroChoiLatHinh.ViewModel
                     && !laBai.DaLat
                     && !laBai.DaGhep);
 
-            ChoiLaiCommand = new LenhCoBan(_ => BatDauGame(), _ => !DangLuuKetQua && !DangDauOnline);
+            ChoiLaiCommand = new LenhCoBan(_ => BatDauGame(_dangTimeAttack), _ => !DangLuuKetQua && !DangDauOnline);
             VeTrangChuCommand = new LenhCoBan(_ => VeTrangChu(), _ => !DangLuuKetQua && !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangTaiDauOnline);
             XemLichSuCommand = new LenhBatDongBo(_ => XemLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangLuuKetQua && !DangTaiDauOnline);
             LamMoiLichSuCommand = new LenhBatDongBo(_ => LamMoiLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu);
@@ -141,6 +145,7 @@ namespace TroChoiLatHinh.ViewModel
                 if (SetProperty(ref _tenNguoiChoi, value))
                 {
                     BatDauCommand.CapNhatTrangThai();
+                    BatDauTimeAttackCommand.CapNhatTrangThai();
                     MoDauOnlineCommand?.CapNhatTrangThai();
                     TaoPhongCommand?.CapNhatTrangThai();
                 }
@@ -161,6 +166,7 @@ namespace TroChoiLatHinh.ViewModel
                     OnPropertyChanged(nameof(SoLaBaiChoi));
                     OnPropertyChanged(nameof(TenCheDo));
                     OnPropertyChanged(nameof(MoTaCheDo));
+                    OnPropertyChanged(nameof(MoTaTimeAttackTrangChu));
                     OnPropertyChanged(nameof(LaCheDo2x2));
                     OnPropertyChanged(nameof(LaCheDo3x3));
                     OnPropertyChanged(nameof(LaCheDo4x4));
@@ -282,7 +288,9 @@ namespace TroChoiLatHinh.ViewModel
         }
 
         // Đánh giá dựa trên thời gian hoàn thành và chế độ chơi.
-        public string DanhGiaKetQua => LayDanhGia(ThoiGianGiay);
+        public string DanhGiaKetQua => _daThuaTimeAttack
+            ? $"Bạn đã ghép được {SoCapDaTim}/{SoCapCanTim} cặp — nhanh tay hơn chút nữa nhé!"
+            : LayDanhGia(ThoiGianGiay);
 
         private string LayDanhGia(int giay) => KichThuocBan switch
         {
@@ -354,7 +362,7 @@ namespace TroChoiLatHinh.ViewModel
         }
 
         // Bắt đầu một lượt chơi mới.
-        private void BatDauGame()
+        private void BatDauGame(bool laTimeAttack = false)
         {
             if (string.IsNullOrWhiteSpace(TenNguoiChoi))
             {
@@ -372,6 +380,7 @@ namespace TroChoiLatHinh.ViewModel
 
             DatLaiHoTroChoi();
             DungTrangThaiDauOnline();
+            KhoiTaoTimeAttackChoVan(laTimeAttack);
             SoLuotLat = 0;
             SoCapDaTim = 0;
             ThoiGianGiay = 0;
@@ -499,8 +508,32 @@ namespace TroChoiLatHinh.ViewModel
         // Cập nhật thời gian chơi thực tế, không tính khoảng tạm dừng.
         private void DongHo_Tick(object? sender, EventArgs e)
         {
-            if (LaManHinhChoi && !_dangTamDung && !_daDong && !DangLuuKetQua)
-                CapNhatThoiGian();
+            if (!LaManHinhChoi || _dangTamDung || _daDong || DangLuuKetQua) return;
+            CapNhatThoiGian();
+            if (KiemTraHetGioTimeAttack())
+                XuLyHetGioTimeAttack();
+        }
+
+        private void XuLyHetGioTimeAttack()
+        {
+            _dongHo.Stop();
+            _dongHoLatSai.Stop();
+            _dongHoGoiY.Stop();
+            _dongHoCombo.Stop();
+            _thoiGianHoatDong.Stop();
+            UpCapGoiY();
+            _dangGoiY = false;
+            _dangDongGoiY = false;
+            _dangChoLatLai = true;
+            _daThuaTimeAttack = true;
+            _thoiGianConLaiGiay = 0;
+            DiemSo = 0;
+            _amThanh.Phat("ghep-sai");
+            ThongBaoKetQua = "Hết thời gian! Chế độ Time Attack chỉ lưu kết quả khi bạn chiến thắng.";
+            OnPropertyChanged(nameof(DanhGiaKetQua));
+            CapNhatTrangThaiTimeAttack();
+            CapNhatLenhChoi();
+            ChuyenManHinh(ManHinh.KetQua);
         }
 
         // Xử lý khi người chơi tìm đủ các cặp.
@@ -513,8 +546,10 @@ namespace TroChoiLatHinh.ViewModel
             _thoiGianHoatDong.Stop();
             CapNhatThoiGian();
 
-            // Tính điểm trước khi chuyển sang màn hình kết quả (cộng điểm thưởng combo).
-            DiemSo = TinhDiem.Tinh(SoLuotLat, ThoiGianGiay, DiemTruGoiY, TongDiemThuongCombo);
+            // Tính điểm trước khi chuyển sang màn hình kết quả (cộng điểm thưởng combo và thời gian dư Time Attack).
+            _diemThuongTimeAttack = _dangTimeAttack ? _thoiGianConLaiGiay * 5 : 0;
+            DiemSo = TinhDiem.Tinh(SoLuotLat, ThoiGianGiay, DiemTruGoiY, TongDiemThuongCombo + _diemThuongTimeAttack);
+            CapNhatTrangThaiTimeAttack();
 
             // Cập nhật câu đánh giá theo thời gian và chế độ.
             OnPropertyChanged(nameof(DanhGiaKetQua));

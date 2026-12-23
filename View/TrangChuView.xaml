@@ -158,16 +158,31 @@
                                        TextWrapping="Wrap"
                                        Margin="2,8,2,0"/>
 
-                            <!-- Hai nút vào game nổi bật -->
-                            <UniformGrid Columns="2" Margin="-4,18,-4,0">
-                                <Button Content="🐾  CHƠI ĐƠN"
+                            <TextBlock Text="{Binding MoTaTimeAttackTrangChu}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource MauChuHong}"
+                                       TextWrapping="Wrap"
+                                       Margin="2,3,2,0"/>
+
+                            <!-- Ba nút vào game nổi bật -->
+                            <UniformGrid Columns="3" Margin="-3,18,-3,0">
+                                <Button Content="🐾 CHƠI ĐƠN"
                                         Command="{Binding BatDauCommand}"
                                         Style="{StaticResource NutChinh}"
-                                        Height="46" Margin="4,0"/>
-                                <Button Content="⚔  ĐẤU 1 VS 1"
+                                        FontSize="13.5" Padding="6,10"
+                                        Height="46" Margin="3,0"/>
+                                <Button Content="⏱ TIME ATTACK"
+                                        Command="{Binding BatDauTimeAttackCommand}"
+                                        Style="{StaticResource NutTimeAttack}"
+                                        FontSize="13.5" Padding="6,10"
+                                        Height="46" Margin="3,0"
+                                        ToolTip="Chơi đếm ngược thời gian — ghép đúng được cộng giây!"/>
+                                <Button Content="⚔ ĐẤU 1 VS 1"
                                         Command="{Binding MoDauOnlineCommand}"
                                         Style="{StaticResource NutDau1v1}"
-                                        Height="46" Margin="4,0"
+                                        FontSize="13.5" Padding="6,10"
+                                        Height="46" Margin="3,0"
                                         ToolTip="Đấu online 1 vs 1 qua mã phòng trên Supabase (nhập tên trước)"/>
                             </UniformGrid>
 

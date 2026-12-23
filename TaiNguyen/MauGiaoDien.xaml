@@ -69,6 +69,11 @@
         <GradientStop Color="#DF6D1B" Offset="1"/>
     </LinearGradientBrush>
 
+    <LinearGradientBrush x:Key="NenNutTimeAttack" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#EF5350" Offset="0"/>
+        <GradientStop Color="#C62828" Offset="1"/>
+    </LinearGradientBrush>
+
     <LinearGradientBrush x:Key="AnhSangLaBai" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#2EFFFFFF" Offset="0"/>
         <GradientStop Color="#00FFFFFF" Offset="0.55"/>
@@ -126,6 +131,11 @@
 
     <Style x:Key="NutDau1v1" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
         <Setter Property="Background" Value="{StaticResource NenNutDau1v1}"/>
+        <Setter Property="Foreground" Value="White"/>
+    </Style>
+
+    <Style x:Key="NutTimeAttack" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{StaticResource NenNutTimeAttack}"/>
         <Setter Property="Foreground" Value="White"/>
     </Style>
 
