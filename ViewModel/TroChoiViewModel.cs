@@ -36,7 +36,7 @@ namespace TroChoiLatHinh.ViewModel
         private string _thongBaoKetQua = string.Empty;
         private string _thongBaoLichSu = string.Empty;
 
-        // Màn hình đang hiển thị; bảy thuộc tính LaManHinh* đều suy ra từ biến này.
+        // Màn hình đang hiển thị; tám thuộc tính LaManHinh* đều suy ra từ biến này.
         private ManHinh _manHinh = ManHinh.TrangChu;
 
         // Danh sách các lá bài và ô trang trí trên bàn chơi.
@@ -105,27 +105,28 @@ namespace TroChoiLatHinh.ViewModel
                     && !laBai.DaLat
                     && !laBai.DaGhep);
 
-            ChoiLaiCommand = new LenhCoBan(_ => BatDauGame(), _ => !DangLuuKetQua);
-            VeTrangChuCommand = new LenhCoBan(_ => VeTrangChu(), _ => !DangLuuKetQua && !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe);
-            XemLichSuCommand = new LenhBatDongBo(_ => XemLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangLuuKetQua);
+            ChoiLaiCommand = new LenhCoBan(_ => BatDauGame(), _ => !DangLuuKetQua && !DangDauOnline);
+            VeTrangChuCommand = new LenhCoBan(_ => VeTrangChu(), _ => !DangLuuKetQua && !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangTaiDauOnline);
+            XemLichSuCommand = new LenhBatDongBo(_ => XemLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangLuuKetQua && !DangTaiDauOnline);
             LamMoiLichSuCommand = new LenhBatDongBo(_ => LamMoiLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu);
             TimKiemLichSuCommand = new LenhBatDongBo(_ => TimKiemLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu);
             XoaBoLocLichSuCommand = new LenhBatDongBo(_ => XoaBoLocLichSuAsync(), BaoLoiLenh, _ => !DangTaiLichSu);
             SuaKetQuaCommand = new LenhBatDongBo(_ => SuaKetQuaAsync(), BaoLoiLenh, _ => CoTheSuaKetQua());
             XoaKetQuaCommand = new LenhBatDongBo(_ => XoaKetQuaAsync(), BaoLoiLenh, _ => !DangTaiLichSu && KetQuaDangChon != null);
             XemBangXepHangCommand = new LenhBatDongBo(_ => XemBangXepHangAsync(), BaoLoiLenh,
-                _ => !DangTaiBangXepHang && !DangTaiLichSu && !DangTaiThongKe && !DangLuuKetQua);
+                _ => !DangTaiBangXepHang && !DangTaiLichSu && !DangTaiThongKe && !DangLuuKetQua && !DangTaiDauOnline);
             LamMoiBangXepHangCommand = new LenhBatDongBo(_ => TaiBangXepHangAsync(), BaoLoiLenh,
                 _ => !DangTaiBangXepHang && LaManHinhBangXepHang);
             XemThongKeCommand = new LenhBatDongBo(_ => XemThongKeAsync(), BaoLoiLenh,
-                _ => !DangTaiThongKe && !DangTaiLichSu && !DangTaiBangXepHang && !DangLuuKetQua);
+                _ => !DangTaiThongKe && !DangTaiLichSu && !DangTaiBangXepHang && !DangLuuKetQua && !DangTaiDauOnline);
             LamMoiThongKeCommand = new LenhBatDongBo(_ => TaiThongKeAsync(), BaoLoiLenh,
                 _ => !DangTaiThongKe && LaManHinhThongKe);
-            QuayLaiCommand = new LenhCoBan(_ => VeTrangChu(), _ => !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe);
+            QuayLaiCommand = new LenhCoBan(_ => VeTrangChu(), _ => !DangTaiLichSu && !DangTaiBangXepHang && !DangTaiThongKe && !DangTaiDauOnline);
             ThoatCommand = new LenhCoBan(_ => Thoat());
 
             KhoiTaoCaiDat();
             KhoiTaoHoTroChoi();
+            KhoiTaoDauOnline();
 
             // Phát nhạc nền cho màn hình đầu tiên.
             _nhacNen.PhatNgauNhien();
@@ -137,7 +138,12 @@ namespace TroChoiLatHinh.ViewModel
             get => _tenNguoiChoi;
             set
             {
-                if (SetProperty(ref _tenNguoiChoi, value)) BatDauCommand.CapNhatTrangThai();
+                if (SetProperty(ref _tenNguoiChoi, value))
+                {
+                    BatDauCommand.CapNhatTrangThai();
+                    MoDauOnlineCommand?.CapNhatTrangThai();
+                    TaoPhongCommand?.CapNhatTrangThai();
+                }
             }
         }
 
@@ -316,6 +322,7 @@ namespace TroChoiLatHinh.ViewModel
         public bool LaManHinhBangXepHang => _manHinh == ManHinh.BangXepHang;
         public bool LaManHinhThongKe => _manHinh == ManHinh.ThongKe;
         public bool LaManHinhCaiDat => _manHinh == ManHinh.CaiDat;
+        public bool LaManHinhDauOnline => _manHinh == ManHinh.DauOnline;
 
         // Điểm điều hướng duy nhất: đổi màn hình và báo cho giao diện cập nhật.
         private void ChuyenManHinh(ManHinh dich)
@@ -330,6 +337,7 @@ namespace TroChoiLatHinh.ViewModel
             OnPropertyChanged(nameof(LaManHinhBangXepHang));
             OnPropertyChanged(nameof(LaManHinhThongKe));
             OnPropertyChanged(nameof(LaManHinhCaiDat));
+            OnPropertyChanged(nameof(LaManHinhDauOnline));
             LamMoiBangXepHangCommand.CapNhatTrangThai();
             LamMoiThongKeCommand.CapNhatTrangThai();
         }
@@ -363,6 +371,7 @@ namespace TroChoiLatHinh.ViewModel
             _laBaiThuHai = null;
 
             DatLaiHoTroChoi();
+            DungTrangThaiDauOnline();
             SoLuotLat = 0;
             SoCapDaTim = 0;
             ThoiGianGiay = 0;
@@ -378,9 +387,10 @@ namespace TroChoiLatHinh.ViewModel
         }
 
         // ViewModel chỉ điều phối, thuật toán tạo bàn nằm trong dịch vụ.
-        private void TaoBoBai()
+        private void TaoBoBai(int? seed = null)
         {
-            var ban = TaoBanChoi.Tao(KichThuocBan, _ngauNhien,
+            var ngauNhien = seed.HasValue ? new Random(seed.Value) : _ngauNhien;
+            var ban = TaoBanChoi.Tao(KichThuocBan, ngauNhien,
                 BatHieuUngChuyenDong, TaiAnhDongVat.TimDuongDanAnh);
             DanhSachLaBai.Clear();
             foreach (var laBai in ban) DanhSachLaBai.Add(laBai);
@@ -433,7 +443,11 @@ namespace TroChoiLatHinh.ViewModel
                 if (SoCapDaTim == SoCapCanTim)
                 {
                     // Dừng tính giờ, cho hiệu ứng lá cuối hoàn tất rồi hiện kết quả.
-                    _ = KetThucGameAsync();
+                    _ = DangDauOnline ? HoanThanhDauOnlineAsync() : KetThucGameAsync();
+                }
+                else if (DangDauOnline)
+                {
+                    _ = CapNhatTienDoOnlineAsync(SoCapDaTim, SoLuotLat);
                 }
             }
             else
@@ -531,14 +545,14 @@ namespace TroChoiLatHinh.ViewModel
                 await _khoKetQua.LuuKetQuaAsync(ketQua);
 
                 // Sau await, cập nhật thông báo trên giao diện.
-                ThongBaoKetQua = "Kết quả đã được lưu vào SQL Server.";
+                ThongBaoKetQua = "Kết quả đã được lưu vào Supabase.";
             }
             catch (Exception loi)
             {
-                // Lỗi SQL không làm đóng hoặc treo trò chơi.
+                // Lỗi mạng/DB không làm đóng hoặc treo trò chơi.
                 ThongBaoKetQua =
                     "Bạn đã chiến thắng nhưng chưa lưu được lịch sử. " +
-                    "Hãy kiểm tra SQL Server. Chi tiết: " + loi.Message;
+                    "Hãy kiểm tra kết nối Supabase. Chi tiết: " + loi.Message;
             }
             finally
             {
@@ -549,6 +563,22 @@ namespace TroChoiLatHinh.ViewModel
         // Quay về màn hình trang chủ.
         private void VeTrangChu()
         {
+            if (DangDauOnline && LaManHinhChoi)
+            {
+                if (MessageBox.Show("Bạn đang đấu 1 vs 1. Thoát bây giờ sẽ bị xử thua, bạn chắc chắn chứ?",
+                    "Xác nhận rời trận", MessageBoxButton.YesNo, MessageBoxImage.Warning,
+                    MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            }
+
+            if (!string.IsNullOrEmpty(MaPhongHienTai))
+            {
+                _ = BoCuocHienTaiAsync();
+            }
+            else
+            {
+                DungTrangThaiDauOnline();
+            }
+
             _dongHo.Stop();
             _dongHoLatSai.Stop();
 

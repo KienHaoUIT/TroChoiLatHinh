@@ -12,7 +12,7 @@
         FontFamily="Segoe UI"
         Foreground="{DynamicResource MauChu}">
 
-    <!-- Shell: chỉ bố trí và điều hướng 7 màn hình. -->
+    <!-- Shell: chỉ bố trí và điều hướng 8 màn hình. -->
     <Grid Margin="16" ClipToBounds="True">
         <view:TrangChuView Visibility="{Binding LaManHinhTrangChu, Converter={StaticResource ChuyenBoolean}}"/>
         <view:TroChoiView Visibility="{Binding LaManHinhChoi, Converter={StaticResource ChuyenBoolean}}"/>
@@ -21,5 +21,6 @@
         <view:BangXepHangView Visibility="{Binding LaManHinhBangXepHang, Converter={StaticResource ChuyenBoolean}}"/>
         <view:ThongKeView Visibility="{Binding LaManHinhThongKe, Converter={StaticResource ChuyenBoolean}}"/>
         <view:CaiDatView Visibility="{Binding LaManHinhCaiDat, Converter={StaticResource ChuyenBoolean}}"/>
+        <view:DauOnlineView Visibility="{Binding LaManHinhDauOnline, Converter={StaticResource ChuyenBoolean}}"/>
     </Grid>
 </Window>

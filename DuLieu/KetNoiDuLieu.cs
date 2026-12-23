@@ -1,6 +1,6 @@
 using System.IO;
 using System.Text.Json;
-using Microsoft.Data.SqlClient;
+using Npgsql;
 
 namespace TroChoiLatHinh.DuLieu
 {
@@ -9,10 +9,10 @@ namespace TroChoiLatHinh.DuLieu
         private static readonly object _khoa = new();
         private static volatile string? _chuoiKetNoi;
 
-        public SqlConnection TaoKetNoi() => new SqlConnection(LayChuoiKetNoi());
+        public NpgsqlConnection TaoKetNoi() => new NpgsqlConnection(LayChuoiKetNoi());
 
         // Đọc cấu hình một lần rồi giữ lại; chỉ lưu khi đọc thành công.
-        // appsettings.local.json (không commit) được ưu tiên để mỗi thành viên dùng SQL Server của máy mình.
+        // appsettings.local.json (không commit) được ưu tiên nếu tồn tại.
         private static string LayChuoiKetNoi()
         {
             string? daLuu = _chuoiKetNoi;

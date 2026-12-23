@@ -141,6 +141,7 @@ namespace TroChoiLatHinh.ViewModel
             _daDong = true;
             _dongHo.Stop();
             _dongHoLatSai.Stop();
+            BoCuocKhiDongUngDung();
             DatLaiHoTroChoi();
             LuuCaiDat();
             _nhacNen.Dung();

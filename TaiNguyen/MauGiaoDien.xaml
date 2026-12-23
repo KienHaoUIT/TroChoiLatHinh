@@ -3,54 +3,65 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ====================================== -->
-    <!-- 1. BẢNG MÀU XANH RỪNG (MẶC ĐỊNH SÁNG) -->
+    <!-- 1. BẢNG MÀU XANH RỪNG TƯƠI (MẶC ĐỊNH) -->
     <!-- ====================================== -->
 
-    <SolidColorBrush x:Key="MauNen" Color="#F3F6F4"/>
+    <SolidColorBrush x:Key="MauNen" Color="#F1F6F3"/>
     <SolidColorBrush x:Key="MauTrang" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="MauNenPhu" Color="#EAF1ED"/>
-    <SolidColorBrush x:Key="MauVien" Color="#D7E2DC"/>
-    <SolidColorBrush x:Key="MauHoverPhu" Color="#DFEAE4"/>
+    <SolidColorBrush x:Key="MauNenPhu" Color="#E8F1EC"/>
+    <SolidColorBrush x:Key="MauVien" Color="#D3E0D9"/>
+    <SolidColorBrush x:Key="MauHoverPhu" Color="#DCEAE2"/>
 
-    <SolidColorBrush x:Key="MauXanh" Color="#1F7A5A"/>
-    <SolidColorBrush x:Key="MauXanhDam" Color="#145941"/>
-    <SolidColorBrush x:Key="MauXanhNhat" Color="#E0F2EA"/>
+    <SolidColorBrush x:Key="MauXanh" Color="#16805E"/>
+    <SolidColorBrush x:Key="MauXanhDam" Color="#0F5E45"/>
+    <SolidColorBrush x:Key="MauXanhNhat" Color="#DCF4EA"/>
     <SolidColorBrush x:Key="MauChuNutChinh" Color="#FFFFFF"/>
 
-    <SolidColorBrush x:Key="MauMint" Color="#DFF3EA"/>
-    <SolidColorBrush x:Key="MauVang" Color="#FEF3C7"/>
-    <SolidColorBrush x:Key="MauHong" Color="#FDE8E8"/>
-    <SolidColorBrush x:Key="MauChuHong" Color="#B91C1C"/>
-    <SolidColorBrush x:Key="MauTim" Color="#EAE8FA"/>
+    <SolidColorBrush x:Key="MauCamNen" Color="#FEF0C7"/>
+    <SolidColorBrush x:Key="MauCamVien" Color="#E59A1A"/>
+    <SolidColorBrush x:Key="MauCamChu" Color="#9A5B06"/>
 
-    <SolidColorBrush x:Key="MauChu" Color="#1A2B24"/>
-    <SolidColorBrush x:Key="MauChuPhu" Color="#5A7066"/>
+    <SolidColorBrush x:Key="MauMint" Color="#E4F1FA"/>
+    <SolidColorBrush x:Key="MauChuBien" Color="#1B6399"/>
+    <SolidColorBrush x:Key="MauVang" Color="#FEF5D4"/>
+    <SolidColorBrush x:Key="MauChuVang" Color="#A86307"/>
+    <SolidColorBrush x:Key="MauHong" Color="#FDECEC"/>
+    <SolidColorBrush x:Key="MauChuHong" Color="#BE2A2A"/>
+    <SolidColorBrush x:Key="MauTim" Color="#EFEAFD"/>
 
-    <SolidColorBrush x:Key="MauLaBai" Color="#278564"/>
-    <SolidColorBrush x:Key="MauLaBaiVien" Color="#1D6B50"/>
+    <SolidColorBrush x:Key="MauChu" Color="#172922"/>
+    <SolidColorBrush x:Key="MauChuPhu" Color="#566E64"/>
+
+    <SolidColorBrush x:Key="MauLaBai" Color="#21946D"/>
+    <SolidColorBrush x:Key="MauLaBaiVien" Color="#187052"/>
     <SolidColorBrush x:Key="MauLaBaiMo" Color="#FFFDF7"/>
-    <SolidColorBrush x:Key="MauLaBaiGhep" Color="#DEF5EA"/>
+    <SolidColorBrush x:Key="MauLaBaiGhep" Color="#D8F6E8"/>
 
-    <SolidColorBrush x:Key="MauTamDung" Color="#EBF2EE"/>
-    <SolidColorBrush x:Key="MauGoiY" Color="#FEF3C7"/>
-    <SolidColorBrush x:Key="MauThanhTienDo" Color="#DFE9E3"/>
-    <SolidColorBrush x:Key="MauTienDo" Color="#238764"/>
+    <SolidColorBrush x:Key="MauTamDung" Color="#E9F2ED"/>
+    <SolidColorBrush x:Key="MauGoiY" Color="#FEF2C7"/>
+    <SolidColorBrush x:Key="MauThanhTienDo" Color="#DCE8E2"/>
+    <SolidColorBrush x:Key="MauTienDo" Color="#1B946B"/>
 
-    <SolidColorBrush x:Key="MauHangBac" Color="#E8EEF2"/>
-    <SolidColorBrush x:Key="MauHangDong" Color="#F7E4D4"/>
-    <SolidColorBrush x:Key="MauChuNhan" Color="#145941"/>
-    <SolidColorBrush x:Key="MauTrangTriChu" Color="#8CA399"/>
-    <SolidColorBrush x:Key="MauVienChon" Color="#1F7A5A"/>
-    <SolidColorBrush x:Key="MauChonDong" Color="#1F7A5A"/>
+    <SolidColorBrush x:Key="MauHangVang" Color="#FFF2C2"/>
+    <SolidColorBrush x:Key="MauVienVang" Color="#E5B432"/>
+    <SolidColorBrush x:Key="MauHangBac" Color="#E9EFF4"/>
+    <SolidColorBrush x:Key="MauVienBac" Color="#9BAAB8"/>
+    <SolidColorBrush x:Key="MauHangDong" Color="#FBE4D0"/>
+    <SolidColorBrush x:Key="MauVienDong" Color="#D48854"/>
+
+    <SolidColorBrush x:Key="MauChuNhan" Color="#126248"/>
+    <SolidColorBrush x:Key="MauTrangTriChu" Color="#7F9B8F"/>
+    <SolidColorBrush x:Key="MauVienChon" Color="#16805E"/>
+    <SolidColorBrush x:Key="MauChonDong" Color="#16805E"/>
 
     <!-- Bóng đổ nhẹ dùng cho khung trung tâm -->
-    <DropShadowEffect x:Key="BongKhungNhe" Color="#0F241C" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.07"/>
+    <DropShadowEffect x:Key="BongKhungNhe" Color="#0F241C" BlurRadius="24" ShadowDepth="5" Direction="270" Opacity="0.08"/>
 
     <!-- ====================================== -->
     <!-- 2. STYLE NÚT BẤM                       -->
     <!-- ====================================== -->
 
-    <!-- Nút hành động chính (Xanh rừng nổi bật) -->
+    <!-- Nút hành động chính (Ngọc lục bảo nổi bật) -->
     <Style x:Key="NutChinh" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="{DynamicResource MauXanh}"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChuNutChinh}"/>
@@ -69,7 +80,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="11"
+                            CornerRadius="12"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter
                             HorizontalAlignment="Center"
@@ -96,6 +107,14 @@
         </Setter>
     </Style>
 
+    <!-- Nút Cam hổ phách nổi bật (dành cho Đấu 1 vs 1) -->
+    <Style x:Key="NutCam" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{DynamicResource MauCamNen}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauCamChu}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauCamVien}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+    </Style>
+
     <!-- Nút phụ trung tính, đồng nhất Sáng/Tối -->
     <Style x:Key="NutPhu" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
         <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
@@ -114,13 +133,13 @@
 
     <!-- Nút nhấn vàng ấm (Gợi ý) -->
     <Style x:Key="NutVang" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
-        <Setter Property="Background" Value="{DynamicResource MauVang}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="Background" Value="{DynamicResource MauCamNen}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauCamChu}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauCamVien}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
-    <!-- Nút cảnh báo nhẹ (Xóa, Thoát) -->
+    <!-- Nút cảnh báo nhẹ (Xóa, Thoát, Rời phòng) -->
     <Style x:Key="NutHong" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
         <Setter Property="Background" Value="{DynamicResource MauHong}"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChuHong}"/>
@@ -128,13 +147,13 @@
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
-    <!-- Nút chọn kích thước bàn ở Trang chủ (nổi bật rõ khi Tag=True) -->
+    <!-- Nút chọn kích thước bàn ở Trang chủ & Sảnh 1v1 (nổi bật rõ khi Tag=True) -->
     <Style x:Key="NutCheDo" TargetType="{x:Type Button}">
         <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
         <Setter Property="BorderThickness" Value="1.5"/>
-        <Setter Property="Padding" Value="6,10"/>
+        <Setter Property="Padding" Value="5,10"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 
@@ -199,28 +218,28 @@
                                         <ScaleTransform ScaleX="1" ScaleY="1"/>
                                     </Grid.RenderTransform>
 
-                                    <!-- Mặt úp: xanh rừng tươi với khung chỉ tinh tế kiểu mặt lưng thẻ bài -->
+                                    <!-- Mặt úp: xanh ngọc tươi với khung chỉ đôi tinh tế kiểu mặt lưng thẻ bài -->
                                     <Border x:Name="MatUp" Background="{DynamicResource MauLaBai}"
                                             BorderBrush="{DynamicResource MauLaBaiVien}"
                                             BorderThickness="1.5"
-                                            CornerRadius="13" Opacity="1">
+                                            CornerRadius="14" Opacity="1">
                                         <Grid>
-                                            <Border x:Name="KhungChiLung" Margin="5" CornerRadius="9"
-                                                    BorderBrush="#38FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
-                                            <TextBlock x:Name="ChuMatUp" Text="?" Foreground="#E8FFFFFF"
-                                                       FontFamily="Segoe UI" FontSize="22" FontWeight="SemiBold"
+                                            <Border x:Name="KhungChiLung" Margin="5" CornerRadius="10"
+                                                    BorderBrush="#42FFFFFF" BorderThickness="1.2" IsHitTestVisible="False"/>
+                                            <TextBlock x:Name="ChuMatUp" Text="✦" Foreground="#EAFFFFFF"
+                                                       FontFamily="Segoe UI" FontSize="24" FontWeight="SemiBold"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                             <!-- Lớp sáng nhẹ khi rê chuột giúp thẻ sống động mà không xung đột animation -->
-                                            <Border x:Name="LopSangHover" Background="White" CornerRadius="12"
+                                            <Border x:Name="LopSangHover" Background="White" CornerRadius="13"
                                                     Opacity="0" IsHitTestVisible="False"/>
                                         </Grid>
                                     </Border>
 
-                                    <!-- Mặt ngửa: nền sáng ấm làm nổi bật hình vẽ động vật -->
+                                    <!-- Mặt ngửa: nền kem ấm làm nổi bật hình vẽ động vật -->
                                     <Border x:Name="MatNgua" Background="{DynamicResource MauLaBaiMo}"
                                             BorderBrush="{DynamicResource MauVien}"
                                             BorderThickness="1.5"
-                                            CornerRadius="13" Opacity="0">
+                                            CornerRadius="14" Opacity="0">
                                         <Grid>
                                             <Image Source="{Binding DuongDanAnh}" Stretch="Uniform" Margin="7"
                                                    RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -236,11 +255,11 @@
 
                                     <!-- Viền phản hồi không chặn thao tác chuột. -->
                                     <Border x:Name="VienDung" BorderBrush="#1FA36E" BorderThickness="3.5"
-                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
+                                            CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
                                     <Border x:Name="VienSai" BorderBrush="#E5484D" BorderThickness="3.5"
-                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
+                                            CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
                                     <Border x:Name="VienGoiY" BorderBrush="#F59E0B" BorderThickness="3.5"
-                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
+                                            CornerRadius="14" Opacity="0" IsHitTestVisible="False"/>
                                 </Grid>
                             </Grid>
                         </Grid>
@@ -248,10 +267,10 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.14"/>
+                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.16"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.22"/>
+                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.24"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding DuongDanAnh}" Value="">
                             <Setter TargetName="ChuThayAnh" Property="Visibility" Value="Visible"/>
@@ -313,7 +332,7 @@
                         </MultiDataTrigger>
                         <!-- Cặp ghép đúng: nền xanh nhẹ và viền xanh lá rõ nét -->
                         <DataTrigger Binding="{Binding DaGhep}" Value="True">
-                            <Setter TargetName="MatNgua" Property="BorderBrush" Value="#22A06B"/>
+                            <Setter TargetName="MatNgua" Property="BorderBrush" Value="#1DA66F"/>
                             <Setter TargetName="MatNgua" Property="BorderThickness" Value="2"/>
                             <Setter TargetName="MatNgua" Property="Background" Value="{DynamicResource MauLaBaiGhep}"/>
                             <Setter TargetName="MatUp" Property="Opacity" Value="0"/>
@@ -403,7 +422,7 @@
     </Style>
 
     <!-- ====================================== -->
-    <!-- 4. STYLE THẺ & CHỮ                     -->
+    <!-- 4. STYLE THẺ CHỈ SỐ SẮC THÁI DỊU      -->
     <!-- ====================================== -->
 
     <Style x:Key="TheThongKe" TargetType="{x:Type Border}">
@@ -415,20 +434,24 @@
         <Setter Property="Margin" Value="4"/>
     </Style>
 
+    <!-- Ngọc lục bảo dịu (Điểm số / Tổng số ván) -->
     <Style x:Key="TheXanh" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
         <Setter Property="Background" Value="{DynamicResource MauXanhNhat}"/>
     </Style>
 
+    <!-- Xanh băng dịu (Số lượt / Điểm trung bình) -->
     <Style x:Key="TheMint" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Background" Value="{DynamicResource MauMint}"/>
     </Style>
 
+    <!-- Vàng mật ong ấm (Thời gian / Điểm cao nhất) -->
     <Style x:Key="TheVang" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Background" Value="{DynamicResource MauVang}"/>
     </Style>
 
+    <!-- San hô dịu (Số cặp / Thời gian TB) -->
     <Style x:Key="TheHong" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Background" Value="{DynamicResource MauHong}"/>
     </Style>
 
     <Style x:Key="TieuDeLon" TargetType="{x:Type TextBlock}">
@@ -496,7 +519,7 @@
     <!-- ====================================== -->
 
     <Style x:Key="ThanhTienDoManh" TargetType="{x:Type ProgressBar}">
-        <Setter Property="Height" Value="6"/>
+        <Setter Property="Height" Value="7"/>
         <Setter Property="Foreground" Value="{DynamicResource MauTienDo}"/>
         <Setter Property="Background" Value="{DynamicResource MauThanhTienDo}"/>
         <Setter Property="Template">
@@ -505,11 +528,11 @@
                     <Grid>
                         <Border x:Name="PART_Track"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="3"/>
+                                CornerRadius="3.5"/>
                         <Border x:Name="PART_Indicator"
                                 HorizontalAlignment="Left"
                                 Background="{TemplateBinding Foreground}"
-                                CornerRadius="3"/>
+                                CornerRadius="3.5"/>
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -523,7 +546,7 @@
     <Style TargetType="DataGridColumnHeader">
         <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChuPhu}"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="12.5"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>

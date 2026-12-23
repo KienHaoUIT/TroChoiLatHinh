@@ -11,7 +11,7 @@
                     BorderThickness="1"
                     CornerRadius="22"
                     Padding="32,28"
-                    Width="500"
+                    Width="510"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Margin="12,16"
@@ -19,7 +19,7 @@
 
                 <StackPanel>
                     <TextBlock Text="🏆" Style="{StaticResource CupChienThang}"
-                               FontSize="58"
+                               FontSize="60"
                                HorizontalAlignment="Center"/>
 
                     <TextBlock Text="Chúc mừng bạn!"
@@ -40,49 +40,49 @@
                     <TextBlock Style="{StaticResource MoTa}"
                                HorizontalAlignment="Center"
                                Margin="0,0,0,20">
-                        <Run Text="{Binding TenNguoiChoi, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauChu}"/>
+                        <Run Text="👤 "/><Run Text="{Binding TenNguoiChoi, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauChu}"/>
                         <Run Text="  ·  "/>
                         <Run Text="{Binding TenCheDo, Mode=OneWay}"/>
                     </TextBlock>
 
-                    <!-- Bốn chỉ số kết quả gọn gàng -->
+                    <!-- Bốn thẻ chỉ số sắc thái dịu riêng biệt + icon rõ nét -->
                     <UniformGrid Columns="2" Rows="2" Margin="-4,0">
                         <Border Style="{StaticResource TheXanh}">
                             <StackPanel>
-                                <TextBlock Text="Điểm số" Style="{StaticResource MoTa}" FontSize="12"/>
+                                <TextBlock Text="⭐ Điểm số" Style="{StaticResource MoTa}" FontSize="12.5"/>
                                 <TextBlock Text="{Binding DiemSo}"
-                                           FontSize="26" FontWeight="Bold"
+                                           FontSize="27" FontWeight="Bold"
                                            Foreground="{DynamicResource MauXanhDam}"
-                                           Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
-
-                        <Border Style="{StaticResource TheMint}">
-                            <StackPanel>
-                                <TextBlock Text="Thời gian" Style="{StaticResource MoTa}" FontSize="12"/>
-                                <TextBlock Text="{Binding ThoiGianHienThi}"
-                                           FontSize="26" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChu}"
                                            Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource TheVang}">
                             <StackPanel>
-                                <TextBlock Text="Số lượt lật" Style="{StaticResource MoTa}" FontSize="12"/>
+                                <TextBlock Text="⏱ Thời gian" Style="{StaticResource MoTa}" FontSize="12.5"/>
+                                <TextBlock Text="{Binding ThoiGianHienThi}"
+                                           FontSize="27" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuVang}"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource TheMint}">
+                            <StackPanel>
+                                <TextBlock Text="🔄 Số lượt lật" Style="{StaticResource MoTa}" FontSize="12.5"/>
                                 <TextBlock Text="{Binding SoLuotLat}"
-                                           FontSize="26" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChu}"
+                                           FontSize="27" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuBien}"
                                            Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource TheHong}">
                             <StackPanel>
-                                <TextBlock Text="Số cặp đã ghép" Style="{StaticResource MoTa}" FontSize="12"/>
+                                <TextBlock Text="🐾 Số cặp đã ghép" Style="{StaticResource MoTa}" FontSize="12.5"/>
                                 <TextBlock Text="{Binding SoCapDaTim}"
-                                           FontSize="26" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChu}"
+                                           FontSize="27" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuHong}"
                                            Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
@@ -103,7 +103,7 @@
                                 Command="{Binding ChoiLaiCommand}"
                                 Style="{StaticResource NutChinh}"
                                 Height="44" Margin="4,0"/>
-                        <Button Content="⌂  Về trang chủ"
+                        <Button Content="🏠  Về trang chủ"
                                 Command="{Binding VeTrangChuCommand}"
                                 Style="{StaticResource NutPhu}"
                                 Height="44" Margin="4,0"/>

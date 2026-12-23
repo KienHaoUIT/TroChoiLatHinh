@@ -77,6 +77,7 @@ namespace TroChoiLatHinh.ViewModel
                 _dangLuuKetQua = value;
                 OnPropertyChanged();
                 ChoiLaiCommand.CapNhatTrangThai();
+                MoDauOnlineCommand?.CapNhatTrangThai();
                 XemLichSuCommand.CapNhatTrangThai();
                 XemBangXepHangCommand.CapNhatTrangThai();
                 XemThongKeCommand.CapNhatTrangThai();

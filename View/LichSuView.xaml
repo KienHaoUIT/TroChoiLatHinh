@@ -27,7 +27,7 @@
                         VerticalAlignment="Center"/>
                 <StackPanel>
                     <TextBlock Text="📋 Lịch sử chơi" Style="{StaticResource TieuDeLon}" FontSize="24"/>
-                    <TextBlock Text="Tìm kiếm, lọc, sửa tên hoặc xóa các ván đã lưu trong SQL Server."
+                    <TextBlock Text="Tìm kiếm, lọc, sửa tên hoặc xóa các ván đã lưu trên Supabase."
                                Style="{StaticResource MoTa}" Margin="0,3,0,0"/>
                 </StackPanel>
             </DockPanel>
@@ -64,10 +64,10 @@
                                       Background="{DynamicResource MauTrang}"
                                       Height="40" FontSize="13.5" Margin="0,0,8,0"/>
 
-                            <Button Grid.Column="2" Content="Tìm kiếm" Command="{Binding TimKiemLichSuCommand}"
-                                    Style="{StaticResource NutChinh}" Height="40" Padding="16,0" Margin="0,0,8,0"/>
-                            <Button Grid.Column="3" Content="Bỏ lọc" Command="{Binding XoaBoLocLichSuCommand}"
-                                    Style="{StaticResource NutPhu}" Height="40" Padding="14,0"/>
+                            <Button Grid.Column="2" Content="🔍 Tìm kiếm" Command="{Binding TimKiemLichSuCommand}"
+                                    Style="{StaticResource NutChinh}" Height="40" Padding="15,0" Margin="0,0,8,0"/>
+                            <Button Grid.Column="3" Content="✖ Bỏ lọc" Command="{Binding XoaBoLocLichSuCommand}"
+                                    Style="{StaticResource NutPhu}" Height="40" Padding="13,0"/>
                         </Grid>
 
                         <TextBlock Text="{Binding MoTaBoLocLichSu}" Style="{StaticResource MoTa}"
@@ -78,11 +78,11 @@
                 <!-- Sửa tên / Xóa dòng đang chọn -->
                 <DockPanel LastChildFill="True">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                        <Button Content="Lưu tên" Command="{Binding SuaKetQuaCommand}"
+                        <Button Content="💾 Lưu tên" Command="{Binding SuaKetQuaCommand}"
                                 Style="{StaticResource NutMint}" Height="38" Padding="14,0" Margin="8,0,0,0"/>
-                        <Button Content="Xóa" Command="{Binding XoaKetQuaCommand}"
+                        <Button Content="🗑 Xóa" Command="{Binding XoaKetQuaCommand}"
                                 Style="{StaticResource NutHong}" Height="38" Padding="14,0" Margin="8,0,0,0"/>
-                        <Button Content="Làm mới" Command="{Binding LamMoiLichSuCommand}"
+                        <Button Content="🔄 Làm mới" Command="{Binding LamMoiLichSuCommand}"
                                 Style="{StaticResource NutPhu}" Height="38" Padding="14,0" Margin="8,0,0,0"/>
                     </StackPanel>
                     <TextBox Text="{Binding TenNguoiChoiMoi, UpdateSourceTrigger=PropertyChanged}"
@@ -112,16 +112,16 @@
                       GridLinesVisibility="Horizontal"
                       RowBackground="{DynamicResource MauTrang}"
                       AlternatingRowBackground="{DynamicResource MauNen}"
-                      ColumnHeaderHeight="38"
+                      ColumnHeaderHeight="40"
                       RowHeight="40">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="120" Width="*"/>
-                    <DataGridTextColumn Header="Chế độ" Binding="{Binding CheDoHienThi}" Width="90"/>
-                    <DataGridTextColumn Header="Số lượt" Binding="{Binding SoLuotLat}" Width="80"/>
-                    <DataGridTextColumn Header="Thời gian" Binding="{Binding ThoiGianHienThi}" Width="95"/>
-                    <DataGridTextColumn Header="Số cặp" Binding="{Binding SoCapTimDuoc}" Width="75"/>
-                    <DataGridTextColumn Header="Điểm" Binding="{Binding DiemSo}" Width="80"/>
-                    <DataGridTextColumn Header="Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="150"/>
+                    <DataGridTextColumn Header="👤 Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="120" Width="*"/>
+                    <DataGridTextColumn Header="🎯 Chế độ" Binding="{Binding CheDoHienThi}" Width="95"/>
+                    <DataGridTextColumn Header="🔄 Lượt" Binding="{Binding SoLuotLat}" Width="80"/>
+                    <DataGridTextColumn Header="⏱ Thời gian" Binding="{Binding ThoiGianHienThi}" Width="105"/>
+                    <DataGridTextColumn Header="🐾 Cặp" Binding="{Binding SoCapTimDuoc}" Width="75"/>
+                    <DataGridTextColumn Header="⭐ Điểm" Binding="{Binding DiemSo}" Width="85"/>
+                    <DataGridTextColumn Header="📅 Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="155"/>
                 </DataGrid.Columns>
             </DataGrid>
 

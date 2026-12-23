@@ -40,7 +40,7 @@ namespace TroChoiLatHinh.ViewModel
             : "Mỗi gợi ý trừ 50 điểm";
 
         private bool CoTheTamDung() => LaManHinhChoi && !_daDong && !DangLuuKetQua
-            && SoCapDaTim < SoCapCanTim && !_dangTamDung;
+            && !DangDauOnline && SoCapDaTim < SoCapCanTim && !_dangTamDung;
         private bool CoTheTiepTuc() => LaManHinhChoi && !_daDong && !DangLuuKetQua && _dangTamDung;
         private bool CoTheGoiY() => CoTheTamDung() && !_dangChoLatLai && !_dangGoiY
             && _laBaiThuNhat == null && SoGoiYConLai > 0;

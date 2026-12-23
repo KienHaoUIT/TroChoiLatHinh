@@ -16,7 +16,7 @@
                 BorderBrush="{DynamicResource MauVien}"
                 BorderThickness="1"
                 CornerRadius="16"
-                Padding="16,11"
+                Padding="16,10"
                 Margin="0,0,0,10">
             <DockPanel LastChildFill="True">
                 <!-- Cụm nút thao tác bên phải -->
@@ -24,72 +24,108 @@
                     <Button Command="{Binding GoiYCommand}"
                             Style="{StaticResource NutVang}"
                             FontSize="13" Padding="12,8" Margin="0,0,7,0"
+                            Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"
                             ToolTip="Mở một cặp chưa ghép trong 1,2 giây (tối đa 3 lần, -50 điểm/lần)">
                         <TextBlock><Run Text="💡 Gợi ý ("/><Run Text="{Binding SoGoiYConLai, Mode=OneWay}"/><Run Text=")"/></TextBlock>
                     </Button>
                     <Button Content="⏸ Tạm dừng" Command="{Binding TamDungCommand}"
-                            Style="{StaticResource NutPhu}" FontSize="13" Padding="12,8" Margin="0,0,7,0"/>
-                    <Button Content="↻ Chơi lại" Command="{Binding ChoiLaiCommand}"
-                            Style="{StaticResource NutPhu}" FontSize="13" Padding="12,8" Margin="0,0,7,0"/>
-                    <Button Content="⌂ Trang chủ" Command="{Binding VeTrangChuCommand}"
+                            Style="{StaticResource NutPhu}" FontSize="13" Padding="12,8" Margin="0,0,7,0"
+                            Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"/>
+                    <Button Content="🔄 Chơi lại" Command="{Binding ChoiLaiCommand}"
+                            Style="{StaticResource NutPhu}" FontSize="13" Padding="12,8" Margin="0,0,7,0"
+                            Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"/>
+                    <Button Content="🏠 Trang chủ" Command="{Binding VeTrangChuCommand}"
                             Style="{StaticResource NutPhu}" FontSize="13" Padding="12,8"/>
                 </StackPanel>
 
-                <!-- Thông tin người chơi + chỉ số trực tiếp bên trái -->
+                <!-- Thông tin người chơi + 3 thẻ chỉ số màu dịu dễ nhìn nhanh -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <StackPanel VerticalAlignment="Center">
                         <TextBlock Text="{Binding TenNguoiChoi}"
                                    FontSize="15" FontWeight="Bold"
                                    Foreground="{DynamicResource MauChu}"
-                                   MaxWidth="170" TextTrimming="CharacterEllipsis"/>
+                                   MaxWidth="165" TextTrimming="CharacterEllipsis"/>
                         <TextBlock Text="{Binding TenCheDo}"
                                    FontSize="12" FontWeight="SemiBold"
                                    Foreground="{DynamicResource MauXanh}"/>
                     </StackPanel>
 
-                    <Border Width="1" Height="30" Background="{DynamicResource MauVien}" Margin="16,0"/>
+                    <Border Width="1" Height="32" Background="{DynamicResource MauVien}" Margin="14,0"/>
 
-                    <!-- Ba chỉ số gọn, dễ quét mắt -->
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <StackPanel Margin="0,0,20,0">
-                            <TextBlock Text="Lượt lật" FontSize="11.5" Foreground="{DynamicResource MauChuPhu}"/>
-                            <TextBlock Text="{Binding SoLuotLat}" FontSize="17" FontWeight="Bold"
-                                       Foreground="{DynamicResource MauChu}"/>
-                        </StackPanel>
+                        <!-- Lượt lật -->
+                        <Border Background="{DynamicResource MauMint}" CornerRadius="10" Padding="10,5" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="🔄 Lượt" FontSize="11" Foreground="{DynamicResource MauChuPhu}"/>
+                                <TextBlock Text="{Binding SoLuotLat}" FontSize="16" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuBien}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
 
-                        <StackPanel Margin="0,0,20,0">
-                            <TextBlock Text="Cặp đã ghép" FontSize="11.5" Foreground="{DynamicResource MauChuPhu}"/>
-                            <TextBlock FontSize="17" FontWeight="Bold" Foreground="{DynamicResource MauXanh}">
-                                <Run Text="{Binding SoCapDaTim, Mode=OneWay}"/>
-                                <Run Text="/" Foreground="{DynamicResource MauChuPhu}" FontWeight="Normal"/>
-                                <Run Text="{Binding SoCapCanTim, Mode=OneWay}"/>
-                            </TextBlock>
-                        </StackPanel>
+                        <!-- Cặp đã ghép -->
+                        <Border Background="{DynamicResource MauXanhNhat}" CornerRadius="10" Padding="10,5" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="🐾 Cặp" FontSize="11" Foreground="{DynamicResource MauChuPhu}"/>
+                                <TextBlock FontSize="16" FontWeight="Bold" Foreground="{DynamicResource MauXanhDam}" HorizontalAlignment="Center">
+                                    <Run Text="{Binding SoCapDaTim, Mode=OneWay}"/><Run Text="/" Foreground="{DynamicResource MauChuPhu}" FontWeight="Normal"/><Run Text="{Binding SoCapCanTim, Mode=OneWay}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
 
-                        <StackPanel>
-                            <TextBlock Text="Thời gian" FontSize="11.5" Foreground="{DynamicResource MauChuPhu}"/>
-                            <TextBlock Text="{Binding ThoiGianHienThi}" FontSize="17" FontWeight="Bold"
-                                       Foreground="{DynamicResource MauChu}"/>
-                        </StackPanel>
+                        <!-- Thời gian -->
+                        <Border Background="{DynamicResource MauVang}" CornerRadius="10" Padding="10,5">
+                            <StackPanel>
+                                <TextBlock Text="⏱ Thời gian" FontSize="11" Foreground="{DynamicResource MauChuPhu}"/>
+                                <TextBlock Text="{Binding ThoiGianHienThi}" FontSize="16" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuVang}" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </StackPanel>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- Thanh tiến độ mảnh + dòng trạng thái gợi ý -->
+        <!-- Thanh tiến độ mảnh + dòng trạng thái (Chơi đơn hoặc Đấu 1 vs 1) -->
         <StackPanel Grid.Row="1" Margin="4,0,4,10">
             <ProgressBar Minimum="0"
                          Maximum="{Binding SoCapCanTim}"
                          Value="{Binding SoCapDaTim, Mode=OneWay}"
                          Style="{StaticResource ThanhTienDoManh}"/>
-            <DockPanel Margin="0,5,0,0">
+
+            <!-- Trạng thái chơi đơn -->
+            <DockPanel Margin="0,5,0,0"
+                       Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}">
                 <TextBlock DockPanel.Dock="Right" Style="{StaticResource MoTa}" FontSize="12">
                     <TextBlock.Text>
-                        <Binding Path="DiemTruGoiY" Mode="OneWay" StringFormat="Điểm trừ gợi ý: -{0}"/>
+                        <Binding Path="DiemTruGoiY" Mode="OneWay" StringFormat="💡 Điểm trừ gợi ý: -{0}"/>
                     </TextBlock.Text>
                 </TextBlock>
                 <TextBlock Text="{Binding TrangThaiGoiY}" Style="{StaticResource MoTa}" FontSize="12"/>
             </DockPanel>
+
+            <!-- Dải tiến độ trực tiếp của đối thủ khi đấu 1 vs 1 Online -->
+            <Border Background="{DynamicResource MauCamNen}"
+                    BorderBrush="{DynamicResource MauCamVien}"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="12,7"
+                    Margin="0,7,0,0"
+                    Visibility="{Binding DangDauOnline, Converter={StaticResource ChuyenBoolean}}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Right"
+                               Text="{Binding TienDoDoiThuHienThi}"
+                               FontSize="13" FontWeight="Bold"
+                               Foreground="{DynamicResource MauCamChu}"
+                               VerticalAlignment="Center"/>
+                    <TextBlock FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource MauChu}"
+                               VerticalAlignment="Center">
+                        <TextBlock.Text>
+                            <Binding Path="MaPhongHienTai" Mode="OneWay" StringFormat="⚔ Đấu 1 vs 1 · Phòng {0} · Giải nhanh hơn đối thủ để giành cúp!"/>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DockPanel>
+            </Border>
         </StackPanel>
 
         <!-- Bàn thẻ bài chiếm trọn không gian trung tâm -->
@@ -122,6 +158,8 @@
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20">
                         <Border Width="64" Height="64" CornerRadius="20"
                                 Background="{DynamicResource MauXanhNhat}"
+                                BorderBrush="{DynamicResource MauXanh}"
+                                BorderThickness="1.5"
                                 HorizontalAlignment="Center" Margin="0,0,0,14">
                             <TextBlock Text="⏸" FontSize="28" Foreground="{DynamicResource MauXanhDam}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>

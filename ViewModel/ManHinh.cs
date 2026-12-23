@@ -1,6 +1,6 @@
 namespace TroChoiLatHinh.ViewModel
 {
-    // Bảy màn hình của ứng dụng; tại một thời điểm chỉ có đúng một màn hình hiển thị.
+    // Tám màn hình của ứng dụng; tại một thời điểm chỉ có đúng một màn hình hiển thị.
     public enum ManHinh
     {
         TrangChu,
@@ -9,6 +9,7 @@ namespace TroChoiLatHinh.ViewModel
         LichSu,
         BangXepHang,
         ThongKe,
-        CaiDat
+        CaiDat,
+        DauOnline
     }
 }
