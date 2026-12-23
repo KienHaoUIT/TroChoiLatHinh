@@ -754,6 +754,54 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Hiệu ứng nhảy chữ Combo bật nảy gọn nhẹ (không dùng DropShadowEffect để giữ FPS mượt) -->
+    <Style x:Key="HieuUngComboPop" TargetType="Border">
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <TransformGroup>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    <TranslateTransform Y="0"/>
+                </TransformGroup>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding HienThongBaoCombo}" Value="True"/>
+                    <Condition Binding="{Binding BatHieuUngChuyenDong}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                        <Storyboard Duration="0:0:1.1" FillBehavior="Stop">
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.65"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.15" Value="1.12"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleY)">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.65"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.15" Value="1.12"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.Y)">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="14"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.15" Value="-3"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.28" Value="0"/>
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.12" Value="1"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.85" Value="1"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:1.1" Value="0"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <!-- Mẫu hiển thị một lá bài, dùng chung cho mọi kích thước bàn -->
     <DataTemplate x:Key="MauHienThiLaBai">
         <Button Style="{StaticResource NutLaBai}"

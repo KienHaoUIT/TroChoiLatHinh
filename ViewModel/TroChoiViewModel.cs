@@ -434,6 +434,7 @@ namespace TroChoiLatHinh.ViewModel
                 _laBaiThuHai.DaGhep = true;
 
                 SoCapDaTim++;
+                GhiNhanGhepDungCombo();
                 if (SoCapDaTim < SoCapCanTim) _amThanh.Phat("ghep-dung");
 
                 _laBaiThuNhat = null;
@@ -452,7 +453,8 @@ namespace TroChoiLatHinh.ViewModel
             }
             else
             {
-                // Hai lá không giống nhau: chờ 0,8 giây rồi úp lại.
+                // Hai lá không giống nhau: ngắt chuỗi combo và chờ 0,8 giây rồi úp lại.
+                NgatChuoiCombo();
                 _dangChoLatLai = true;
                 _laBaiThuNhat.GhepSai = true;
                 _laBaiThuHai.GhepSai = true;
@@ -511,8 +513,8 @@ namespace TroChoiLatHinh.ViewModel
             _thoiGianHoatDong.Stop();
             CapNhatThoiGian();
 
-            // Tính điểm trước khi chuyển sang màn hình kết quả.
-            DiemSo = TinhDiem.Tinh(SoLuotLat, ThoiGianGiay, DiemTruGoiY);
+            // Tính điểm trước khi chuyển sang màn hình kết quả (cộng điểm thưởng combo).
+            DiemSo = TinhDiem.Tinh(SoLuotLat, ThoiGianGiay, DiemTruGoiY, TongDiemThuongCombo);
 
             // Cập nhật câu đánh giá theo thời gian và chế độ.
             OnPropertyChanged(nameof(DanhGiaKetQua));

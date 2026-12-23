@@ -100,6 +100,23 @@
                         </ItemsControl>
                     </Grid>
 
+                    <!-- Huy hiệu thông báo Combo nổi bật phía trên bàn chơi (không chặn click chuột) -->
+                    <Border Style="{StaticResource HieuUngComboPop}"
+                            Background="{StaticResource NenNutDau1v1}"
+                            BorderBrush="#99FFFFFF"
+                            BorderThickness="2"
+                            CornerRadius="20"
+                            Padding="20,9"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Panel.ZIndex="4"
+                            IsHitTestVisible="False"
+                            Visibility="{Binding HienThongBaoCombo, Converter={StaticResource ChuyenBoolean}}">
+                        <TextBlock Text="{Binding ChuThongBaoCombo}"
+                                   FontSize="16" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+
                     <!-- Lớp che kín khi tạm dừng -->
                     <Border Background="{DynamicResource MauTamDung}" CornerRadius="13" Panel.ZIndex="5"
                             Visibility="{Binding DangTamDung, Converter={StaticResource ChuyenBoolean}}">
@@ -187,6 +204,22 @@
                                         <Binding Path="DiemTruGoiY" Mode="OneWay" StringFormat="Điểm trừ gợi ý: -{0}"/>
                                     </TextBlock.Text>
                                 </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Thẻ Combo liên tiếp -->
+                        <Border Background="{DynamicResource MauVang}"
+                                BorderBrush="{DynamicResource MauVienVang}"
+                                BorderThickness="1"
+                                CornerRadius="12" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding NhanComboHienTai}"
+                                           FontWeight="Bold" FontSize="14"
+                                           Foreground="{DynamicResource MauChuVang}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding MoTaComboSidebar}"
+                                           Style="{StaticResource MoTa}"
+                                           FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
 

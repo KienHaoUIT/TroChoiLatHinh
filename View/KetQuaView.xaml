@@ -91,6 +91,11 @@
                     <TextBlock Text="{Binding TomTatGoiY}" Style="{StaticResource MoTa}"
                                FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0"/>
 
+                    <TextBlock Text="{Binding TomTatCombo}"
+                               FontSize="12.5" FontWeight="SemiBold"
+                               Foreground="{DynamicResource MauChuVang}"
+                               TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
                     <TextBlock Text="{Binding ThongBaoKetQua}"
                                Style="{StaticResource MoTa}"
                                FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap"
