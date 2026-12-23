@@ -168,6 +168,9 @@ namespace TroChoiLatHinh.ViewModel
                     OnPropertyChanged(nameof(TenCheDo));
                     OnPropertyChanged(nameof(MoTaCheDo));
                     OnPropertyChanged(nameof(MoTaTimeAttackTrangChu));
+                    OnPropertyChanged(nameof(CoGoiYTrongVan));
+                    OnPropertyChanged(nameof(LaTimeAttackTrumCuoi));
+                    OnPropertyChanged(nameof(CoTamDungTrongVan));
                     OnPropertyChanged(nameof(LaCheDo2x2));
                     OnPropertyChanged(nameof(LaCheDo3x3));
                     OnPropertyChanged(nameof(LaCheDo4x4));
@@ -401,7 +404,12 @@ namespace TroChoiLatHinh.ViewModel
             var ban = TaoBanChoi.Tao(KichThuocBan, ngauNhien,
                 BatHieuUngChuyenDong, TaiAnhDongVat.TimDuongDanAnh);
             DanhSachLaBai.Clear();
-            foreach (var laBai in ban) DanhSachLaBai.Add(laBai);
+            bool anKhiDaGhep = LaTimeAttackTrumCuoi;
+            foreach (var laBai in ban)
+            {
+                laBai.AnKhiDaGhep = anKhiDaGhep;
+                DanhSachLaBai.Add(laBai);
+            }
         }
 
         // Xử lý khi người chơi nhấn vào một lá bài.
@@ -444,7 +452,11 @@ namespace TroChoiLatHinh.ViewModel
 
                 SoCapDaTim++;
                 GhiNhanGhepDungCombo();
-                if (SoCapDaTim < SoCapCanTim) _amThanh.Phat("ghep-dung");
+                if (SoCapDaTim < SoCapCanTim)
+                {
+                    _amThanh.Phat("ghep-dung");
+                    KiemTraTrollDoiCho();
+                }
 
                 _laBaiThuNhat = null;
                 _laBaiThuHai = null;
@@ -468,8 +480,14 @@ namespace TroChoiLatHinh.ViewModel
                 _laBaiThuNhat.GhepSai = true;
                 _laBaiThuHai.GhepSai = true;
                 _amThanh.Phat("ghep-sai");
-                _hanLatSai = _thoiGianHoatDong.Elapsed + TimeSpan.FromMilliseconds(800);
+                // Trùm cuối: lộ mặt sai chỉ 0,5 giây.
+                _hanLatSai = _thoiGianHoatDong.Elapsed + TimeSpan.FromMilliseconds(LaTimeAttackTrumCuoi ? 500 : 800);
                 HenGioTheoHan(_dongHoLatSai, _hanLatSai);
+                if (GhiNhanLatSaiTimeAttack())
+                {
+                    XuLyHetGioTimeAttack(hetLuotSai: true);
+                    return;
+                }
             }
 
             CapNhatLenhChoi();
@@ -514,22 +532,27 @@ namespace TroChoiLatHinh.ViewModel
                 XuLyHetGioTimeAttack();
         }
 
-        private void XuLyHetGioTimeAttack()
+        private void XuLyHetGioTimeAttack(bool hetLuotSai = false)
         {
             _dongHo.Stop();
             _dongHoLatSai.Stop();
             _dongHoGoiY.Stop();
             _dongHoCombo.Stop();
+            _dongHoDoiCho.Stop();
             _thoiGianHoatDong.Stop();
             UpCapGoiY();
+            TatHighlightDoiCho();
             _dangGoiY = false;
             _dangDongGoiY = false;
             _dangChoLatLai = true;
             _daThuaTimeAttack = true;
+            _thuaDoHetLuotSai = hetLuotSai;
             _thoiGianConLaiGiay = 0;
             DiemSo = 0;
             _amThanh.Phat("ghep-sai");
-            ThongBaoKetQua = "Hết thời gian! Chế độ Time Attack chỉ lưu kết quả khi bạn chiến thắng.";
+            ThongBaoKetQua = hetLuotSai
+                ? $"Bạn đã dùng hết {GioiHanLanSaiHienTai} lượt sai! Chế độ Time Attack chỉ lưu kết quả khi bạn chiến thắng."
+                : "Hết thời gian! Chế độ Time Attack chỉ lưu kết quả khi bạn chiến thắng.";
             OnPropertyChanged(nameof(DanhGiaKetQua));
             CapNhatTrangThaiTimeAttack();
             CapNhatLenhChoi();

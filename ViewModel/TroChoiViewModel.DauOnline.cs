@@ -65,6 +65,8 @@ namespace TroChoiLatHinh.ViewModel
                 if (SetProperty(ref _dangDauOnline, value))
                 {
                     OnPropertyChanged(nameof(LaCheDoChoiDon));
+                    OnPropertyChanged(nameof(CoGoiYTrongVan));
+                    OnPropertyChanged(nameof(CoTamDungTrongVan));
                     ChoiLaiCommand.CapNhatTrangThai();
                     CapNhatLenhChoi();
                 }

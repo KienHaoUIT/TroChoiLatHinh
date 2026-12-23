@@ -7,6 +7,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -16,13 +17,13 @@
                 <Button Command="{Binding GoiYCommand}"
                         Style="{StaticResource NutVang}"
                         Padding="14,9" Margin="0,0,8,0"
-                        Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"
+                        Visibility="{Binding CoGoiYTrongVan, Converter={StaticResource ChuyenBoolean}}"
                         ToolTip="Mở một cặp trong 1,2 giây; tối đa 3 lần, trừ 50 điểm/lần.">
                     <TextBlock><Run Text="💡 Gợi ý ("/><Run Text="{Binding SoGoiYConLai, Mode=OneWay}"/><Run Text=")"/></TextBlock>
                 </Button>
                 <Button Content="⏸ Tạm dừng" Command="{Binding TamDungCommand}"
                         Style="{StaticResource NutMint}" Padding="14,9" Margin="0,0,8,0"
-                        Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"/>
+                        Visibility="{Binding CoTamDungTrongVan, Converter={StaticResource ChuyenBoolean}}"/>
                 <Button Content="🏠 Trang chủ" Command="{Binding VeTrangChuCommand}"
                         Style="{StaticResource NutPhu}" Padding="15,9"/>
             </StackPanel>
@@ -93,8 +94,24 @@
             </Border>
         </UniformGrid>
 
+        <!-- Dòng cảnh báo troll khi 4 thẻ bị đổi chỗ trong chế độ Time Attack -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource MauTim}"
+                BorderBrush="#A855F7"
+                BorderThickness="1.5"
+                CornerRadius="12"
+                Padding="14,9"
+                Margin="0,0,0,10"
+                Visibility="{Binding HienCanhBaoDoiCho, Converter={StaticResource ChuyenBoolean}}">
+            <TextBlock Text="{Binding ThongBaoCanhBaoDoiCho}"
+                       FontSize="13.5" FontWeight="SemiBold"
+                       Foreground="{DynamicResource MauChu}"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"/>
+        </Border>
+
         <!-- Bàn chơi rộng (3.4*) và cột trạng thái gọn bên phải (1*) -->
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="3.4*"/>
                 <ColumnDefinition Width="1*" MinWidth="205"/>
@@ -226,7 +243,7 @@
                                 BorderBrush="{DynamicResource MauVienVang}"
                                 BorderThickness="1"
                                 CornerRadius="12" Padding="12" Margin="0,0,0,12"
-                                Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}">
+                                Visibility="{Binding CoGoiYTrongVan, Converter={StaticResource ChuyenBoolean}}">
                             <StackPanel>
                                 <TextBlock FontWeight="Bold" FontSize="13.5"
                                            Foreground="{DynamicResource MauChuVang}" TextWrapping="Wrap">
@@ -242,6 +259,23 @@
                                         <Binding Path="DiemTruGoiY" Mode="OneWay" StringFormat="Điểm trừ gợi ý: -{0}"/>
                                     </TextBlock.Text>
                                 </TextBlock>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Thẻ đếm lượt sai còn lại (áp dụng cho toàn bộ chế độ Time Attack) -->
+                        <Border Background="{DynamicResource MauHong}"
+                                BorderBrush="#E5484D"
+                                BorderThickness="1.5"
+                                CornerRadius="12" Padding="12" Margin="0,0,0,12"
+                                Visibility="{Binding DangTimeAttack, Converter={StaticResource ChuyenBoolean}}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding NhanLuotSaiConLai}"
+                                           FontWeight="Bold" FontSize="14"
+                                           Foreground="{DynamicResource MauChuHong}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding MoTaSaiLienTiep}"
+                                           Style="{StaticResource MoTa}"
+                                           FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>
 

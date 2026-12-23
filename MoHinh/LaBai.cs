@@ -19,6 +19,9 @@ namespace TroChoiLatHinh.MoHinh
         // Cài đặt chuyển động được chốt khi tạo bàn mới.
         public bool BatHieuUng { get; set; } = true;
 
+        // Ở chế độ Time Attack 6x6 (Master), thẻ đã ghép sẽ ẩn khỏi bàn chơi nhưng giữ nguyên vị trí lưới.
+        public bool AnKhiDaGhep { get; set; }
+
         // Ô trang trí không được phép lật.
         public bool CoTheLat => !LaTrangTri;
 
@@ -56,6 +59,20 @@ namespace TroChoiLatHinh.MoHinh
             {
                 if (_dangGoiY == value) return;
                 _dangGoiY = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private bool _dangBiDoiCho;
+
+        // Viền tím nổi bật tạm thời khi thẻ bị tráo vị trí trong chế độ Time Attack.
+        public bool DangBiDoiCho
+        {
+            get => _dangBiDoiCho;
+            set
+            {
+                if (_dangBiDoiCho == value) return;
+                _dangBiDoiCho = value;
                 OnPropertyChanged();
             }
         }
@@ -99,6 +116,20 @@ namespace TroChoiLatHinh.MoHinh
 
         // Ô trang trí hiện dấu chân; lá bài úp hiện dấu hỏi.
         public string NoiDungHienThi => LaTrangTri ? "🐾" : (DaLat || DaGhep) && string.IsNullOrEmpty(DuongDanAnh) ? TenDongVat : "❔";
+
+        // Đổi nội dung lá bài tại chỗ (tránh xáo trộn ObservableCollection làm giật container WPF).
+        public void DoiNoiDung(int maCap, string tenDongVat, string duongDanAnh)
+        {
+            MaCap = maCap;
+            TenDongVat = tenDongVat;
+            DuongDanAnh = duongDanAnh;
+            OnPropertyChanged(nameof(MaCap));
+            OnPropertyChanged(nameof(TenDongVat));
+            OnPropertyChanged(nameof(DuongDanAnh));
+            OnPropertyChanged(nameof(HienThiAnh));
+            OnPropertyChanged(nameof(HienThiChu));
+            OnPropertyChanged(nameof(NoiDungHienThi));
+        }
 
         // Sự kiện thông báo khi thuộc tính thay đổi.
         public event PropertyChangedEventHandler? PropertyChanged;
