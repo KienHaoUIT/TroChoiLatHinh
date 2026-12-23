@@ -11,7 +11,7 @@ namespace TroChoiLatHinh
     {
         private readonly MediaPlayer _nguoiPhat = new MediaPlayer();
         private readonly Random _ngauNhien = new Random();
-        private readonly string _thuMucNhac;
+        private readonly string[] _danhSachNhac;
         private string? _tepDangPhat;
 
         // Âm lượng phát từ 0.0 đến 1.0.
@@ -39,9 +39,16 @@ namespace TroChoiLatHinh
         public QuanLyNhacNen()
         {
             _nguoiPhat.Volume = 0.4;
-            _thuMucNhac = Path.Combine(
+            string thuMucNhac = Path.Combine(
                 AppDomain.CurrentDomain.BaseDirectory,
                 "TaiNguyen", "AmThanh");
+
+            _danhSachNhac = Directory.Exists(thuMucNhac)
+                ? Directory.GetFiles(thuMucNhac, "*.mp3")
+                    .Concat(Directory.GetFiles(thuMucNhac, "*.wav"))
+                    .Concat(Directory.GetFiles(thuMucNhac, "*.wma"))
+                    .ToArray()
+                : Array.Empty<string>();
 
             // Hết bài thì tự phát ngẫu nhiên một file khác.
             _nguoiPhat.MediaEnded += (s, e) => PhatNgauNhien();
@@ -74,17 +81,7 @@ namespace TroChoiLatHinh
 
         private string? ChonTepNgauNhien()
         {
-            if (!Directory.Exists(_thuMucNhac))
-            {
-                return null;
-            }
-
-            string[] cacTep = Directory.GetFiles(_thuMucNhac, "*.mp3")
-                .Concat(Directory.GetFiles(_thuMucNhac, "*.wav"))
-                .Concat(Directory.GetFiles(_thuMucNhac, "*.wma"))
-                .ToArray();
-
-            if (cacTep.Length == 0)
+            if (_danhSachNhac.Length == 0)
             {
                 return null;
             }
@@ -93,7 +90,7 @@ namespace TroChoiLatHinh
             string? tep = null;
             for (int i = 0; i < 5; i++)
             {
-                tep = cacTep[_ngauNhien.Next(cacTep.Length)];
+                tep = _danhSachNhac[_ngauNhien.Next(_danhSachNhac.Length)];
                 if (!string.Equals(
                         tep,
                         _tepDangPhat,

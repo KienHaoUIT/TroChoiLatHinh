@@ -9,7 +9,6 @@ namespace TroChoiLatHinh.ViewModel
     {
         private readonly QuanLyAmThanh _amThanh = new();
         private CaiDatTroChoi _caiDat = new();
-        private bool _laManHinhCaiDat;
         private bool _daDong;
         private string _thongBaoCaiDat = "";
 
@@ -18,11 +17,6 @@ namespace TroChoiLatHinh.ViewModel
         public LenhCoBan KhoiPhucCaiDatCommand { get; private set; } = null!;
         public LenhCoBan NgheThuCommand { get; private set; } = null!;
 
-        public bool LaManHinhCaiDat
-        {
-            get => _laManHinhCaiDat;
-            private set { if (_laManHinhCaiDat != value) { _laManHinhCaiDat = value; OnPropertyChanged(); } }
-        }
         public string ThongBaoCaiDat
         {
             get => _thongBaoCaiDat;
@@ -117,8 +111,7 @@ namespace TroChoiLatHinh.ViewModel
         {
             if (!LaManHinhTrangChu) return;
             ThongBaoCaiDat = "Thay đổi được áp dụng ngay. Bấm Lưu và quay lại để ghi cấu hình.";
-            LaManHinhTrangChu = false;
-            LaManHinhCaiDat = true;
+            ChuyenManHinh(ManHinh.CaiDat);
         }
         private void DanhDauCaiDat() => ThongBaoCaiDat = "Đã áp dụng. Cài đặt sẽ được lưu khi quay lại hoặc đóng game.";
         private void KhoiPhucCaiDat()

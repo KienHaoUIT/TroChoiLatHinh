@@ -17,12 +17,21 @@ namespace TroChoiLatHinh.DichVu
                 "dog", "cat", "horse", "zebra", "giraffe", "dinosaur"
             };
 
-            List<LaBai> danhSachTam = new List<LaBai>();
+            // Xáo trộn danh sách động vật trước khi chọn cặp để mỗi ván bàn nhỏ không bị lặp cùng một nhóm.
+            for (int i = tenDongVat.Length - 1; i > 0; i--)
+            {
+                int viTriNgauNhien = ngauNhien.Next(i + 1);
+                (tenDongVat[i], tenDongVat[viTriNgauNhien]) =
+                    (tenDongVat[viTriNgauNhien], tenDongVat[i]);
+            }
+
+            List<LaBai> danhSachTam = new List<LaBai>(soCapCanTim * 2);
             int maLaBai = 1;
 
-            // Chỉ lấy số cặp cần thiết theo chế độ đã chọn.
+            // Chỉ lấy số cặp cần thiết theo chế độ đã chọn, tìm đường dẫn ảnh một lần cho mỗi cặp.
             for (int i = 0; i < soCapCanTim; i++)
             {
+                string duongDanAnh = timAnh(tenDongVat[i]);
                 for (int j = 0; j < 2; j++)
                 {
                     danhSachTam.Add(new LaBai
@@ -30,7 +39,7 @@ namespace TroChoiLatHinh.DichVu
                         MaLaBai = maLaBai++,
                         MaCap = i + 1,
                         TenDongVat = tenDongVat[i],
-                        DuongDanAnh = timAnh(tenDongVat[i]),
+                        DuongDanAnh = duongDanAnh,
                         DaLat = false,
                         DaGhep = false,
                         BatHieuUng = batHieuUng,

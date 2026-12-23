@@ -19,18 +19,6 @@ namespace TroChoiLatHinh.ViewModel
                 new(6, "6 × 6 - Chiến thần")
             };
 
-        private bool _laManHinhBangXepHang;
-        public bool LaManHinhBangXepHang
-        {
-            get => _laManHinhBangXepHang;
-            private set
-            {
-                if (_laManHinhBangXepHang == value) return;
-                _laManHinhBangXepHang = value;
-                OnPropertyChanged();
-            }
-        }
-
         private int _cheDoXepHang = 2;
         public int CheDoXepHang
         {
@@ -84,13 +72,7 @@ namespace TroChoiLatHinh.ViewModel
         {
             if (DangTaiBangXepHang || DangTaiLichSu || DangLuuKetQua) return;
             CheDoXepHang = KichThuocBan;
-            LaManHinhTrangChu = false;
-            LaManHinhChoi = false;
-            LaManHinhKetQua = false;
-            LaManHinhLichSu = false;
-            LaManHinhThongKe = false;
-            LaManHinhBangXepHang = true;
-            _nhacNen.PhatNgauNhien();
+            ChuyenManHinh(ManHinh.BangXepHang);
             await TaiBangXepHangAsync();
         }
 

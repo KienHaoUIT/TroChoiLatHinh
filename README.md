@@ -55,7 +55,8 @@ TroChoiLatHinh/
 ├─ TroChoiLatHinh.sln           // solution mở bằng Visual Studio
 ├─ TroChoiLatHinh.slnx          // định dạng solution mới (mở thay thế .sln)
 ├─ TroChoiLatHinh.csproj        // WPF, net10.0-windows, SqlClient 6.1.3
-├─ appsettings.json             // chuỗi kết nối SQL Server (copy ra thư mục build)
+├─ appsettings.json             // chuỗi kết nối SQL Server mặc định (copy ra thư mục build)
+├─ appsettings.local.json       // (tùy chọn, không commit) chuỗi kết nối riêng từng máy
 ├─ App.xaml / App.xaml.cs       // điểm khởi động, nạp tài nguyên dùng chung
 ├─ MainWindow.xaml / .xaml.cs   // shell: xếp chồng và điều hướng 7 màn hình
 ├─ QuanLyNhacNen.cs             // kênh nhạc nền: phát ngẫu nhiên, hết bài đổi bài khác
@@ -79,6 +80,7 @@ TroChoiLatHinh/
 │  └─ LenhBatDongBo.cs
 ├─ ViewModel/                   // trạng thái + lệnh + đồng hồ
 │  ├─ ViewModelBase.cs
+│  ├─ ManHinh.cs               // enum 7 màn hình dùng để điều hướng
 │  ├─ TroChoiViewModel.cs
 │  ├─ TroChoiViewModel.HoTroChoi.cs
 │  ├─ TroChoiViewModel.LichSu.cs
@@ -175,7 +177,7 @@ flowchart TB
 - **Một chiều:** `View` → `ViewModel` → `DichVu` / `DuLieu`; không có chiều ngược lại.
 - **View không chạm SQL:** giao diện chỉ `Binding` và `Command`, mọi truy vấn nằm ở `DuLieu`.
 - **Một DataContext:** `MainWindow` tạo một `TroChoiViewModel`; cả 7 `UserControl` kế thừa `DataContext` này.
-- **Điều hướng bằng trạng thái:** bảy cờ `LaManHinhTrangChu/Choi/KetQua/LichSu/BangXepHang/ThongKe/CaiDat` quyết định màn hình nào hiện.
+- **Điều hướng bằng trạng thái:** một biến `enum ManHinh` duy nhất, đổi qua hàm `ChuyenManHinh(...)`. Bảy thuộc tính chỉ đọc `LaManHinhTrangChu/Choi/KetQua/LichSu/BangXepHang/ThongKe/CaiDat` được suy ra từ biến này để XAML binding.
 - **Dịch vụ thuần:** `TaoBanChoi`, `TinhDiem` không biết gì về XAML, SQL hay `Random` toàn cục.
 - **SQL tham số hóa:** mọi truy vấn dùng `SqlParameter`, không nối chuỗi.
 
@@ -206,9 +208,9 @@ stateDiagram-v2
 
 ### 5.1. Chuẩn bị cơ sở dữ liệu
 
-1. Mở SSMS, kết nối instance `DESKTOP-SKT1RPK\SQLEXPRESS` bằng **Windows Authentication**.
+1. Mở SSMS, kết nối instance SQL Server Express trên máy bạn (thường là `.\SQLEXPRESS`) bằng **Windows Authentication**.
 2. Mở tệp `CoSoDuLieu\CoSoDuLieu.sql` và bấm **Execute**.
-3. Script tự kiểm tra trước khi tạo: database `AnimalMemoryDB` chỉ được tạo khi chưa tồn tại, bảng `dbo.KetQuaChoi` chỉ được tạo khi chưa tồn tại, và cột `KichThuocBan` được bổ sung nếu bảng cũ còn thiếu.
+3. Script tự kiểm tra trước khi tạo: database `AnimalMemoryDB` chỉ được tạo khi chưa tồn tại, bảng `dbo.KetQuaChoi` chỉ được tạo khi chưa tồn tại, cột `KichThuocBan` được bổ sung nếu bảng cũ còn thiếu, và hai index `IX_KetQuaChoi_XepHang`, `IX_KetQuaChoi_NgayChoi` chỉ được tạo khi chưa có.
 
 > ℹ️ Script **không xóa dữ liệu** và chạy lại nhiều lần vẫn an toàn. Cuối script có sẵn câu `SELECT TOP (50) ... ORDER BY NgayChoi DESC` để xem nhanh dữ liệu.
 
@@ -219,20 +221,22 @@ Mở `appsettings.json` ở thư mục gốc dự án:
 ```json
 {
   "ConnectionStrings": {
-    "AnimalMemoryDB": "Server=DESKTOP-SKT1RPK\\SQLEXPRESS;Database=AnimalMemoryDB;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5;"
+    "AnimalMemoryDB": "Server=.\\SQLEXPRESS;Database=AnimalMemoryDB;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=5;"
   }
 }
 ```
 
-- **`Server`**: tên instance SQL Server; đổi máy thì phải sửa giá trị này.
+- **`Server`**: tên instance SQL Server; `.` nghĩa là máy hiện tại, nên `.\SQLEXPRESS` chạy được trên mọi máy cài SQL Server Express mặc định.
 - **`Database`**: tên database, tương ứng với `AnimalMemoryDB` trong script SQL.
 - **`Integrated Security=True`**: đăng nhập bằng tài khoản Windows, không cần mật khẩu.
 - **`TrustServerCertificate=True`**: bỏ qua kiểm tra chứng chỉ khi kết nối cục bộ.
 - **`Connect Timeout=5`**: chờ tối đa 5 giây, giúp báo lỗi nhanh khi SQL Server không chạy.
 
-> ⚠️ JSON dùng **hai** dấu `\` để biểu diễn **một** dấu `\` trong tên instance. Ghi `DESKTOP-SKT1RPK\SQLEXPRESS` sẽ làm tệp JSON không hợp lệ.
+> ⚠️ JSON dùng **hai** dấu `\` để biểu diễn **một** dấu `\` trong tên instance. Ghi `.\SQLEXPRESS` với một dấu `\` sẽ làm tệp JSON không hợp lệ.
 
-Tệp này được đánh dấu `CopyToOutputDirectory` trong `TroChoiLatHinh.csproj`, nên `KetNoiDuLieu` luôn đọc bản sao nằm cạnh file `.exe` trong thư mục build.
+Tệp này được đánh dấu `CopyToOutputDirectory` trong `TroChoiLatHinh.csproj`, nên `KetNoiDuLieu` luôn đọc bản sao nằm cạnh file `.exe` trong thư mục build. Chuỗi kết nối chỉ được đọc một lần rồi giữ lại cho đến khi tắt ứng dụng.
+
+> ℹ️ **Làm nhóm:** nếu máy bạn dùng instance khác (ví dụ `localhost`, `(localdb)\MSSQLLocalDB`), hãy tạo tệp `appsettings.local.json` cùng cấu trúc ở thư mục gốc. Tệp này được ưu tiên hơn `appsettings.json`, đã nằm trong `.gitignore` nên không gây conflict khi push.
 
 ### 5.3. Build và chạy
 
@@ -504,7 +508,7 @@ Lưu ý:
 
 **Không kết nối được SQL Server**
 - Nguyên nhân thường gặp: instance sai tên, dịch vụ chưa chạy, dùng SQL Authentication.
-- Cách khắc phục: kiểm tra `Server=` trong `appsettings.json`, bật dịch vụ SQL Server, dùng Windows Authentication.
+- Cách khắc phục: kiểm tra `Server=` trong `appsettings.local.json` (nếu có) hoặc `appsettings.json`, bật dịch vụ SQL Server, dùng Windows Authentication.
 
 **`InvalidOperationException` báo chưa cấu hình `AnimalMemoryDB`**
 - Nguyên nhân thường gặp: thiếu tệp `appsettings.json` cạnh file `.exe`.

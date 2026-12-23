@@ -13,12 +13,22 @@ namespace TroChoiLatHinh.GiaoDien
     {
         private readonly Random _ngauNhien = new();
         private bool _daPhat;
-        private static readonly Color[] Mau =
-        {
+        // Brush đã Freeze được dùng chung cho mọi mảnh, không tạo mới mỗi lần thắng.
+        private static readonly SolidColorBrush[] Mau = TaoBangMau(
             Color.FromRgb(79, 145, 201), Color.FromRgb(37, 185, 118),
             Color.FromRgb(245, 183, 53), Color.FromRgb(239, 107, 129),
-            Color.FromRgb(155, 119, 213)
-        };
+            Color.FromRgb(155, 119, 213));
+
+        private static SolidColorBrush[] TaoBangMau(params Color[] cacMau)
+        {
+            var ketQua = new SolidColorBrush[cacMau.Length];
+            for (int i = 0; i < cacMau.Length; i++)
+            {
+                ketQua[i] = new SolidColorBrush(cacMau[i]);
+                ketQua[i].Freeze();
+            }
+            return ketQua;
+        }
 
         public PhaoGiay()
         {
@@ -57,7 +67,7 @@ namespace TroChoiLatHinh.GiaoDien
                 {
                     Width = 6 + _ngauNhien.Next(7),
                     Height = 10 + _ngauNhien.Next(9),
-                    Fill = new SolidColorBrush(Mau[i % Mau.Length]),
+                    Fill = Mau[i % Mau.Length],
                     RadiusX = 2, RadiusY = 2,
                     RenderTransformOrigin = new Point(0.5, 0.5),
                     Opacity = 0.9

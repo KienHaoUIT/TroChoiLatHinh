@@ -21,6 +21,8 @@ namespace TroChoiLatHinh.GiaoDien
             ("MauChu", "#29465B", "#EDF4FA"),
             ("MauChuPhu", "#71869A", "#BACBDC"),
             ("MauLaBai", "#78A9D2", "#386A93"),
+            ("MauLaBaiMo", "#FFF0C9", "#5A4A2C"),
+            ("MauLaBaiGhep", "#CDEEDB", "#24503C"),
             ("MauNenPhu", "#F2F8FC", "#233547"),
             ("MauTamDung", "#E8F0F4", "#233547"),
             ("MauGoiY", "#FFF0C9", "#503F24"),

@@ -6,16 +6,45 @@ namespace TroChoiLatHinh.DuLieu
 {
     public class KetNoiDuLieu
     {
-        public SqlConnection TaoKetNoi()
+        private static readonly object _khoa = new();
+        private static volatile string? _chuoiKetNoi;
+
+        public SqlConnection TaoKetNoi() => new SqlConnection(LayChuoiKetNoi());
+
+        // Đọc cấu hình một lần rồi giữ lại; chỉ lưu khi đọc thành công.
+        // appsettings.local.json (không commit) được ưu tiên để mỗi thành viên dùng SQL Server của máy mình.
+        private static string LayChuoiKetNoi()
         {
-            // Đọc cấu hình lúc mở kết nối, không ghi cứng tên máy trong mã nguồn.
-            string duongDan = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
+            string? daLuu = _chuoiKetNoi;
+            if (daLuu != null) return daLuu;
+
+            lock (_khoa)
+            {
+                if (_chuoiKetNoi != null) return _chuoiKetNoi;
+
+                string thuMuc = AppContext.BaseDirectory;
+                string? chuoi = DocChuoi(Path.Combine(thuMuc, "appsettings.local.json"))
+                    ?? DocChuoi(Path.Combine(thuMuc, "appsettings.json"));
+                if (string.IsNullOrWhiteSpace(chuoi))
+                    throw new InvalidOperationException("Chưa cấu hình kết nối AnimalMemoryDB.");
+
+                _chuoiKetNoi = chuoi;
+                return chuoi;
+            }
+        }
+
+        private static string? DocChuoi(string duongDan)
+        {
+            if (!File.Exists(duongDan)) return null;
             using JsonDocument cauHinh = JsonDocument.Parse(File.ReadAllText(duongDan));
-            string? chuoi = cauHinh.RootElement.GetProperty("ConnectionStrings")
-                .GetProperty("AnimalMemoryDB").GetString();
-            if (string.IsNullOrWhiteSpace(chuoi))
-                throw new InvalidOperationException("Chưa cấu hình kết nối AnimalMemoryDB.");
-            return new SqlConnection(chuoi);
+            if (cauHinh.RootElement.TryGetProperty("ConnectionStrings", out JsonElement danhSach)
+                && danhSach.TryGetProperty("AnimalMemoryDB", out JsonElement giaTri)
+                && giaTri.ValueKind == JsonValueKind.String)
+            {
+                string? chuoi = giaTri.GetString();
+                return string.IsNullOrWhiteSpace(chuoi) ? null : chuoi;
+            }
+            return null;
         }
     }
 }

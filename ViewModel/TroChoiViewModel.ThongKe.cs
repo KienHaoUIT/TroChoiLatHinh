@@ -12,19 +12,6 @@ namespace TroChoiLatHinh.ViewModel
         public LenhBatDongBo XemThongKeCommand { get; }
         public LenhBatDongBo LamMoiThongKeCommand { get; }
 
-        private bool _laManHinhThongKe;
-        public bool LaManHinhThongKe
-        {
-            get => _laManHinhThongKe;
-            private set
-            {
-                if (_laManHinhThongKe == value) return;
-                _laManHinhThongKe = value;
-                OnPropertyChanged();
-                LamMoiThongKeCommand.CapNhatTrangThai();
-            }
-        }
-
         private bool _dangTaiThongKe;
         public bool DangTaiThongKe
         {
@@ -78,13 +65,7 @@ namespace TroChoiLatHinh.ViewModel
         private async Task XemThongKeAsync()
         {
             if (!LaManHinhTrangChu || DangTaiThongKe || DangTaiLichSu || DangTaiBangXepHang || DangLuuKetQua) return;
-            LaManHinhTrangChu = false;
-            LaManHinhChoi = false;
-            LaManHinhKetQua = false;
-            LaManHinhLichSu = false;
-            LaManHinhBangXepHang = false;
-            LaManHinhThongKe = true;
-            _nhacNen.PhatNgauNhien();
+            ChuyenManHinh(ManHinh.ThongKe);
             await TaiThongKeAsync();
         }
 

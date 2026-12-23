@@ -1,10 +1,15 @@
+using System.Collections.Concurrent;
 using System.Windows;
 
 namespace TroChoiLatHinh.DichVu
 {
     public static class TaiAnhDongVat
     {
-        // Tìm file ảnh theo tên động vật, thử các đuôi .png/.jpg/.jpeg.
+        private static readonly string[] CacDuoi = { ".png", ".jpg", ".jpeg" };
+        private static readonly ConcurrentDictionary<string, string> BoNhoDem =
+            new(StringComparer.OrdinalIgnoreCase);
+
+        // Tìm và lưu cache đường dẫn ảnh theo tên động vật (.png/.jpg/.jpeg).
         public static string TimDuongDanAnh(string tenDongVat)
         {
             if (string.IsNullOrEmpty(tenDongVat))
@@ -12,8 +17,12 @@ namespace TroChoiLatHinh.DichVu
                 return string.Empty;
             }
 
-            string[] cacDuoi = { ".png", ".jpg", ".jpeg" };
-            foreach (string duoi in cacDuoi)
+            return BoNhoDem.GetOrAdd(tenDongVat, TimDuongDanThucTe);
+        }
+
+        private static string TimDuongDanThucTe(string tenDongVat)
+        {
+            foreach (string duoi in CacDuoi)
             {
                 string duongDan =
                     $"pack://application:,,,/TaiNguyen/HinhAnh/{tenDongVat}{duoi}";
@@ -35,6 +44,5 @@ namespace TroChoiLatHinh.DichVu
 
             return string.Empty;
         }
-
     }
 }

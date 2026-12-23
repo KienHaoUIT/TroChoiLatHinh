@@ -36,10 +36,8 @@ namespace TroChoiLatHinh.ViewModel
         private string _thongBaoKetQua = string.Empty;
         private string _thongBaoLichSu = string.Empty;
 
-        private bool _laManHinhTrangChu = true;
-        private bool _laManHinhChoi;
-        private bool _laManHinhKetQua;
-        private bool _laManHinhLichSu;
+        // Màn hình đang hiển thị; bảy thuộc tính LaManHinh* đều suy ra từ biến này.
+        private ManHinh _manHinh = ManHinh.TrangChu;
 
         // Danh sách các lá bài và ô trang trí trên bàn chơi.
         public ObservableCollection<LaBai> DanhSachLaBai { get; } = new();
@@ -309,57 +307,31 @@ namespace TroChoiLatHinh.ViewModel
             _ => string.Empty
         };
 
-        // Các thuộc tính xác định màn hình đang hiển thị.
-        public bool LaManHinhTrangChu
-        {
-            get => _laManHinhTrangChu;
-            private set
-            {
-                if (_laManHinhTrangChu != value)
-                {
-                    _laManHinhTrangChu = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        // Các thuộc tính chỉ đọc cho XAML binding, suy ra từ _manHinh.
+        public ManHinh ManHinhHienTai => _manHinh;
+        public bool LaManHinhTrangChu => _manHinh == ManHinh.TrangChu;
+        public bool LaManHinhChoi => _manHinh == ManHinh.Choi;
+        public bool LaManHinhKetQua => _manHinh == ManHinh.KetQua;
+        public bool LaManHinhLichSu => _manHinh == ManHinh.LichSu;
+        public bool LaManHinhBangXepHang => _manHinh == ManHinh.BangXepHang;
+        public bool LaManHinhThongKe => _manHinh == ManHinh.ThongKe;
+        public bool LaManHinhCaiDat => _manHinh == ManHinh.CaiDat;
 
-        public bool LaManHinhChoi
+        // Điểm điều hướng duy nhất: đổi màn hình và báo cho giao diện cập nhật.
+        private void ChuyenManHinh(ManHinh dich)
         {
-            get => _laManHinhChoi;
-            private set
-            {
-                if (_laManHinhChoi != value)
-                {
-                    _laManHinhChoi = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public bool LaManHinhKetQua
-        {
-            get => _laManHinhKetQua;
-            private set
-            {
-                if (_laManHinhKetQua != value)
-                {
-                    _laManHinhKetQua = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public bool LaManHinhLichSu
-        {
-            get => _laManHinhLichSu;
-            private set
-            {
-                if (_laManHinhLichSu != value)
-                {
-                    _laManHinhLichSu = value;
-                    OnPropertyChanged();
-                }
-            }
+            if (_manHinh == dich) return;
+            _manHinh = dich;
+            OnPropertyChanged(nameof(ManHinhHienTai));
+            OnPropertyChanged(nameof(LaManHinhTrangChu));
+            OnPropertyChanged(nameof(LaManHinhChoi));
+            OnPropertyChanged(nameof(LaManHinhKetQua));
+            OnPropertyChanged(nameof(LaManHinhLichSu));
+            OnPropertyChanged(nameof(LaManHinhBangXepHang));
+            OnPropertyChanged(nameof(LaManHinhThongKe));
+            OnPropertyChanged(nameof(LaManHinhCaiDat));
+            LamMoiBangXepHangCommand.CapNhatTrangThai();
+            LamMoiThongKeCommand.CapNhatTrangThai();
         }
 
         // Người chơi chọn một trong năm kích thước bàn.
@@ -398,16 +370,7 @@ namespace TroChoiLatHinh.ViewModel
 
             TaoBoBai();
 
-            LaManHinhCaiDat = false;
-            LaManHinhTrangChu = false;
-            LaManHinhChoi = true;
-            LaManHinhKetQua = false;
-            LaManHinhLichSu = false;
-            LaManHinhBangXepHang = false;
-            LaManHinhThongKe = false;
-
-            // Chuyển sang màn hình chơi: phát nhạc nền ngẫu nhiên.
-            _nhacNen.PhatNgauNhien();
+            ChuyenManHinh(ManHinh.Choi);
 
             _thoiGianHoatDong.Start();
             _dongHo.Start();
@@ -560,9 +523,7 @@ namespace TroChoiLatHinh.ViewModel
                 // Điểm và thời gian đã chốt; chờ lật thẻ và hiệu ứng ghép đúng hoàn tất.
                 if (BatHieuUngChuyenDong) await Task.Delay(520);
                 if (_daDong) return;
-                LaManHinhChoi = false;
-                LaManHinhKetQua = true;
-                _nhacNen.PhatNgauNhien();
+                ChuyenManHinh(ManHinh.KetQua);
                 _amThanh.Phat("chien-thang");
                 ThongBaoKetQua = "Bạn đã chiến thắng! Đang lưu kết quả...";
 
@@ -596,16 +557,7 @@ namespace TroChoiLatHinh.ViewModel
             _laBaiThuHai = null;
 
             DatLaiHoTroChoi();
-            LaManHinhCaiDat = false;
-            LaManHinhTrangChu = true;
-            LaManHinhChoi = false;
-            LaManHinhKetQua = false;
-            LaManHinhLichSu = false;
-            LaManHinhBangXepHang = false;
-            LaManHinhThongKe = false;
-
-            // Chuyển về trang chủ: phát nhạc nền ngẫu nhiên.
-            _nhacNen.PhatNgauNhien();
+            ChuyenManHinh(ManHinh.TrangChu);
 
             CapNhatLenhChoi();
         }

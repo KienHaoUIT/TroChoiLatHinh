@@ -35,6 +35,28 @@ BEGIN
 END
 GO
 
+-- Index cho bảng xếp hạng: lọc theo chế độ, sắp theo điểm/thời gian/lượt lật.
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = N'IX_KetQuaChoi_XepHang'
+                 AND object_id = OBJECT_ID(N'dbo.KetQuaChoi'))
+BEGIN
+    CREATE NONCLUSTERED INDEX IX_KetQuaChoi_XepHang
+        ON dbo.KetQuaChoi (KichThuocBan, DiemSo DESC, ThoiGianChoi, SoLuotLat, MaKetQua)
+        INCLUDE (TenNguoiChoi, SoCapTimDuoc, NgayChoi);
+END
+GO
+
+-- Index cho lịch sử: lấy nhanh các ván mới nhất.
+IF NOT EXISTS (SELECT 1 FROM sys.indexes
+               WHERE name = N'IX_KetQuaChoi_NgayChoi'
+                 AND object_id = OBJECT_ID(N'dbo.KetQuaChoi'))
+BEGIN
+    CREATE NONCLUSTERED INDEX IX_KetQuaChoi_NgayChoi
+        ON dbo.KetQuaChoi (NgayChoi DESC, MaKetQua DESC)
+        INCLUDE (TenNguoiChoi, KichThuocBan, SoLuotLat, ThoiGianChoi, SoCapTimDuoc, DiemSo);
+END
+GO
+
 -- Kiểm tra dữ liệu trong bảng.
 SELECT TOP (50) *
 FROM dbo.KetQuaChoi

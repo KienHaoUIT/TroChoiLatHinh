@@ -114,40 +114,16 @@
                     <Grid>
                       <Grid Visibility="{Binding HienBanChoi, Converter={StaticResource ChuyenBoolean}}"
                             ClipToBounds="True">
-                        <!-- Chỉ hiện bàn 2x2 khi chọn chế độ 2x2. -->
+                        <!-- Một ItemsControl duy nhất tự đổi số hàng/cột theo chế độ chơi. -->
                         <ItemsControl ItemsSource="{Binding DanhSachLaBai}"
-                                      ItemTemplate="{StaticResource MauHienThiLaBai}"
-                                      ItemsPanel="{StaticResource Ban2x2}"
-                                      Visibility="{Binding LaCheDo2x2,
-                                          Converter={StaticResource ChuyenBoolean}}"/>
-
-                        <!-- Chỉ hiện bàn 3x3 khi chọn chế độ 3x3. -->
-                        <ItemsControl ItemsSource="{Binding DanhSachLaBai}"
-                                      ItemTemplate="{StaticResource MauHienThiLaBai}"
-                                      ItemsPanel="{StaticResource Ban3x3}"
-                                      Visibility="{Binding LaCheDo3x3,
-                                          Converter={StaticResource ChuyenBoolean}}"/>
-
-                        <!-- Chỉ hiện bàn 4x4 khi chọn chế độ 4x4. -->
-                        <ItemsControl ItemsSource="{Binding DanhSachLaBai}"
-                                      ItemTemplate="{StaticResource MauHienThiLaBai}"
-                                      ItemsPanel="{StaticResource Ban4x4}"
-                                      Visibility="{Binding LaCheDo4x4,
-                                          Converter={StaticResource ChuyenBoolean}}"/>
-
-                        <!-- Chỉ hiện bàn 5x5 khi chọn chế độ 5x5. -->
-                        <ItemsControl ItemsSource="{Binding DanhSachLaBai}"
-                                      ItemTemplate="{StaticResource MauHienThiLaBai}"
-                                      ItemsPanel="{StaticResource Ban5x5}"
-                                      Visibility="{Binding LaCheDo5x5,
-                                          Converter={StaticResource ChuyenBoolean}}"/>
-
-                        <!-- Chỉ hiện bàn 6x6 khi chọn chế độ 6x6. -->
-                        <ItemsControl ItemsSource="{Binding DanhSachLaBai}"
-                                      ItemTemplate="{StaticResource MauHienThiLaBai}"
-                                      ItemsPanel="{StaticResource Ban6x6}"
-                                      Visibility="{Binding LaCheDo6x6,
-                                          Converter={StaticResource ChuyenBoolean}}"/>
+                                      ItemTemplate="{StaticResource MauHienThiLaBai}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="{Binding KichThuocBan}"
+                                                 Columns="{Binding KichThuocBan}"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
                       </Grid>
                       <!-- Nền đặc che toàn bộ bàn, kể cả thẻ đang mở. -->
                       <Border Background="{DynamicResource MauTamDung}" CornerRadius="12" Panel.ZIndex="5"

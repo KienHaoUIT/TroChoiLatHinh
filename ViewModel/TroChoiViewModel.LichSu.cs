@@ -131,13 +131,7 @@ namespace TroChoiLatHinh.ViewModel
 
         private async Task XemLichSuAsync()
         {
-            LaManHinhTrangChu = false;
-            LaManHinhChoi = false;
-            LaManHinhKetQua = false;
-            LaManHinhBangXepHang = false;
-            LaManHinhThongKe = false;
-            LaManHinhLichSu = true;
-            _nhacNen.PhatNgauNhien();
+            ChuyenManHinh(ManHinh.LichSu);
             await LamMoiLichSuAsync();
         }
 

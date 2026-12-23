@@ -186,7 +186,7 @@
                                     <Image Source="{Binding DuongDanAnh}" Stretch="Uniform" Margin="6"/>
                                     <!-- Nếu thiếu ảnh, hiện tên động vật thay thế. -->
                                     <TextBlock x:Name="ChuThayAnh" Text="{Binding TenDongVat}"
-                                               Foreground="#29465B"
+                                               Foreground="{DynamicResource MauChu}"
                                                FontFamily="Comic Sans MS" TextWrapping="Wrap"
                                                TextAlignment="Center" HorizontalAlignment="Center"
                                                VerticalAlignment="Center" Margin="4" Visibility="Collapsed"/>
@@ -538,30 +538,5 @@
                     CommandParameter="{Binding}"
                     Margin="4"/>
         </DataTemplate>
-
-        <!-- Bàn 2x2 có 4 lá bài. -->
-        <ItemsPanelTemplate x:Key="Ban2x2">
-            <UniformGrid Rows="2" Columns="2"/>
-        </ItemsPanelTemplate>
-
-        <!-- Bàn 3x3 có 8 lá bài và 1 ô trang trí ở giữa. -->
-        <ItemsPanelTemplate x:Key="Ban3x3">
-            <UniformGrid Rows="3" Columns="3"/>
-        </ItemsPanelTemplate>
-
-        <!-- Bàn 4x4 có 16 lá bài. -->
-        <ItemsPanelTemplate x:Key="Ban4x4">
-            <UniformGrid Rows="4" Columns="4"/>
-        </ItemsPanelTemplate>
-
-        <!-- Bàn 5x5 có 24 lá bài và 1 ô trang trí ở giữa. -->
-        <ItemsPanelTemplate x:Key="Ban5x5">
-            <UniformGrid Rows="5" Columns="5"/>
-        </ItemsPanelTemplate>
-
-        <!-- Bàn 6x6 có 36 lá bài. -->
-        <ItemsPanelTemplate x:Key="Ban6x6">
-            <UniformGrid Rows="6" Columns="6"/>
-        </ItemsPanelTemplate>
 
 </ResourceDictionary>
