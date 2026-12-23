@@ -3,69 +3,62 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- ====================================== -->
-    <!-- 1. BẢNG MÀU CHUNG                     -->
+    <!-- 1. BẢNG MÀU XANH RỪNG (MẶC ĐỊNH SÁNG) -->
     <!-- ====================================== -->
 
-    <SolidColorBrush x:Key="MauNen" Color="#EDF5FB"/>
+    <SolidColorBrush x:Key="MauNen" Color="#F3F6F4"/>
     <SolidColorBrush x:Key="MauTrang" Color="#FFFFFF"/>
-    <SolidColorBrush x:Key="MauVien" Color="#D8E5EE"/>
+    <SolidColorBrush x:Key="MauNenPhu" Color="#EAF1ED"/>
+    <SolidColorBrush x:Key="MauVien" Color="#D7E2DC"/>
+    <SolidColorBrush x:Key="MauHoverPhu" Color="#DFEAE4"/>
 
-    <SolidColorBrush x:Key="MauXanh" Color="#4F91C9"/>
-    <SolidColorBrush x:Key="MauXanhDam" Color="#315F83"/>
-    <SolidColorBrush x:Key="MauXanhNhat" Color="#DCECF8"/>
+    <SolidColorBrush x:Key="MauXanh" Color="#1F7A5A"/>
+    <SolidColorBrush x:Key="MauXanhDam" Color="#145941"/>
+    <SolidColorBrush x:Key="MauXanhNhat" Color="#E0F2EA"/>
+    <SolidColorBrush x:Key="MauChuNutChinh" Color="#FFFFFF"/>
 
-    <SolidColorBrush x:Key="MauMint" Color="#D7F0E4"/>
-    <SolidColorBrush x:Key="MauVang" Color="#FFE8B5"/>
-    <SolidColorBrush x:Key="MauHong" Color="#F8D9D7"/>
-    <SolidColorBrush x:Key="MauTim" Color="#E7DDF8"/>
+    <SolidColorBrush x:Key="MauMint" Color="#DFF3EA"/>
+    <SolidColorBrush x:Key="MauVang" Color="#FEF3C7"/>
+    <SolidColorBrush x:Key="MauHong" Color="#FDE8E8"/>
+    <SolidColorBrush x:Key="MauChuHong" Color="#B91C1C"/>
+    <SolidColorBrush x:Key="MauTim" Color="#EAE8FA"/>
 
-    <SolidColorBrush x:Key="MauChu" Color="#29465B"/> 
-    <SolidColorBrush x:Key="MauChuPhu" Color="#71869A"/>
+    <SolidColorBrush x:Key="MauChu" Color="#1A2B24"/>
+    <SolidColorBrush x:Key="MauChuPhu" Color="#5A7066"/>
 
-    <SolidColorBrush x:Key="MauLaBai" Color="#78A9D2"/>
-    <SolidColorBrush x:Key="MauLaBaiMo" Color="#FFF0C9"/>
-    <SolidColorBrush x:Key="MauLaBaiGhep" Color="#CDEEDB"/>
+    <SolidColorBrush x:Key="MauLaBai" Color="#278564"/>
+    <SolidColorBrush x:Key="MauLaBaiVien" Color="#1D6B50"/>
+    <SolidColorBrush x:Key="MauLaBaiMo" Color="#FFFDF7"/>
+    <SolidColorBrush x:Key="MauLaBaiGhep" Color="#DEF5EA"/>
 
-    <SolidColorBrush x:Key="MauNenPhu" Color="#F2F8FC"/>
-    <SolidColorBrush x:Key="MauTamDung" Color="#E8F0F4"/>
-    <SolidColorBrush x:Key="MauGoiY" Color="#FFF0C9"/>
-    <SolidColorBrush x:Key="MauThanhTienDo" Color="#E5EEF3"/>
-    <SolidColorBrush x:Key="MauHangBac" Color="#E3E9F0"/>
-    <SolidColorBrush x:Key="MauHangDong" Color="#F4D9C3"/>
-    <SolidColorBrush x:Key="MauChuNhan" Color="#245B50"/>
-    <SolidColorBrush x:Key="MauTrangTriChu" Color="#91A7B5"/>
-    <SolidColorBrush x:Key="MauVienChon" Color="#315F83"/>
-    <SolidColorBrush x:Key="MauTienDo" Color="#39866E"/>
+    <SolidColorBrush x:Key="MauTamDung" Color="#EBF2EE"/>
+    <SolidColorBrush x:Key="MauGoiY" Color="#FEF3C7"/>
+    <SolidColorBrush x:Key="MauThanhTienDo" Color="#DFE9E3"/>
+    <SolidColorBrush x:Key="MauTienDo" Color="#238764"/>
 
-    <!-- ====================================== -->
-    <!-- 2. NỀN GRADIENT                        -->
-    <!-- ====================================== -->
+    <SolidColorBrush x:Key="MauHangBac" Color="#E8EEF2"/>
+    <SolidColorBrush x:Key="MauHangDong" Color="#F7E4D4"/>
+    <SolidColorBrush x:Key="MauChuNhan" Color="#145941"/>
+    <SolidColorBrush x:Key="MauTrangTriChu" Color="#8CA399"/>
+    <SolidColorBrush x:Key="MauVienChon" Color="#1F7A5A"/>
+    <SolidColorBrush x:Key="MauChonDong" Color="#1F7A5A"/>
 
-    <LinearGradientBrush x:Key="NenTieuDe"
-                         StartPoint="0,0"
-                         EndPoint="1,1">
-        <GradientStop Color="#4F91C9" Offset="0"/>
-        <GradientStop Color="#70B9B0" Offset="1"/>
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="NenNutChinh"
-                         StartPoint="0,0"
-                         EndPoint="1,1">
-        <GradientStop Color="#4F91C9" Offset="0"/>
-        <GradientStop Color="#397BB4" Offset="1"/>
-    </LinearGradientBrush>
+    <!-- Bóng đổ nhẹ dùng cho khung trung tâm -->
+    <DropShadowEffect x:Key="BongKhungNhe" Color="#0F241C" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.07"/>
 
     <!-- ====================================== -->
-    <!-- 3. STYLE NÚT CHÍNH                    -->
+    <!-- 2. STYLE NÚT BẤM                       -->
     <!-- ====================================== -->
 
+    <!-- Nút hành động chính (Xanh rừng nổi bật) -->
     <Style x:Key="NutChinh" TargetType="{x:Type Button}">
-        <Setter Property="Background" Value="{StaticResource NenNutChinh}"/>
-        <Setter Property="Foreground" Value="White"/>
-        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Background" Value="{DynamicResource MauXanh}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChuNutChinh}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="18,11"/>
-        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="18,10"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 
@@ -74,8 +67,9 @@
                 <ControlTemplate TargetType="{x:Type Button}">
                     <Border x:Name="KhungNut"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="12"
-                            BorderThickness="2" BorderBrush="Transparent"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="11"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter
                             HorizontalAlignment="Center"
@@ -83,23 +77,91 @@
                     </Border>
 
                     <ControlTemplate.Triggers>
-                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
-                            <Setter TargetName="KhungNut" Property="BorderBrush" Value="{DynamicResource MauVienChon}"/>
-                        </DataTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="KhungNut" Property="BorderBrush" Value="{DynamicResource MauVienChon}"/>
+                            <Setter TargetName="KhungNut" Property="BorderThickness" Value="2"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="KhungNut"
-                                    Property="Opacity" Value="0.86"/>
+                            <Setter TargetName="KhungNut" Property="Opacity" Value="0.88"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="KhungNut"
-                                    Property="Opacity" Value="0.72"/>
+                            <Setter TargetName="KhungNut" Property="Opacity" Value="0.76"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="KhungNut"
-                                    Property="Opacity" Value="0.45"/>
+                            <Setter TargetName="KhungNut" Property="Opacity" Value="0.42"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Nút phụ trung tính, đồng nhất Sáng/Tối -->
+    <Style x:Key="NutPhu" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Nút nhấn xanh nhẹ (Làm mới, Lưu tên) -->
+    <Style x:Key="NutMint" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{DynamicResource MauXanhNhat}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Nút nhấn vàng ấm (Gợi ý) -->
+    <Style x:Key="NutVang" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{DynamicResource MauVang}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Nút cảnh báo nhẹ (Xóa, Thoát) -->
+    <Style x:Key="NutHong" TargetType="{x:Type Button}" BasedOn="{StaticResource NutChinh}">
+        <Setter Property="Background" Value="{DynamicResource MauHong}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChuHong}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Nút chọn kích thước bàn ở Trang chủ (nổi bật rõ khi Tag=True) -->
+    <Style x:Key="NutCheDo" TargetType="{x:Type Button}">
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Padding" Value="6,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="KhungCheDo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="KhungCheDo" Property="Background" Value="{DynamicResource MauHoverPhu}"/>
+                            <Setter TargetName="KhungCheDo" Property="BorderBrush" Value="{DynamicResource MauXanh}"/>
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                            <Setter TargetName="KhungCheDo" Property="Background" Value="{DynamicResource MauXanhNhat}"/>
+                            <Setter TargetName="KhungCheDo" Property="BorderBrush" Value="{DynamicResource MauVienChon}"/>
+                            <Setter TargetName="KhungCheDo" Property="BorderThickness" Value="2"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
+                        </DataTrigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="KhungCheDo" Property="Opacity" Value="0.82"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -108,39 +170,7 @@
     </Style>
 
     <!-- ====================================== -->
-    <!-- 4. STYLE CÁC NÚT PHỤ                  -->
-    <!-- ====================================== -->
-
-    <Style x:Key="NutPhu"
-           TargetType="{x:Type Button}"
-           BasedOn="{StaticResource NutChinh}">
-        <Setter Property="Background" Value="{DynamicResource MauXanhNhat}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
-    </Style>
-
-    <Style x:Key="NutMint"
-           TargetType="{x:Type Button}"
-           BasedOn="{StaticResource NutChinh}">
-        <Setter Property="Background" Value="{DynamicResource MauMint}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
-    </Style>
-
-    <Style x:Key="NutVang"
-           TargetType="{x:Type Button}"
-           BasedOn="{StaticResource NutChinh}">
-        <Setter Property="Background" Value="{DynamicResource MauVang}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-    </Style>
-
-    <Style x:Key="NutHong"
-           TargetType="{x:Type Button}"
-           BasedOn="{StaticResource NutChinh}">
-        <Setter Property="Background" Value="{DynamicResource MauHong}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-    </Style>
-
-    <!-- ====================================== -->
-    <!-- 5. STYLE LÁ BÀI                       -->
+    <!-- 3. STYLE LÁ BÀI (BẮT MẮT & MƯỢT MÀ)   -->
     <!-- ====================================== -->
 
     <Style x:Key="NutLaBai" TargetType="{x:Type Button}">
@@ -149,8 +179,8 @@
         <Setter Property="FontSize" Value="18"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Padding" Value="0"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="White"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauLaBaiVien}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
 
@@ -164,52 +194,64 @@
                             <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
                             <Grid x:Name="KhungNhay" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1"/></Grid.RenderTransform>
-                        <Grid x:Name="KhungLaBai" RenderTransformOrigin="0.5,0.5">
-                            <Grid.RenderTransform>
-                                <ScaleTransform ScaleX="1" ScaleY="1"/>
-                            </Grid.RenderTransform>
+                                <Grid x:Name="KhungLaBai" RenderTransformOrigin="0.5,0.5">
+                                    <Grid.RenderTransform>
+                                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                    </Grid.RenderTransform>
 
-                            <!-- Hai mặt độc lập, đổi mặt tại giữa hiệu ứng. -->
-                            <Border x:Name="MatUp" Background="{DynamicResource MauLaBai}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="10" Opacity="1">
-                                <TextBlock x:Name="ChuMatUp" Text="❔" Foreground="White"
-                                           FontFamily="Comic Sans MS"
-                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                            <Border x:Name="MatNgua" Background="{DynamicResource MauLaBaiMo}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="10" Opacity="0">
-                                <Grid>
-                                    <Image Source="{Binding DuongDanAnh}" Stretch="Uniform" Margin="6"/>
-                                    <!-- Nếu thiếu ảnh, hiện tên động vật thay thế. -->
-                                    <TextBlock x:Name="ChuThayAnh" Text="{Binding TenDongVat}"
-                                               Foreground="{DynamicResource MauChu}"
-                                               FontFamily="Comic Sans MS" TextWrapping="Wrap"
-                                               TextAlignment="Center" HorizontalAlignment="Center"
-                                               VerticalAlignment="Center" Margin="4" Visibility="Collapsed"/>
+                                    <!-- Mặt úp: xanh rừng tươi với khung chỉ tinh tế kiểu mặt lưng thẻ bài -->
+                                    <Border x:Name="MatUp" Background="{DynamicResource MauLaBai}"
+                                            BorderBrush="{DynamicResource MauLaBaiVien}"
+                                            BorderThickness="1.5"
+                                            CornerRadius="13" Opacity="1">
+                                        <Grid>
+                                            <Border x:Name="KhungChiLung" Margin="5" CornerRadius="9"
+                                                    BorderBrush="#38FFFFFF" BorderThickness="1" IsHitTestVisible="False"/>
+                                            <TextBlock x:Name="ChuMatUp" Text="?" Foreground="#E8FFFFFF"
+                                                       FontFamily="Segoe UI" FontSize="22" FontWeight="SemiBold"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <!-- Lớp sáng nhẹ khi rê chuột giúp thẻ sống động mà không xung đột animation -->
+                                            <Border x:Name="LopSangHover" Background="White" CornerRadius="12"
+                                                    Opacity="0" IsHitTestVisible="False"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Mặt ngửa: nền sáng ấm làm nổi bật hình vẽ động vật -->
+                                    <Border x:Name="MatNgua" Background="{DynamicResource MauLaBaiMo}"
+                                            BorderBrush="{DynamicResource MauVien}"
+                                            BorderThickness="1.5"
+                                            CornerRadius="13" Opacity="0">
+                                        <Grid>
+                                            <Image Source="{Binding DuongDanAnh}" Stretch="Uniform" Margin="7"
+                                                   RenderOptions.BitmapScalingMode="HighQuality"/>
+                                            <!-- Nếu thiếu ảnh, hiện tên động vật thay thế. -->
+                                            <TextBlock x:Name="ChuThayAnh" Text="{Binding TenDongVat}"
+                                                       Foreground="{DynamicResource MauChu}"
+                                                       FontFamily="Segoe UI" FontSize="14" FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" TextAlignment="Center"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Margin="6" Visibility="Collapsed"/>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Viền phản hồi không chặn thao tác chuột. -->
+                                    <Border x:Name="VienDung" BorderBrush="#1FA36E" BorderThickness="3.5"
+                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
+                                    <Border x:Name="VienSai" BorderBrush="#E5484D" BorderThickness="3.5"
+                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
+                                    <Border x:Name="VienGoiY" BorderBrush="#F59E0B" BorderThickness="3.5"
+                                            CornerRadius="13" Opacity="0" IsHitTestVisible="False"/>
                                 </Grid>
-                            </Border>
-                            <!-- Viền phản hồi không chặn thao tác chuột. -->
-                            <Border x:Name="VienDung" BorderBrush="#25B976" BorderThickness="4"
-                                    CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
-                            <Border x:Name="VienSai" BorderBrush="#E65353" BorderThickness="4"
-                                    CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
-                            <Border x:Name="VienGoiY" BorderBrush="#E7AC28" BorderThickness="4"
-                                    CornerRadius="10" Opacity="0" IsHitTestVisible="False"/>
-                        </Grid>
                             </Grid>
                         </Grid>
                     </Grid>
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="KhungLaBai" Property="Opacity" Value="0.88"/>
+                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.14"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="KhungLaBai" Property="Opacity" Value="0.75"/>
+                            <Setter TargetName="LopSangHover" Property="Opacity" Value="0.22"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding DuongDanAnh}" Value="">
                             <Setter TargetName="ChuThayAnh" Property="Visibility" Value="Visible"/>
@@ -269,9 +311,9 @@
                                 </BeginStoryboard>
                             </MultiDataTrigger.ExitActions>
                         </MultiDataTrigger>
-                        <!-- Cặp đúng giữ nguyên mặt ngửa và màu xanh của bản cũ. -->
+                        <!-- Cặp ghép đúng: nền xanh nhẹ và viền xanh lá rõ nét -->
                         <DataTrigger Binding="{Binding DaGhep}" Value="True">
-                            <Setter TargetName="MatNgua" Property="BorderBrush" Value="#34A873"/>
+                            <Setter TargetName="MatNgua" Property="BorderBrush" Value="#22A06B"/>
                             <Setter TargetName="MatNgua" Property="BorderThickness" Value="2"/>
                             <Setter TargetName="MatNgua" Property="Background" Value="{DynamicResource MauLaBaiGhep}"/>
                             <Setter TargetName="MatUp" Property="Opacity" Value="0"/>
@@ -288,13 +330,13 @@
                                         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="KhungNhay"
                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
                                             <LinearDoubleKeyFrame KeyTime="0:0:0.12" Value="1"/>
-                                            <LinearDoubleKeyFrame KeyTime="0:0:0.27" Value="1.09"/>
+                                            <LinearDoubleKeyFrame KeyTime="0:0:0.27" Value="1.08"/>
                                             <LinearDoubleKeyFrame KeyTime="0:0:0.48" Value="1"/>
                                         </DoubleAnimationUsingKeyFrames>
                                         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="KhungNhay"
                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
                                             <LinearDoubleKeyFrame KeyTime="0:0:0.12" Value="1"/>
-                                            <LinearDoubleKeyFrame KeyTime="0:0:0.27" Value="1.09"/>
+                                            <LinearDoubleKeyFrame KeyTime="0:0:0.27" Value="1.08"/>
                                             <LinearDoubleKeyFrame KeyTime="0:0:0.48" Value="1"/>
                                         </DoubleAnimationUsingKeyFrames>
                                         <DoubleAnimationUsingKeyFrames Storyboard.TargetName="VienDung" Storyboard.TargetProperty="Opacity">
@@ -338,9 +380,14 @@
                                 </BeginStoryboard>
                             </MultiDataTrigger.EnterActions>
                         </MultiDataTrigger>
+                        <!-- Ô dấu chân trang trí ở giữa bàn lẻ -->
                         <DataTrigger Binding="{Binding LaTrangTri}" Value="True">
-                            <Setter TargetName="MatUp" Property="Background" Value="{DynamicResource MauTamDung}"/>
+                            <Setter TargetName="MatUp" Property="Background" Value="{DynamicResource MauNenPhu}"/>
+                            <Setter TargetName="MatUp" Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+                            <Setter TargetName="KhungChiLung" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="LopSangHover" Property="Visibility" Value="Collapsed"/>
                             <Setter TargetName="ChuMatUp" Property="Text" Value="🐾"/>
+                            <Setter TargetName="ChuMatUp" Property="FontSize" Value="24"/>
                             <Setter TargetName="ChuMatUp" Property="Foreground" Value="{DynamicResource MauTrangTriChu}"/>
                         </DataTrigger>
                     </ControlTemplate.Triggers>
@@ -348,195 +395,343 @@
             </Setter.Value>
         </Setter>
 
-        <!-- Đổi màu lá bài theo trạng thái -->
         <Style.Triggers>
-            <DataTrigger Binding="{Binding DaLat}" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MauLaBaiMo}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-            </DataTrigger>
-
-            <DataTrigger Binding="{Binding DaGhep}" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MauLaBaiGhep}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-            </DataTrigger>
-
-            <!-- Ô dấu chân ở giữa bàn 3x3 chỉ để trang trí. -->
             <DataTrigger Binding="{Binding LaTrangTri}" Value="True">
-                <Setter Property="Background" Value="{DynamicResource MauTamDung}"/>
-                <Setter Property="Foreground" Value="{DynamicResource MauTrangTriChu}"/>
-                <Setter Property="BorderThickness" Value="0"/>
-                <Setter Property="FontSize" Value="19"/>
                 <Setter Property="Cursor" Value="Arrow"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
 
     <!-- ====================================== -->
-    <!-- 6. STYLE THẺ THỐNG KÊ                 -->
+    <!-- 4. STYLE THẺ & CHỮ                     -->
     <!-- ====================================== -->
 
     <Style x:Key="TheThongKe" TargetType="{x:Type Border}">
         <Setter Property="Background" Value="{DynamicResource MauTrang}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="15"/>
-        <Setter Property="Padding" Value="15"/>
-        <Setter Property="Margin" Value="5"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="16,14"/>
+        <Setter Property="Margin" Value="4"/>
     </Style>
 
-    <Style x:Key="TheXanh"
-           TargetType="{x:Type Border}"
-           BasedOn="{StaticResource TheThongKe}">
+    <Style x:Key="TheXanh" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
         <Setter Property="Background" Value="{DynamicResource MauXanhNhat}"/>
     </Style>
 
-    <Style x:Key="TheMint"
-           TargetType="{x:Type Border}"
-           BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauMint}"/>
+    <Style x:Key="TheMint" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
     </Style>
 
-    <Style x:Key="TheVang"
-           TargetType="{x:Type Border}"
-           BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauVang}"/>
+    <Style x:Key="TheVang" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
     </Style>
 
-    <Style x:Key="TheHong"
-           TargetType="{x:Type Border}"
-           BasedOn="{StaticResource TheThongKe}">
-        <Setter Property="Background" Value="{DynamicResource MauHong}"/>
+    <Style x:Key="TheHong" TargetType="{x:Type Border}" BasedOn="{StaticResource TheThongKe}">
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
     </Style>
-
-    <!-- ====================================== -->
-    <!-- 7. STYLE CHỮ                          -->
-    <!-- ====================================== -->
 
     <Style x:Key="TieuDeLon" TargetType="{x:Type TextBlock}">
-        <Setter Property="FontSize" Value="30"/>
+        <Setter Property="FontSize" Value="26"/>
         <Setter Property="FontWeight" Value="Bold"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
     </Style>
 
     <Style x:Key="TieuDeNho" TargetType="{x:Type TextBlock}">
-        <Setter Property="FontSize" Value="19"/>
+        <Setter Property="FontSize" Value="16"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
     </Style>
 
     <Style x:Key="MoTa" TargetType="{x:Type TextBlock}">
-        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontSize" Value="13"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChuPhu}"/>
     </Style>
 
     <!-- ====================================== -->
-    <!-- 8. STYLE Ô NHẬP TÊN                   -->
+    <!-- 5. Ô NHẬP LIỆU BO GÓC HIỆN ĐẠI        -->
     <!-- ====================================== -->
 
     <Style x:Key="ONhapLieu" TargetType="{x:Type TextBox}">
-        <Setter Property="FontSize" Value="15"/>
-        <Setter Property="Padding" Value="12,9"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="12,10"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
-        <Setter Property="Background" Value="{DynamicResource MauTrang}"/>
+        <Setter Property="Background" Value="{DynamicResource MauNen}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
-        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="CaretBrush" Value="{DynamicResource MauChu}"/>
+        <Setter Property="CaretBrush" Value="{DynamicResource MauXanh}"/>
+        <Setter Property="SelectionBrush" Value="{DynamicResource MauXanh}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <Border x:Name="KhungNhap"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10"
+                            SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="0"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="KhungNhap" Property="BorderBrush" Value="{DynamicResource MauXanh}"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="KhungNhap" Property="BorderBrush" Value="{DynamicResource MauXanh}"/>
+                            <Setter TargetName="KhungNhap" Property="Background" Value="{DynamicResource MauTrang}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="KhungNhap" Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
+    <!-- ====================================== -->
+    <!-- 6. THANH TIẾN ĐỘ BO TRÒN              -->
+    <!-- ====================================== -->
 
-    <!-- Màu bảng dữ liệu đổi theo giao diện, kể cả tiêu đề và hàng đang chọn. -->
+    <Style x:Key="ThanhTienDoManh" TargetType="{x:Type ProgressBar}">
+        <Setter Property="Height" Value="6"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauTienDo}"/>
+        <Setter Property="Background" Value="{DynamicResource MauThanhTienDo}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ProgressBar}">
+                    <Grid>
+                        <Border x:Name="PART_Track"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="3"/>
+                        <Border x:Name="PART_Indicator"
+                                HorizontalAlignment="Left"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="3"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ====================================== -->
+    <!-- 7. DATAGRID & COMBOBOX ĐỒNG BỘ DARK    -->
+    <!-- ====================================== -->
+
     <Style TargetType="DataGridColumnHeader">
-        <Setter Property="Background" Value="{DynamicResource MauXanhNhat}"/>
-        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="Background" Value="{DynamicResource MauNenPhu}"/>
+        <Setter Property="Foreground" Value="{DynamicResource MauChuPhu}"/>
+        <Setter Property="FontSize" Value="12"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="Padding" Value="12,8"/>
         <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
-        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
     </Style>
+
     <Style TargetType="DataGridCell">
         <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
         <Setter Property="Background" Value="Transparent"/>
-        <Setter Property="Padding" Value="4,2"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="12,0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="DataGridCell">
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
         <Style.Triggers>
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="#315F83"/>
+                <Setter Property="Background" Value="{DynamicResource MauChonDong}"/>
                 <Setter Property="Foreground" Value="White"/>
             </Trigger>
         </Style.Triggers>
     </Style>
+
     <Style TargetType="DataGrid">
         <Setter Property="Background" Value="{DynamicResource MauTrang}"/>
         <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource MauVien}"/>
-        <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
         <Setter Property="MinColumnWidth" Value="65"/>
     </Style>
-    <Style TargetType="ComboBox">
-        <Setter Property="Foreground" Value="#29465B"/>
-        <Setter Property="Background" Value="#FFFFFF"/>
+
+    <!-- ComboBox đồng bộ màu ở cả Light và Dark Mode -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="KhungMuc" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" CornerRadius="6" Margin="2,1">
+                        <ContentPresenter/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="KhungMuc" Property="Background" Value="{DynamicResource MauXanhNhat}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="KhungMuc" Property="Background" Value="{DynamicResource MauXanhNhat}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MauXanhDam}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
-    <!-- Tài nguyên dùng chung cho 7 UserControl (bước 11). -->
-        <BooleanToVisibilityConverter x:Key="ChuyenBoolean"/>
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="Background" Value="{DynamicResource MauNen}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource MauVien}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Padding" Value="10,0,28,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="ToggleButton"
+                                      Focusable="False"
+                                      IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                      ClickMode="Press">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="KhungChon"
+                                            Background="{Binding Background, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                            BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                            BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                            CornerRadius="10">
+                                        <Path Data="M 0 0 L 4 4 L 8 0 Z"
+                                              Fill="{DynamicResource MauChuPhu}"
+                                              HorizontalAlignment="Right"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,12,0"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="KhungChon" Property="BorderBrush" Value="{DynamicResource MauXanh}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
 
-        <!-- Fade-in một lần khi mỗi màn hình xuất hiện, không đổi trạng thái điều hướng. -->
-        <Style x:Key="HieuUngManHinh" TargetType="FrameworkElement">
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True"/>
-                        <Condition Binding="{Binding BatHieuUngChuyenDong}" Value="True"/>
-                    </MultiDataTrigger.Conditions>
-                    <MultiDataTrigger.EnterActions>
-                        <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                            <Storyboard FillBehavior="Stop">
-                                <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.25"/>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </MultiDataTrigger.EnterActions>
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
-        <Style x:Key="CupChienThang" TargetType="TextBlock">
-            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
-            <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
-            <Style.Triggers>
-                <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                        <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True"/>
-                        <Condition Binding="{Binding BatHieuUngChuyenDong}" Value="True"/>
-                    </MultiDataTrigger.Conditions>
-                    <MultiDataTrigger.EnterActions>
-                        <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                            <Storyboard FillBehavior="Stop" Duration="0:0:0.55">
-                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.5"/>
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0.3" Value="1.16"/>
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0.55" Value="1"/>
-                                </DoubleAnimationUsingKeyFrames>
-                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.5"/>
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0.3" Value="1.16"/>
-                                    <LinearDoubleKeyFrame KeyTime="0:0:0.55" Value="1"/>
-                                </DoubleAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </MultiDataTrigger.EnterActions>
-                </MultiDataTrigger>
-            </Style.Triggers>
-        </Style>
+                        <ContentPresenter x:Name="ContentSite"
+                                          IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          HorizontalAlignment="Left"/>
 
-        <!-- Mẫu hiển thị một lá bài, dùng chung cho các bàn chơi. -->
-        <DataTemplate x:Key="MauHienThiLaBai">
-            <Button Style="{StaticResource NutLaBai}"
-                    IsEnabled="{Binding CoTheLat}"
-                    Command="{Binding DataContext.LatLaBaiCommand,
-                        RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
-                    CommandParameter="{Binding}"
-                    Margin="4"/>
-        </DataTemplate>
+                        <Popup x:Name="Popup"
+                               Placement="Bottom"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               StaysOpen="False"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               PopupAnimation="Fade">
+                            <Border Margin="0,4,0,0"
+                                    MinWidth="{TemplateBinding ActualWidth}"
+                                    MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Background="{DynamicResource MauTrang}"
+                                    BorderBrush="{DynamicResource MauVien}"
+                                    BorderThickness="1"
+                                    CornerRadius="10"
+                                    Padding="3">
+                                <ScrollViewer SnapsToDevicePixels="True" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ====================================== -->
+    <!-- 8. HIỆU ỨNG & MẪU LÁ BÀI DÙNG CHUNG   -->
+    <!-- ====================================== -->
+
+    <BooleanToVisibilityConverter x:Key="ChuyenBoolean"/>
+
+    <!-- Fade-in nhẹ một lần khi mỗi màn hình xuất hiện -->
+    <Style x:Key="HieuUngManHinh" TargetType="FrameworkElement">
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True"/>
+                    <Condition Binding="{Binding BatHieuUngChuyenDong}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                        <Storyboard FillBehavior="Stop">
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CupChienThang" TargetType="TextBlock">
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="1" ScaleY="1"/></Setter.Value></Setter>
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True"/>
+                    <Condition Binding="{Binding BatHieuUngChuyenDong}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
+                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                        <Storyboard FillBehavior="Stop" Duration="0:0:0.55">
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.5"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.3" Value="1.16"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.55" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)">
+                                <LinearDoubleKeyFrame KeyTime="0:0:0" Value="0.5"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.3" Value="1.16"/>
+                                <LinearDoubleKeyFrame KeyTime="0:0:0.55" Value="1"/>
+                            </DoubleAnimationUsingKeyFrames>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Mẫu hiển thị một lá bài, dùng chung cho mọi kích thước bàn -->
+    <DataTemplate x:Key="MauHienThiLaBai">
+        <Button Style="{StaticResource NutLaBai}"
+                IsEnabled="{Binding CoTheLat}"
+                Command="{Binding DataContext.LatLaBaiCommand,
+                    RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}"
+                CommandParameter="{Binding}"
+                Margin="5"/>
+    </DataTemplate>
 
 </ResourceDictionary>

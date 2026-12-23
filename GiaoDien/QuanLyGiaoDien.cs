@@ -3,36 +3,47 @@ using System.Windows.Media;
 
 namespace TroChoiLatHinh.GiaoDien
 {
-    // Quản lý bảng màu ở tầng giao diện; không thay đổi Style hoặc ControlTemplate.
+    // Quản lý bảng màu Xanh rừng (Sáng / Tối) ở tầng giao diện; không thay đổi Style hoặc ControlTemplate.
     public static class QuanLyGiaoDien
     {
         private static readonly (string Khoa, string Sang, string Toi)[] BangMau =
         {
-            ("MauNen", "#EDF5FB", "#111B28"),
-            ("MauTrang", "#FFFFFF", "#1D2B3A"),
-            ("MauVien", "#D8E5EE", "#40576C"),
-            ("MauXanh", "#4F91C9", "#8AC4EF"),
-            ("MauXanhDam", "#315F83", "#A9D5F5"),
-            ("MauXanhNhat", "#DCECF8", "#263F55"),
-            ("MauMint", "#D7F0E4", "#21483D"),
-            ("MauVang", "#FFE8B5", "#503F24"),
-            ("MauHong", "#F8D9D7", "#513139"),
-            ("MauTim", "#E7DDF8", "#403454"),
-            ("MauChu", "#29465B", "#EDF4FA"),
-            ("MauChuPhu", "#71869A", "#BACBDC"),
-            ("MauLaBai", "#78A9D2", "#386A93"),
-            ("MauLaBaiMo", "#FFF0C9", "#5A4A2C"),
-            ("MauLaBaiGhep", "#CDEEDB", "#24503C"),
-            ("MauNenPhu", "#F2F8FC", "#233547"),
-            ("MauTamDung", "#E8F0F4", "#233547"),
-            ("MauGoiY", "#FFF0C9", "#503F24"),
-            ("MauThanhTienDo", "#E5EEF3", "#3B4F61"),
-            ("MauHangBac", "#E3E9F0", "#364657"),
-            ("MauHangDong", "#F4D9C3", "#583D30"),
-            ("MauChuNhan", "#245B50", "#C6F3DD"),
-            ("MauTrangTriChu", "#91A7B5", "#BACBDC"),
-            ("MauVienChon", "#315F83", "#F6CC75"),
-            ("MauTienDo", "#39866E", "#75CFAC"),
+            ("MauNen", "#F3F6F4", "#101715"),
+            ("MauTrang", "#FFFFFF", "#18221F"),
+            ("MauNenPhu", "#EAF1ED", "#202D28"),
+            ("MauVien", "#D7E2DC", "#2B3B35"),
+            ("MauHoverPhu", "#DFEAE4", "#283933"),
+
+            ("MauXanh", "#1F7A5A", "#3DB88B"),
+            ("MauXanhDam", "#145941", "#7CE0BA"),
+            ("MauXanhNhat", "#E0F2EA", "#1C3A2F"),
+            ("MauChuNutChinh", "#FFFFFF", "#0A1D16"),
+
+            ("MauMint", "#DFF3EA", "#1B3B2F"),
+            ("MauVang", "#FEF3C7", "#3D3118"),
+            ("MauHong", "#FDE8E8", "#3E2226"),
+            ("MauChuHong", "#B91C1C", "#FCA5A5"),
+            ("MauTim", "#EAE8FA", "#2D2944"),
+
+            ("MauChu", "#1A2B24", "#ECF4F0"),
+            ("MauChuPhu", "#5A7066", "#91A99F"),
+
+            ("MauLaBai", "#278564", "#246B52"),
+            ("MauLaBaiVien", "#1D6B50", "#338A6B"),
+            ("MauLaBaiMo", "#FFFDF7", "#23302C"),
+            ("MauLaBaiGhep", "#DEF5EA", "#1A3E30"),
+
+            ("MauTamDung", "#EBF2EE", "#18221F"),
+            ("MauGoiY", "#FEF3C7", "#3B2F17"),
+            ("MauThanhTienDo", "#DFE9E3", "#263530"),
+            ("MauTienDo", "#238764", "#3DB88B"),
+
+            ("MauHangBac", "#E8EEF2", "#263138"),
+            ("MauHangDong", "#F7E4D4", "#3A2820"),
+            ("MauChuNhan", "#145941", "#9DE8C9"),
+            ("MauTrangTriChu", "#8CA399", "#6F877D"),
+            ("MauVienChon", "#1F7A5A", "#3DB88B"),
+            ("MauChonDong", "#1F7A5A", "#2A7D60"),
         };
 
         // Được gọi trên UI thread từ ViewModel cài đặt.

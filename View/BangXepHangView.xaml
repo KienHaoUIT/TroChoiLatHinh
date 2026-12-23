@@ -1,90 +1,106 @@
 <UserControl x:Class="TroChoiLatHinh.View.BangXepHangView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:gd="clr-namespace:TroChoiLatHinh.GiaoDien"
              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-        <Border Style="{StaticResource HieuUngManHinh}"
-                Background="{DynamicResource MauTrang}" BorderBrush="{DynamicResource MauVien}"
-                BorderThickness="1" CornerRadius="22" Padding="16">
-            <Grid>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
 
-                <DockPanel Grid.Row="0" Margin="0,0,0,16">
-                    <Button DockPanel.Dock="Right" Content="← Quay lại"
-                            Command="{Binding QuayLaiCommand}" Style="{StaticResource NutPhu}"/>
-                    <StackPanel>
-                        <TextBlock Text="🏆 BẢNG XẾP HẠNG" Style="{StaticResource TieuDeLon}" FontSize="25"/>
-                        <TextBlock Text="10 ván chơi có thành tích tốt nhất theo từng chế độ"
-                                   Style="{StaticResource MoTa}" TextWrapping="Wrap"/>
-                    </StackPanel>
-                </DockPanel>
+    <Border Style="{StaticResource HieuUngManHinh}"
+            Background="{DynamicResource MauTrang}"
+            BorderBrush="{DynamicResource MauVien}"
+            BorderThickness="1"
+            CornerRadius="20"
+            Padding="22,20">
 
-                <StackPanel Grid.Row="1" Margin="0,0,0,12">
-                    <Border Background="{DynamicResource MauNenPhu}" BorderBrush="{DynamicResource MauVien}"
-                            BorderThickness="1" CornerRadius="12" Padding="14">
-                        <StackPanel>
-                            <DockPanel LastChildFill="True">
-                                <Button DockPanel.Dock="Right" Content="Làm mới"
-                                        Command="{Binding LamMoiBangXepHangCommand}"
-                                        Style="{StaticResource NutMint}" Margin="12,0,0,0" Height="42"/>
-                                <ComboBox DockPanel.Dock="Right" Width="190" Height="42" FontSize="14"
-                                          VerticalContentAlignment="Center" IsEnabled="{Binding CoTheThaoTacBangXepHang}"
-                                          ItemsSource="{Binding CacCheDoXepHang}" DisplayMemberPath="Value"
-                                          SelectedValuePath="Key" SelectedValue="{Binding CheDoXepHang, Mode=TwoWay}"/>
-                                <TextBlock Text="{Binding TieuDeXepHang}" FontSize="22" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauXanhDam}" VerticalAlignment="Center"/>
-                            </DockPanel>
-                            <TextBlock Text="Ưu tiên điểm cao → thời gian ít → số lượt lật ít. Mỗi dòng là một ván chơi."
-                                       Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                            <ProgressBar Height="4" IsIndeterminate="True" Margin="0,8,0,0"
-                                         Visibility="{Binding DangTaiBangXepHang, Converter={StaticResource ChuyenBoolean}}"/>
-                        </StackPanel>
-                    </Border>
-                    <TextBlock Text="Top 1  •  Vàng     |     Top 2  •  Bạc     |     Top 3  •  Đồng"
-                               Foreground="{DynamicResource MauChuPhu}" Margin="3,10,0,0"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tiêu đề + điều khiển trên 1 hàng gọn -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ComboBox Width="180" Height="40" FontSize="13.5" Margin="0,0,8,0"
+                              IsEnabled="{Binding CoTheThaoTacBangXepHang}"
+                              ItemsSource="{Binding CacCheDoXepHang}"
+                              DisplayMemberPath="Value"
+                              SelectedValuePath="Key"
+                              SelectedValue="{Binding CheDoXepHang, Mode=TwoWay}"/>
+                    <Button Content="Làm mới"
+                            Command="{Binding LamMoiBangXepHangCommand}"
+                            Style="{StaticResource NutMint}" Height="40" Padding="14,0" Margin="0,0,8,0"/>
+                    <Button Content="← Quay lại"
+                            Command="{Binding QuayLaiCommand}"
+                            Style="{StaticResource NutPhu}" Height="40" Padding="14,0"/>
                 </StackPanel>
 
-                <DataGrid Grid.Row="2" ItemsSource="{Binding DanhSachXepHang}"
-                          AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
-                          CanUserDeleteRows="False" CanUserSortColumns="False" CanUserReorderColumns="False"
-                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                          BorderBrush="{DynamicResource MauVien}" RowBackground="{DynamicResource MauTrang}"
-                          AlternatingRowBackground="{DynamicResource MauNenPhu}" ColumnHeaderHeight="38" RowHeight="42">
-                    <DataGrid.RowStyle>
-                        <Style TargetType="DataGridRow">
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding ThuHang}" Value="1">
-                                    <Setter Property="Background" Value="{DynamicResource MauVang}"/>
-                                    <Setter Property="FontWeight" Value="Bold"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ThuHang}" Value="2">
-                                    <Setter Property="Background" Value="{DynamicResource MauHangBac}"/>
-                                    <Setter Property="FontWeight" Value="SemiBold"/>
-                                </DataTrigger>
-                                <DataTrigger Binding="{Binding ThuHang}" Value="3">
-                                    <Setter Property="Background" Value="{DynamicResource MauHangDong}"/>
-                                    <Setter Property="FontWeight" Value="SemiBold"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </DataGrid.RowStyle>
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Hạng" Binding="{Binding ThuHang}" Width="70"/>
-                        <DataGridTextColumn Header="Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="115" Width="*"/>
-                        <DataGridTextColumn Header="Điểm" Binding="{Binding DiemSo}" Width="85"/>
-                        <DataGridTextColumn Header="Thời gian (s)" Binding="{Binding ThoiGianChoi}" Width="110"/>
-                        <DataGridTextColumn Header="Số lượt" Binding="{Binding SoLuotLat}" Width="85"/>
-                        <DataGridTextColumn Header="Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="155"/>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="🏆 Bảng xếp hạng" Style="{StaticResource TieuDeLon}" FontSize="24"/>
+                    <TextBlock Style="{StaticResource MoTa}" Margin="0,3,0,0">
+                        <Run Text="{Binding TieuDeXepHang, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauXanh}"/>
+                        <Run Text="  ·  Ưu tiên điểm cao, thời gian ít, số lượt ít."/>
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
 
-                <TextBlock Grid.Row="3" Text="{Binding ThongBaoBangXepHang}"
-                           Foreground="{DynamicResource MauChuPhu}" TextWrapping="Wrap" Margin="3,14,3,0"/>
-            </Grid>
-        </Border>
+            <!-- Thanh tải & chú thích huy chương -->
+            <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                <ProgressBar Height="4" IsIndeterminate="True" Margin="0,0,0,8"
+                             Foreground="{DynamicResource MauXanh}" Background="{DynamicResource MauThanhTienDo}"
+                             Visibility="{Binding DangTaiBangXepHang, Converter={StaticResource ChuyenBoolean}}"/>
+                <TextBlock Text="🥇 Top 1: Vàng     ·     🥈 Top 2: Bạc     ·     🥉 Top 3: Đồng"
+                           Style="{StaticResource MoTa}" FontSize="12.5" Margin="2,0,0,0"/>
+            </StackPanel>
+
+            <DataGrid Grid.Row="2"
+                      ItemsSource="{Binding DanhSachXepHang}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserSortColumns="False"
+                      CanUserReorderColumns="False"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="Horizontal"
+                      RowBackground="{DynamicResource MauTrang}"
+                      AlternatingRowBackground="{DynamicResource MauNen}"
+                      ColumnHeaderHeight="38"
+                      RowHeight="42">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding ThuHang}" Value="1">
+                                <Setter Property="Background" Value="{DynamicResource MauVang}"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ThuHang}" Value="2">
+                                <Setter Property="Background" Value="{DynamicResource MauHangBac}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ThuHang}" Value="3">
+                                <Setter Property="Background" Value="{DynamicResource MauHangDong}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Hạng" Binding="{Binding ThuHang}" Width="75"/>
+                    <DataGridTextColumn Header="Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="120" Width="*"/>
+                    <DataGridTextColumn Header="Điểm" Binding="{Binding DiemSo}" Width="90"/>
+                    <DataGridTextColumn Header="Thời gian (s)" Binding="{Binding ThoiGianChoi}" Width="115"/>
+                    <DataGridTextColumn Header="Số lượt" Binding="{Binding SoLuotLat}" Width="90"/>
+                    <DataGridTextColumn Header="Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="160"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Grid.Row="3"
+                       Text="{Binding ThongBaoBangXepHang}"
+                       Style="{StaticResource MoTa}"
+                       FontSize="12.5"
+                       TextWrapping="Wrap"
+                       Margin="2,12,2,0"/>
+        </Grid>
+    </Border>
 </UserControl>

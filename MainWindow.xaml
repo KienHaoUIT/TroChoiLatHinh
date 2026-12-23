@@ -3,17 +3,17 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:view="clr-namespace:TroChoiLatHinh.View"
         Title="Animal Memory Game"
-        Width="1120"
-        Height="850"
-        MinWidth="850"
-        MinHeight="600"
+        Width="1060"
+        Height="780"
+        MinWidth="820"
+        MinHeight="580"
         WindowStartupLocation="CenterScreen"
         Background="{DynamicResource MauNen}"
         FontFamily="Segoe UI"
         Foreground="{DynamicResource MauChu}">
 
     <!-- Shell: chỉ bố trí và điều hướng 7 màn hình. -->
-    <Grid Margin="14" ClipToBounds="True">
+    <Grid Margin="16" ClipToBounds="True">
         <view:TrangChuView Visibility="{Binding LaManHinhTrangChu, Converter={StaticResource ChuyenBoolean}}"/>
         <view:TroChoiView Visibility="{Binding LaManHinhChoi, Converter={StaticResource ChuyenBoolean}}"/>
         <view:KetQuaView Visibility="{Binding LaManHinhKetQua, Converter={StaticResource ChuyenBoolean}}"/>
