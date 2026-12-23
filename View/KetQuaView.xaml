@@ -9,9 +9,10 @@
             <Border Background="{DynamicResource MauTrang}"
                     BorderBrush="{DynamicResource MauVien}"
                     BorderThickness="1"
-                    CornerRadius="22"
-                    Padding="32,28"
-                    Width="510"
+                    CornerRadius="24"
+                    Padding="28,26"
+                    MaxWidth="620"
+                    MinWidth="440"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
                     Margin="12,16"
@@ -19,94 +20,91 @@
 
                 <StackPanel>
                     <TextBlock Text="🏆" Style="{StaticResource CupChienThang}"
-                               FontSize="60"
+                               FontSize="62"
                                HorizontalAlignment="Center"/>
 
-                    <TextBlock Text="Chúc mừng bạn!"
+                    <TextBlock Text="CHÚC MỪNG BẠN!"
                                Style="{StaticResource TieuDeLon}"
-                               FontSize="28"
                                HorizontalAlignment="Center"
                                Margin="0,8,0,4"/>
 
                     <TextBlock Text="{Binding DanhGiaKetQua}"
-                               FontSize="14.5"
-                               FontWeight="SemiBold"
+                               FontSize="15.5" FontWeight="Bold"
                                Foreground="{DynamicResource MauXanh}"
-                               TextWrapping="Wrap"
-                               TextAlignment="Center"
+                               TextWrapping="Wrap" TextAlignment="Center"
                                HorizontalAlignment="Center"
-                               Margin="0,2,0,10"/>
+                               Margin="0,2,0,16"/>
 
-                    <TextBlock Style="{StaticResource MoTa}"
-                               HorizontalAlignment="Center"
-                               Margin="0,0,0,20">
-                        <Run Text="👤 "/><Run Text="{Binding TenNguoiChoi, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource MauChu}"/>
-                        <Run Text="  ·  "/>
-                        <Run Text="{Binding TenCheDo, Mode=OneWay}"/>
-                    </TextBlock>
+                    <Border Background="{DynamicResource MauNenPhu}"
+                            BorderBrush="{DynamicResource MauVien}"
+                            BorderThickness="1"
+                            CornerRadius="18"
+                            Padding="18">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource TieuDeNho}"
+                                       HorizontalAlignment="Center">
+                                <Run Text="👤 "/><Run Text="{Binding TenNguoiChoi, Mode=OneWay}"/>
+                            </TextBlock>
 
-                    <!-- Bốn thẻ chỉ số sắc thái dịu riêng biệt + icon rõ nét -->
-                    <UniformGrid Columns="2" Rows="2" Margin="-4,0">
-                        <Border Style="{StaticResource TheXanh}">
-                            <StackPanel>
-                                <TextBlock Text="⭐ Điểm số" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding DiemSo}"
-                                           FontSize="27" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauXanhDam}"
-                                           Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
+                            <TextBlock Text="{Binding TenCheDo}"
+                                       Foreground="{DynamicResource MauXanh}"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,4,0,12"/>
 
-                        <Border Style="{StaticResource TheVang}">
-                            <StackPanel>
-                                <TextBlock Text="⏱ Thời gian" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding ThoiGianHienThi}"
-                                           FontSize="27" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChuVang}"
-                                           Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
+                            <UniformGrid Columns="2" Rows="2" Margin="-4,0">
+                                <Border Style="{StaticResource TheXanh}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="🔄 Số lượt lật" Style="{StaticResource MoTa}" FontSize="12.5"/>
+                                        <TextBlock Text="{Binding SoLuotLat}" FontSize="25" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauXanhDam}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
 
-                        <Border Style="{StaticResource TheMint}">
-                            <StackPanel>
-                                <TextBlock Text="🔄 Số lượt lật" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding SoLuotLat}"
-                                           FontSize="27" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChuBien}"
-                                           Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
+                                <Border Style="{StaticResource TheMint}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="⏱ Thời gian" Style="{StaticResource MoTa}" FontSize="12.5"/>
+                                        <TextBlock Text="{Binding ThoiGianHienThi}" FontSize="25" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauChuNhan}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
 
-                        <Border Style="{StaticResource TheHong}">
-                            <StackPanel>
-                                <TextBlock Text="🐾 Số cặp đã ghép" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding SoCapDaTim}"
-                                           FontSize="27" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChuHong}"
-                                           Margin="0,4,0,0"/>
-                            </StackPanel>
-                        </Border>
-                    </UniformGrid>
+                                <Border Style="{StaticResource TheVang}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="🐾 Số cặp" Style="{StaticResource MoTa}" FontSize="12.5"/>
+                                        <TextBlock Text="{Binding SoCapDaTim}" FontSize="25" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauChuVang}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource TheHong}">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="⭐ Điểm số" Style="{StaticResource MoTa}" FontSize="12.5"/>
+                                        <TextBlock Text="{Binding DiemSo}" FontSize="25" FontWeight="Bold"
+                                                   Foreground="{DynamicResource MauChuHong}" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
 
                     <TextBlock Text="{Binding TomTatGoiY}" Style="{StaticResource MoTa}"
-                               FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                               FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap" Margin="0,12,0,0"/>
 
                     <TextBlock Text="{Binding ThongBaoKetQua}"
                                Style="{StaticResource MoTa}"
-                               FontSize="12.5"
-                               TextAlignment="Center"
-                               TextWrapping="Wrap"
-                               Margin="0,6,0,22"/>
+                               FontSize="12.5" TextAlignment="Center" TextWrapping="Wrap"
+                               Margin="0,6,0,18"/>
 
-                    <UniformGrid Columns="2" Margin="-4,0">
-                        <Button Content="🔄  Chơi lại"
+                    <UniformGrid Columns="2" Margin="-5,0">
+                        <Button Content="🔄  CHƠI LẠI"
                                 Command="{Binding ChoiLaiCommand}"
                                 Style="{StaticResource NutChinh}"
-                                Height="44" Margin="4,0"/>
-                        <Button Content="🏠  Về trang chủ"
+                                Height="45" Margin="5,0"/>
+                        <Button Content="🏠  VỀ TRANG CHỦ"
                                 Command="{Binding VeTrangChuCommand}"
-                                Style="{StaticResource NutPhu}"
-                                Height="44" Margin="4,0"/>
+                                Style="{StaticResource NutMint}"
+                                Height="45" Margin="5,0"/>
                     </UniformGrid>
                 </StackPanel>
             </Border>

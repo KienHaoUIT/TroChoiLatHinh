@@ -3,158 +3,261 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
 
-    <Grid Style="{StaticResource HieuUngManHinh}">
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,16">
-                <Border Width="556"
-                        Background="{DynamicResource MauTrang}"
-                        BorderBrush="{DynamicResource MauVien}"
-                        BorderThickness="1"
-                        CornerRadius="22"
-                        Padding="34,30"
-                        Effect="{StaticResource BongKhungNhe}">
+    <Border Style="{StaticResource HieuUngManHinh}"
+            Background="{DynamicResource MauTrang}"
+            BorderBrush="{DynamicResource MauVien}"
+            BorderThickness="1"
+            CornerRadius="24"
+            Padding="20"
+            Effect="{StaticResource BongKhungNhe}">
 
-                    <StackPanel>
-                        <!-- Huy hiệu và tiêu đề nổi bật -->
-                        <Border Width="62" Height="62" CornerRadius="19"
-                                Background="{DynamicResource MauXanhNhat}"
-                                BorderBrush="{DynamicResource MauXanh}"
-                                BorderThickness="1.5"
-                                HorizontalAlignment="Center" Margin="0,0,0,14">
-                            <TextBlock Text="🐾" FontSize="30"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Hero Banner gradient đặc trưng của master, thêm vòng tròn mờ tạo chiều sâu đồ họa -->
+                <Border Grid.Row="0"
+                        Background="{StaticResource NenTieuDe}"
+                        CornerRadius="18"
+                        ClipToBounds="True">
+                    <Grid>
+                        <Ellipse Width="190" Height="190" Fill="#18FFFFFF"
+                                 HorizontalAlignment="Left" VerticalAlignment="Top"
+                                 Margin="-55,-75,0,0" IsHitTestVisible="False"/>
+                        <Ellipse Width="150" Height="150" Fill="#14FFFFFF"
+                                 HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                 Margin="0,0,-40,-60" IsHitTestVisible="False"/>
+                        <Ellipse Width="70" Height="70" Fill="#16FFFFFF"
+                                 HorizontalAlignment="Right" VerticalAlignment="Top"
+                                 Margin="0,-18,85,0" IsHitTestVisible="False"/>
+
+                        <StackPanel HorizontalAlignment="Center" Margin="24,20">
+                            <Border Background="#26FFFFFF" CornerRadius="12" Padding="12,4"
+                                    HorizontalAlignment="Center" Margin="0,0,0,8">
+                                <TextBlock Text="🐾 TRÒ CHƠI LẬT THẺ GHI NHỚ"
+                                           FontSize="12" FontWeight="SemiBold"
+                                           Foreground="White"/>
+                            </Border>
+
+                            <TextBlock Text="ANIMAL MEMORY GAME"
+                                       FontSize="28" FontWeight="Bold"
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"/>
+
+                            <TextBlock Text="Rèn luyện trí nhớ • Phá kỷ lục cá nhân • Thi đấu 1 vs 1 trực tuyến"
+                                       FontSize="13.5"
+                                       Foreground="#EEF8FF"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Bố cục 2 cột đặc trưng của master, tinh gọn và cân đối -->
+                <Grid Grid.Row="1" Margin="0,14,0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.18*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Cột trái: nhập tên, chọn bàn 1 hàng, nút Chơi đơn / 1v1 và menu phụ -->
+                    <Border Grid.Column="0"
+                            Background="{DynamicResource MauNenPhu}"
+                            BorderBrush="{DynamicResource MauVien}"
+                            BorderThickness="1"
+                            CornerRadius="18"
+                            Padding="22,18"
+                            Margin="0,0,7,0">
+
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Chào mừng bạn! 👋"
+                                       Style="{StaticResource TieuDeLon}"
+                                       FontSize="25"/>
+
+                            <TextBlock Text="Nhập tên và chọn kích thước bàn để bắt đầu."
+                                       Style="{StaticResource MoTa}"
+                                       TextWrapping="Wrap"
+                                       Margin="0,5,0,16"/>
+
+                            <TextBlock Text="👤 Tên người chơi"
+                                       FontSize="13.5" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource MauChu}"
+                                       Margin="2,0,0,6"/>
+
+                            <TextBox Style="{StaticResource ONhapLieu}"
+                                     Text="{Binding TenNguoiChoi, UpdateSourceTrigger=PropertyChanged}"
+                                     MaxLength="50"
+                                     Height="43"
+                                     ToolTip="Nhập tên người chơi rồi nhấn Enter để chơi đơn hoặc chọn Đấu 1 vs 1">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Enter" Command="{Binding BatDauCommand}"/>
+                                </TextBox.InputBindings>
+                            </TextBox>
+
+                            <!-- Chọn 5 chế độ trên 1 hàng cân đối -->
+                            <DockPanel Margin="2,18,2,8">
+                                <TextBlock DockPanel.Dock="Right"
+                                           Text="{Binding TenCheDo}"
+                                           FontSize="12.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MauXanh}"
+                                           VerticalAlignment="Center"/>
+                                <TextBlock Text="🎯 Chọn kích thước bàn"
+                                           FontSize="13.5" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MauChu}"
+                                           VerticalAlignment="Center"/>
+                            </DockPanel>
+
+                            <UniformGrid Columns="5" Margin="-3,0">
+                                <Button Command="{Binding ChonCheDo2x2Command}" Tag="{Binding LaCheDo2x2}"
+                                        Style="{StaticResource NutCheDo}" Margin="3">
+                                    <StackPanel>
+                                        <TextBlock Text="2 × 2" FontSize="14.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="🌱 Dễ" FontSize="11" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Command="{Binding ChonCheDo3x3Command}" Tag="{Binding LaCheDo3x3}"
+                                        Style="{StaticResource NutCheDo}" Margin="3">
+                                    <StackPanel>
+                                        <TextBlock Text="3 × 3" FontSize="14.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="🦊 Vừa" FontSize="11" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Command="{Binding ChonCheDo4x4Command}" Tag="{Binding LaCheDo4x4}"
+                                        Style="{StaticResource NutCheDo}" Margin="3">
+                                    <StackPanel>
+                                        <TextBlock Text="4 × 4" FontSize="14.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="🔥 Khó" FontSize="11" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Command="{Binding ChonCheDo5x5Command}" Tag="{Binding LaCheDo5x5}"
+                                        Style="{StaticResource NutCheDo}" Margin="3">
+                                    <StackPanel>
+                                        <TextBlock Text="5 × 5" FontSize="14.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="⚡ Cao thủ" FontSize="10.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button Command="{Binding ChonCheDo6x6Command}" Tag="{Binding LaCheDo6x6}"
+                                        Style="{StaticResource NutCheDo}" Margin="3">
+                                    <StackPanel>
+                                        <TextBlock Text="6 × 6" FontSize="14.5" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="👑 Chiến thần" FontSize="9.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </UniformGrid>
+
+                            <TextBlock Text="{Binding MoTaCheDo}"
+                                       Style="{StaticResource MoTa}"
+                                       FontSize="12.5"
+                                       TextWrapping="Wrap"
+                                       Margin="2,8,2,0"/>
+
+                            <!-- Hai nút vào game nổi bật -->
+                            <UniformGrid Columns="2" Margin="-4,18,-4,0">
+                                <Button Content="🐾  CHƠI ĐƠN"
+                                        Command="{Binding BatDauCommand}"
+                                        Style="{StaticResource NutChinh}"
+                                        Height="46" Margin="4,0"/>
+                                <Button Content="⚔  ĐẤU 1 VS 1"
+                                        Command="{Binding MoDauOnlineCommand}"
+                                        Style="{StaticResource NutDau1v1}"
+                                        Height="46" Margin="4,0"
+                                        ToolTip="Đấu online 1 vs 1 qua mã phòng trên Supabase (nhập tên trước)"/>
+                            </UniformGrid>
+
+                            <!-- Bốn nút menu phụ gọn đều 2x2 -->
+                            <UniformGrid Columns="2" Rows="2" Margin="-4,12,-4,0">
+                                <Button Content="📋 Lịch sử chơi" Command="{Binding XemLichSuCommand}"
+                                        Style="{StaticResource NutMint}" Height="40" FontSize="13.5" Margin="4"/>
+                                <Button Content="🏆 Bảng xếp hạng" Command="{Binding XemBangXepHangCommand}"
+                                        Style="{StaticResource NutVang}" Height="40" FontSize="13.5" Margin="4"/>
+                                <Button Content="📊 Thống kê" Command="{Binding XemThongKeCommand}"
+                                        Style="{StaticResource NutPhu}" Height="40" FontSize="13.5" Margin="4"/>
+                                <Button Content="⚙ Cài đặt" Command="{Binding XemCaiDatCommand}"
+                                        Style="{StaticResource NutPhu}" Height="40" FontSize="13.5" Margin="4"/>
+                            </UniformGrid>
+
+                            <Button Content="🚪 Thoát trò chơi"
+                                    Command="{Binding ThoatCommand}"
+                                    Style="{StaticResource NutHong}"
+                                    Height="36" FontSize="12.5"
+                                    Padding="18,6"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Cột phải: 4 thẻ thông tin trực quan của chế độ đang chọn -->
+                    <UniformGrid Grid.Column="1" Columns="2" Rows="2" Margin="2,-4,-4,-4">
+                        <Border Style="{StaticResource TheXanh}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="52" Height="52" CornerRadius="16" Background="#80FFFFFF"
+                                        HorizontalAlignment="Center" Margin="0,0,0,12">
+                                    <TextBlock Text="📐" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock FontSize="30" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauXanhDam}"
+                                           HorizontalAlignment="Center">
+                                    <TextBlock.Text>
+                                        <Binding Path="KichThuocBan" Mode="OneWay" StringFormat="{}{0} × {0}"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Text="Kích thước bàn" Style="{StaticResource MoTa}"
+                                           FontWeight="Medium" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
                         </Border>
 
-                        <TextBlock Text="Animal Memory"
-                                   Style="{StaticResource TieuDeLon}"
-                                   FontSize="30"
-                                   HorizontalAlignment="Center"/>
+                        <Border Style="{StaticResource TheMint}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="52" Height="52" CornerRadius="16" Background="#80FFFFFF"
+                                        HorizontalAlignment="Center" Margin="0,0,0,12">
+                                    <TextBlock Text="🐾" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{Binding SoCapCanTim}" FontSize="30" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuNhan}"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Cặp động vật" Style="{StaticResource MoTa}"
+                                           FontWeight="Medium" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
 
-                        <TextBlock Text="Lật thẻ ghi nhớ động vật — chơi đơn phá kỷ lục hoặc đấu 1 vs 1 cùng bạn bè."
-                                   Style="{StaticResource MoTa}"
-                                   FontSize="13.5"
-                                   TextAlignment="Center"
-                                   TextWrapping="Wrap"
-                                   Margin="0,6,0,24"/>
+                        <Border Style="{StaticResource TheVang}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="52" Height="52" CornerRadius="16" Background="#80FFFFFF"
+                                        HorizontalAlignment="Center" Margin="0,0,0,12">
+                                    <TextBlock Text="🃏" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="{Binding SoLaBaiChoi}" FontSize="30" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuVang}"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Lá bài cần ghép" Style="{StaticResource MoTa}"
+                                           FontWeight="Medium" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
 
-                        <!-- Tên người chơi -->
-                        <TextBlock Text="👤 Tên người chơi"
-                                   FontSize="13" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource MauChuPhu}"
-                                   Margin="2,0,0,6"/>
-
-                        <TextBox Style="{StaticResource ONhapLieu}"
-                                 Text="{Binding TenNguoiChoi, UpdateSourceTrigger=PropertyChanged}"
-                                 MaxLength="50"
-                                 Height="44"
-                                 ToolTip="Nhập tên của bạn rồi nhấn Enter để chơi đơn hoặc chọn Đấu 1 vs 1">
-                            <TextBox.InputBindings>
-                                <KeyBinding Key="Enter" Command="{Binding BatDauCommand}"/>
-                            </TextBox.InputBindings>
-                        </TextBox>
-
-                        <!-- Chọn kích thước bàn 1 hàng kèm icon cấp độ -->
-                        <DockPanel Margin="2,20,2,8">
-                            <TextBlock DockPanel.Dock="Right"
-                                       Text="{Binding TenCheDo}"
-                                       FontSize="12.5" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource MauXanh}"
-                                       VerticalAlignment="Center"/>
-                            <TextBlock Text="🎯 Kích thước bàn"
-                                       FontSize="13" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource MauChuPhu}"
-                                       VerticalAlignment="Center"/>
-                        </DockPanel>
-
-                        <UniformGrid Columns="5" Margin="-3,0">
-                            <Button Command="{Binding ChonCheDo2x2Command}" Tag="{Binding LaCheDo2x2}"
-                                    Style="{StaticResource NutCheDo}" Margin="3">
-                                <StackPanel>
-                                    <TextBlock Text="2 × 2" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="🌱 Dễ" FontSize="11" Opacity="0.85" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button Command="{Binding ChonCheDo3x3Command}" Tag="{Binding LaCheDo3x3}"
-                                    Style="{StaticResource NutCheDo}" Margin="3">
-                                <StackPanel>
-                                    <TextBlock Text="3 × 3" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="🦊 Vừa" FontSize="11" Opacity="0.85" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button Command="{Binding ChonCheDo4x4Command}" Tag="{Binding LaCheDo4x4}"
-                                    Style="{StaticResource NutCheDo}" Margin="3">
-                                <StackPanel>
-                                    <TextBlock Text="4 × 4" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="🔥 Khó" FontSize="11" Opacity="0.85" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button Command="{Binding ChonCheDo5x5Command}" Tag="{Binding LaCheDo5x5}"
-                                    Style="{StaticResource NutCheDo}" Margin="3">
-                                <StackPanel>
-                                    <TextBlock Text="5 × 5" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="⚡ Cao thủ" FontSize="11" Opacity="0.85" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                </StackPanel>
-                            </Button>
-
-                            <Button Command="{Binding ChonCheDo6x6Command}" Tag="{Binding LaCheDo6x6}"
-                                    Style="{StaticResource NutCheDo}" Margin="3">
-                                <StackPanel>
-                                    <TextBlock Text="6 × 6" FontSize="15" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                    <TextBlock Text="👑 Chiến thần" FontSize="10.5" Opacity="0.85" HorizontalAlignment="Center" Margin="0,3,0,0"/>
-                                </StackPanel>
-                            </Button>
-                        </UniformGrid>
-
-                        <TextBlock Text="{Binding MoTaCheDo}"
-                                   Style="{StaticResource MoTa}"
-                                   FontSize="12.5"
-                                   TextWrapping="Wrap"
-                                   Margin="2,8,2,0"/>
-
-                        <!-- Hai nút vào game tương phản nổi bật: Ngọc lục bảo & Cam hổ phách -->
-                        <UniformGrid Columns="2" Margin="-4,22,-4,0">
-                            <Button Content="🐾  Chơi đơn"
-                                    Command="{Binding BatDauCommand}"
-                                    Style="{StaticResource NutChinh}"
-                                    FontSize="15"
-                                    Height="48"
-                                    Margin="4,0"/>
-                            <Button Content="⚔  Đấu 1 vs 1"
-                                    Command="{Binding MoDauOnlineCommand}"
-                                    Style="{StaticResource NutCam}"
-                                    FontSize="15"
-                                    Height="48"
-                                    Margin="4,0"
-                                    ToolTip="Đấu online 1 vs 1 qua mã phòng trên Supabase (nhập tên trước)"/>
-                        </UniformGrid>
-
-                        <!-- Phân cách + các mục phụ gọn gàng -->
-                        <Border Height="1" Background="{DynamicResource MauVien}" Margin="0,22,0,16"/>
-
-                        <UniformGrid Columns="4" Margin="-3,0">
-                            <Button Content="📋 Lịch sử" Command="{Binding XemLichSuCommand}"
-                                    Style="{StaticResource NutPhu}" FontSize="13" Padding="6,10" Margin="3"/>
-                            <Button Content="🏆 Xếp hạng" Command="{Binding XemBangXepHangCommand}"
-                                    Style="{StaticResource NutPhu}" FontSize="13" Padding="6,10" Margin="3"/>
-                            <Button Content="📊 Thống kê" Command="{Binding XemThongKeCommand}"
-                                    Style="{StaticResource NutPhu}" FontSize="13" Padding="6,10" Margin="3"/>
-                            <Button Content="⚙ Cài đặt" Command="{Binding XemCaiDatCommand}"
-                                    Style="{StaticResource NutPhu}" FontSize="13" Padding="6,10" Margin="3"/>
-                        </UniformGrid>
-
-                        <Button Content="🚪 Thoát ứng dụng"
-                                Command="{Binding ThoatCommand}"
-                                Style="{StaticResource NutHong}"
-                                FontSize="12.5"
-                                Padding="16,7"
-                                HorizontalAlignment="Center"
-                                Margin="0,14,0,0"/>
-                    </StackPanel>
-                </Border>
+                        <Border Style="{StaticResource TheHong}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="52" Height="52" CornerRadius="16" Background="#80FFFFFF"
+                                        HorizontalAlignment="Center" Margin="0,0,0,12">
+                                    <TextBlock Text="💡" FontSize="25" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="3 lần" FontSize="28" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuHong}"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="Gợi ý mỗi ván (-50đ)" Style="{StaticResource MoTa}"
+                                           FontWeight="Medium" TextAlignment="Center" TextWrapping="Wrap"
+                                           HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </Grid>
             </Grid>
         </ScrollViewer>
-    </Grid>
+    </Border>
 </UserControl>

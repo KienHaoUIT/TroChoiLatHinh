@@ -13,11 +13,11 @@ namespace TroChoiLatHinh.GiaoDien
     {
         private readonly Random _ngauNhien = new();
         private bool _daPhat;
-        // Brush đã Freeze hài hòa với tông Xanh rừng, dùng chung cho mọi mảnh pháo giấy.
+        // Brush đã Freeze dùng chung cho mọi mảnh pháo giấy.
         private static readonly SolidColorBrush[] Mau = TaoBangMau(
-            Color.FromRgb(31, 122, 90), Color.FromRgb(61, 184, 139),
-            Color.FromRgb(245, 183, 53), Color.FromRgb(239, 111, 108),
-            Color.FromRgb(92, 164, 219));
+            Color.FromRgb(79, 145, 201), Color.FromRgb(37, 185, 118),
+            Color.FromRgb(245, 183, 53), Color.FromRgb(239, 107, 129),
+            Color.FromRgb(155, 119, 213));
 
         private static SolidColorBrush[] TaoBangMau(params Color[] cacMau)
         {

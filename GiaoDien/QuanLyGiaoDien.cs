@@ -3,65 +3,53 @@ using System.Windows.Media;
 
 namespace TroChoiLatHinh.GiaoDien
 {
-    // Quản lý bảng màu Xanh rừng tươi (Sáng / Tối) ở tầng giao diện; không thay đổi Style hoặc ControlTemplate.
+    // Quản lý bảng màu Xanh dương - Ngọc (Sáng / Tối) ở tầng giao diện; không thay đổi Style hoặc ControlTemplate.
     public static class QuanLyGiaoDien
     {
         private static readonly (string Khoa, string Sang, string Toi)[] BangMau =
         {
-            ("MauNen", "#F1F6F3", "#0E1614"),
-            ("MauTrang", "#FFFFFF", "#17221E"),
-            ("MauNenPhu", "#E8F1EC", "#1F2D28"),
-            ("MauVien", "#D3E0D9", "#2B3D36"),
-            ("MauHoverPhu", "#DCEAE2", "#273B34"),
+            ("MauNen", "#EDF5FB", "#111B28"),
+            ("MauTrang", "#FFFFFF", "#1D2B3A"),
+            ("MauNenPhu", "#F2F8FC", "#233547"),
+            ("MauVien", "#D6E4F0", "#384E64"),
+            ("MauHoverPhu", "#E3EFF9", "#2B4258"),
 
-            // Chủ đạo Ngọc lục bảo / Xanh rừng tươi
-            ("MauXanh", "#16805E", "#3CC492"),
-            ("MauXanhDam", "#0F5E45", "#7CE6BE"),
-            ("MauXanhNhat", "#DCF4EA", "#183B2E"),
-            ("MauChuNutChinh", "#FFFFFF", "#071C15"),
+            ("MauXanh", "#4F91C9", "#7CC0F0"),
+            ("MauXanhDam", "#2C5A7E", "#B3DCF9"),
+            ("MauXanhNhat", "#DCECF8", "#253F56"),
 
-            // Điểm nhấn Cam hổ phách (cho Đấu 1 vs 1, Gợi ý)
-            ("MauCamNen", "#FEF0C7", "#3D2E14"),
-            ("MauCamVien", "#E59A1A", "#F59E0B"),
-            ("MauCamChu", "#9A5B06", "#FDE08D"),
+            ("MauMint", "#D7F0E4", "#1F453B"),
+            ("MauVang", "#FFEAB8", "#4D3D20"),
+            ("MauHong", "#FADAD8", "#4E2E36"),
+            ("MauChuHong", "#B4232C", "#FDA4AF"),
+            ("MauTim", "#E7DDF8", "#3E3352"),
 
-            // Sắc thái dịu cho 4 loại thẻ thống kê / chỉ số
-            ("MauMint", "#E4F1FA", "#182E3F"),
-            ("MauChuBien", "#1B6399", "#7CC4FA"),
-            ("MauVang", "#FEF5D4", "#3B3016"),
-            ("MauChuVang", "#A86307", "#FCD34D"),
-            ("MauHong", "#FDECEC", "#3D2126"),
-            ("MauChuHong", "#BE2A2A", "#FCA5A5"),
-            ("MauTim", "#EFEAFD", "#2D2744"),
+            ("MauChu", "#243E52", "#EDF4FA"),
+            ("MauChuPhu", "#6B8296", "#A9BDD0"),
 
-            // Chữ cơ bản
-            ("MauChu", "#172922", "#EDF5F1"),
-            ("MauChuPhu", "#566E64", "#92ABA1"),
+            ("MauLaBai", "#5A9BD3", "#34658F"),
+            ("MauLaBaiDam", "#3B78AE", "#23496B"),
+            ("MauLaBaiVien", "#2D6394", "#4B83B4"),
+            ("MauLaBaiMo", "#FFFDF7", "#253646"),
+            ("MauLaBaiGhep", "#D3F3E2", "#1E4637"),
 
-            // Thẻ bài sinh động, có chiều sâu
-            ("MauLaBai", "#21946D", "#22785A"),
-            ("MauLaBaiVien", "#187052", "#359E79"),
-            ("MauLaBaiMo", "#FFFDF7", "#23312C"),
-            ("MauLaBaiGhep", "#D8F6E8", "#184232"),
+            ("MauTamDung", "#E8F1F7", "#1D2B3A"),
+            ("MauGoiY", "#FFF1CC", "#4A3B20"),
+            ("MauThanhTienDo", "#E1ECF4", "#324659"),
+            ("MauTienDo", "#36967B", "#66D4B2"),
 
-            // Tiến độ, tạm dừng, gợi ý
-            ("MauTamDung", "#E9F2ED", "#17221E"),
-            ("MauGoiY", "#FEF2C7", "#3B2F15"),
-            ("MauThanhTienDo", "#DCE8E2", "#253630"),
-            ("MauTienDo", "#1B946B", "#3CC492"),
+            ("MauHangVang", "#FFF0BE", "#4C3C1B"),
+            ("MauVienVang", "#E6B437", "#D4A12A"),
+            ("MauChuVang", "#9A5D06", "#FCD34D"),
+            ("MauHangBac", "#E4EBF2", "#324252"),
+            ("MauVienBac", "#9AAAB9", "#6E8296"),
+            ("MauHangDong", "#F6DCC6", "#52372A"),
+            ("MauVienDong", "#D28B5B", "#B57044"),
 
-            // Huy chương Vàng - Bạc - Đồng (Top 1 / 2 / 3)
-            ("MauHangVang", "#FFF2C2", "#423414"),
-            ("MauVienVang", "#E5B432", "#D9A326"),
-            ("MauHangBac", "#E9EFF4", "#27323B"),
-            ("MauVienBac", "#9BAAB8", "#6C7E8F"),
-            ("MauHangDong", "#FBE4D0", "#3F291E"),
-            ("MauVienDong", "#D48854", "#B86E3E"),
-
-            ("MauChuNhan", "#126248", "#9DE8C9"),
-            ("MauTrangTriChu", "#7F9B8F", "#6F8B7F"),
-            ("MauVienChon", "#16805E", "#3CC492"),
-            ("MauChonDong", "#16805E", "#288062"),
+            ("MauChuNhan", "#1F5C4E", "#B8F3D8"),
+            ("MauTrangTriChu", "#8DA5B6", "#8EA6BC"),
+            ("MauVienChon", "#3577AE", "#7CC0F0"),
+            ("MauChonDong", "#3875A8", "#356B99"),
         };
 
         // Được gọi trên UI thread từ ViewModel cài đặt.

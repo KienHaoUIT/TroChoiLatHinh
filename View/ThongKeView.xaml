@@ -7,8 +7,8 @@
             Background="{DynamicResource MauTrang}"
             BorderBrush="{DynamicResource MauVien}"
             BorderThickness="1"
-            CornerRadius="20"
-            Padding="22,20">
+            CornerRadius="22"
+            Padding="20">
 
         <Grid>
             <Grid.RowDefinitions>
@@ -21,65 +21,63 @@
             <DockPanel Grid.Row="0" Margin="0,0,0,14">
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="🔄 Làm mới" Command="{Binding LamMoiThongKeCommand}"
-                            Style="{StaticResource NutMint}" Height="40" Padding="14,0" Margin="0,0,8,0"/>
+                            Style="{StaticResource NutMint}" Margin="0,0,8,0"/>
                     <Button Content="← Quay lại" Command="{Binding QuayLaiCommand}"
-                            Style="{StaticResource NutPhu}" Height="40" Padding="14,0"/>
+                            Style="{StaticResource NutPhu}"/>
                 </StackPanel>
                 <StackPanel>
-                    <TextBlock Text="📊 Thống kê trò chơi" Style="{StaticResource TieuDeLon}" FontSize="24"/>
-                    <TextBlock Text="Tổng hợp toàn bộ các ván đã lưu thuộc 5 chế độ."
-                               Style="{StaticResource MoTa}" Margin="0,3,0,0"/>
+                    <TextBlock Text="📊 THỐNG KÊ TRÒ CHƠI" Style="{StaticResource TieuDeLon}" FontSize="25"/>
+                    <TextBlock Text="Tổng hợp tất cả ván đã lưu trong 5 chế độ" Style="{StaticResource MoTa}"/>
                 </StackPanel>
             </DockPanel>
 
-            <ProgressBar Grid.Row="1" Height="4" Margin="0,0,0,10" IsIndeterminate="True"
+            <ProgressBar Grid.Row="1" Height="5" Margin="0,0,0,10" IsIndeterminate="True"
                          Foreground="{DynamicResource MauXanh}" Background="{DynamicResource MauThanhTienDo}"
                          Visibility="{Binding DangTaiThongKe, Converter={StaticResource ChuyenBoolean}}"/>
 
             <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-                    <!-- 4 chỉ số tổng quan với sắc thái dịu riêng biệt + icon -->
-                    <UniformGrid Columns="4" Margin="-4,0,-4,12">
+                    <UniformGrid Columns="4" Margin="-5,0,-5,10">
                         <Border Style="{StaticResource TheXanh}">
                             <StackPanel>
-                                <TextBlock Text="🎮 Tổng số ván" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding TongVanHienThi}" FontSize="26" FontWeight="Bold"
+                                <TextBlock Text="🎮 Tổng số ván" Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding TongVanHienThi}" FontSize="27" FontWeight="Bold"
                                            Foreground="{DynamicResource MauXanhDam}" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource TheVang}">
                             <StackPanel>
-                                <TextBlock Text="👑 Điểm cao nhất" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding DiemCaoNhatTongHienThi}" FontSize="26" FontWeight="Bold"
+                                <TextBlock Text="👑 Điểm cao nhất" Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding DiemCaoNhatTongHienThi}" FontSize="27" FontWeight="Bold"
                                            Foreground="{DynamicResource MauChuVang}" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource TheMint}">
                             <StackPanel>
-                                <TextBlock Text="⭐ Điểm trung bình" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding DiemTrungBinhTongHienThi}" FontSize="26" FontWeight="Bold"
-                                           Foreground="{DynamicResource MauChuBien}" Margin="0,6,0,0"/>
+                                <TextBlock Text="⭐ Điểm trung bình" Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding DiemTrungBinhTongHienThi}" FontSize="27" FontWeight="Bold"
+                                           Foreground="{DynamicResource MauChuNhan}" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource TheHong}">
                             <StackPanel>
-                                <TextBlock Text="⏱ Thời gian TB (s)" Style="{StaticResource MoTa}" FontSize="12.5"/>
-                                <TextBlock Text="{Binding ThoiGianTrungBinhTongHienThi}" FontSize="26" FontWeight="Bold"
+                                <TextBlock Text="⏱ Thời gian TB (s)" Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding ThoiGianTrungBinhTongHienThi}" FontSize="27" FontWeight="Bold"
                                            Foreground="{DynamicResource MauChuHong}" Margin="0,6,0,0"/>
                             </StackPanel>
                         </Border>
                     </UniformGrid>
 
-                    <!-- Biểu đồ cột màu xanh ngọc tươi -->
+                    <!-- Biểu đồ cột gradient xanh dương đặc trưng của master -->
                     <Border BorderBrush="{DynamicResource MauVien}" BorderThickness="1" CornerRadius="16"
-                            Background="{DynamicResource MauNen}" Padding="18,16" Margin="0,0,0,14"
+                            Background="{DynamicResource MauNenPhu}" Padding="18,16" Margin="0,0,0,14"
                             Visibility="{Binding DaTaiThongKe, Converter={StaticResource ChuyenBoolean}}">
                         <StackPanel>
                             <TextBlock Text="📈 Số ván chơi theo chế độ" Style="{StaticResource TieuDeNho}"/>
-                            <TextBlock Text="Chiều cao cột tỷ lệ với số ván thực tế của từng kích thước bàn."
+                            <TextBlock Text="Chiều cao cột tỷ lệ với số ván; số trên cột là số ván thực tế."
                                        Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap" Margin="0,3,0,10"/>
                             <ItemsControl ItemsSource="{Binding DanhSachThongKe}">
                                 <ItemsControl.ItemsPanel>
@@ -95,18 +93,16 @@
                                             <Border BorderBrush="{DynamicResource MauVien}" BorderThickness="0,0,0,1"/>
                                             <StackPanel Grid.Row="0" VerticalAlignment="Bottom" HorizontalAlignment="Center">
                                                 <TextBlock Text="{Binding SoVanChoi, StringFormat=N0}" HorizontalAlignment="Center"
-                                                           FontSize="12.5" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource MauXanh}" Margin="0,0,0,5"/>
-                                                <Border Width="54" Height="{Binding ChieuCaoCot}" CornerRadius="8,8,0,0"
-                                                        Background="{DynamicResource MauXanh}">
+                                                           FontWeight="SemiBold" Foreground="{DynamicResource MauXanhDam}" Margin="0,0,0,5"/>
+                                                <Border Width="58" Height="{Binding ChieuCaoCot}" CornerRadius="8,8,0,0"
+                                                        Background="{StaticResource NenNutChinh}">
                                                     <Border.ToolTip>
                                                         <Binding Path="SoVanChoi" Mode="OneWay" StringFormat="Số ván: {0:N0}"/>
                                                     </Border.ToolTip>
                                                 </Border>
                                             </StackPanel>
                                             <TextBlock Grid.Row="1" Text="{Binding CheDoHienThi}" HorizontalAlignment="Center"
-                                                       FontSize="13" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource MauChu}" Margin="0,8,0,0"/>
+                                                       FontWeight="SemiBold" Foreground="{DynamicResource MauChu}" Margin="0,7,0,0"/>
                                         </Grid>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
@@ -114,13 +110,12 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- Bảng chi tiết -->
                     <StackPanel Visibility="{Binding DaTaiThongKe, Converter={StaticResource ChuyenBoolean}}">
                         <TextBlock Text="📋 Chi tiết từng chế độ" Style="{StaticResource TieuDeNho}" Margin="2,0,0,8"/>
                         <DataGrid ItemsSource="{Binding DanhSachThongKe}" AutoGenerateColumns="False" IsReadOnly="True"
                                   CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
                                   HeadersVisibility="Column" GridLinesVisibility="Horizontal" Height="218"
-                                  RowBackground="{DynamicResource MauTrang}" AlternatingRowBackground="{DynamicResource MauNen}"
+                                  RowBackground="{DynamicResource MauTrang}" AlternatingRowBackground="{DynamicResource MauNenPhu}"
                                   ColumnHeaderHeight="38" RowHeight="35">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="🎯 Chế độ" Binding="{Binding CheDoHienThi}" Width="*"/>
@@ -130,14 +125,14 @@
                                 <DataGridTextColumn Header="⏱ Thời gian TB (s)" Binding="{Binding ThoiGianTrungBinhHienThi}" Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
-                        <TextBlock Text="Điểm trung bình chung tính theo tổng số ván. Dấu — nghĩa là chưa có dữ liệu."
+                        <TextBlock Text="Điểm trung bình chung được tính theo từng ván, không phải trung bình của 5 chế độ. Dấu — nghĩa là chưa có dữ liệu."
                                    TextWrapping="Wrap" Style="{StaticResource MoTa}" FontSize="12" Margin="2,8,0,0"/>
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>
 
             <TextBlock Grid.Row="3" Text="{Binding ThongBaoThongKe}" Style="{StaticResource MoTa}"
-                       FontSize="12.5" TextWrapping="Wrap" Margin="2,12,2,0"/>
+                       FontSize="12.5" TextWrapping="Wrap" Margin="3,12,3,0"/>
         </Grid>
     </Border>
 </UserControl>

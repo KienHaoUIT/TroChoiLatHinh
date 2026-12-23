@@ -8,8 +8,9 @@
         <Border Background="{DynamicResource MauTrang}"
                 BorderBrush="{DynamicResource MauVien}"
                 BorderThickness="1"
-                CornerRadius="20"
-                Padding="24,20">
+                CornerRadius="24"
+                Padding="20"
+                Effect="{StaticResource BongKhungNhe}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -27,18 +28,18 @@
                             VerticalAlignment="Center"
                             Visibility="{Binding LaBuocChonPhong, Converter={StaticResource ChuyenBoolean}}"/>
                     <StackPanel>
-                        <TextBlock Text="⚔ Đấu 1 vs 1 Online"
+                        <TextBlock Text="⚔ ĐẤU 1 VS 1 ONLINE"
                                    Style="{StaticResource TieuDeLon}"
-                                   FontSize="24"/>
-                        <TextBlock Style="{StaticResource MoTa}" Margin="0,3,0,0">
+                                   FontSize="25"/>
+                        <TextBlock Style="{StaticResource MoTa}" Margin="0,2,0,0">
                             <TextBlock.Text>
-                                <Binding Path="TenNguoiChoi" Mode="OneWay" StringFormat="👤 Người chơi: {0} · Thi đấu cùng bàn bài trên Supabase"/>
+                                <Binding Path="TenNguoiChoi" Mode="OneWay" StringFormat="👤 Người chơi: {0} • Thi đấu cùng bàn bài qua Supabase"/>
                             </TextBlock.Text>
                         </TextBlock>
                     </StackPanel>
                 </DockPanel>
 
-                <ProgressBar Grid.Row="1" Height="4" IsIndeterminate="True" Margin="0,0,0,10"
+                <ProgressBar Grid.Row="1" Height="5" IsIndeterminate="True" Margin="0,0,0,10"
                              Foreground="{DynamicResource MauXanh}" Background="{DynamicResource MauThanhTienDo}"
                              Visibility="{Binding DangTaiDauOnline, Converter={StaticResource ChuyenBoolean}}"/>
 
@@ -56,17 +57,16 @@
 
                             <!-- Tạo phòng mới -->
                             <Border Grid.Column="0"
-                                    Background="{DynamicResource MauNen}"
+                                    Background="{DynamicResource MauNenPhu}"
                                     BorderBrush="{DynamicResource MauVien}"
                                     BorderThickness="1"
                                     CornerRadius="18"
                                     Padding="22"
                                     Margin="0,0,8,0">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="🏠 Tạo phòng mới"
+                                    <TextBlock Text="🏠 TẠO PHÒNG MỚI"
                                                Style="{StaticResource TieuDeNho}"
-                                               FontSize="17"
-                                               Margin="0,0,0,4"/>
+                                               Margin="0,0,0,5"/>
                                     <TextBlock Text="Chọn kích thước bàn thi đấu (hai máy sẽ nhận cùng một bàn bài):"
                                                Style="{StaticResource MoTa}"
                                                TextWrapping="Wrap"
@@ -77,42 +77,42 @@
                                                 Style="{StaticResource NutCheDo}" Margin="3">
                                             <StackPanel>
                                                 <TextBlock Text="2 × 2" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="🌱 Dễ" FontSize="10.5" Opacity="0.85" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="🌱 Dễ" FontSize="10.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Button>
                                         <Button Command="{Binding ChonCheDo3x3Command}" Tag="{Binding LaCheDo3x3}"
                                                 Style="{StaticResource NutCheDo}" Margin="3">
                                             <StackPanel>
                                                 <TextBlock Text="3 × 3" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="🦊 Vừa" FontSize="10.5" Opacity="0.85" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="🦊 Vừa" FontSize="10.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Button>
                                         <Button Command="{Binding ChonCheDo4x4Command}" Tag="{Binding LaCheDo4x4}"
                                                 Style="{StaticResource NutCheDo}" Margin="3">
                                             <StackPanel>
                                                 <TextBlock Text="4 × 4" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="🔥 Khó" FontSize="10.5" Opacity="0.85" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="🔥 Khó" FontSize="10.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Button>
                                         <Button Command="{Binding ChonCheDo5x5Command}" Tag="{Binding LaCheDo5x5}"
                                                 Style="{StaticResource NutCheDo}" Margin="3">
                                             <StackPanel>
                                                 <TextBlock Text="5 × 5" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="⚡ Cao thủ" FontSize="10" Opacity="0.85" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="⚡ Cao thủ" FontSize="10" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Button>
                                         <Button Command="{Binding ChonCheDo6x6Command}" Tag="{Binding LaCheDo6x6}"
                                                 Style="{StaticResource NutCheDo}" Margin="3">
                                             <StackPanel>
                                                 <TextBlock Text="6 × 6" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                                <TextBlock Text="👑 Chiến thần" FontSize="9.5" Opacity="0.85" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                                                <TextBlock Text="👑 Chiến thần" FontSize="9.5" Opacity="0.86" HorizontalAlignment="Center" Margin="0,2,0,0"/>
                                             </StackPanel>
                                         </Button>
                                     </UniformGrid>
 
                                     <TextBlock Text="{Binding TenCheDo}"
                                                FontWeight="SemiBold"
-                                               Foreground="{DynamicResource MauXanh}"
+                                               Foreground="{DynamicResource MauXanhDam}"
                                                Margin="2,14,0,3"/>
                                     <TextBlock Text="{Binding MoTaCheDo}"
                                                Style="{StaticResource MoTa}"
@@ -120,7 +120,7 @@
                                                TextWrapping="Wrap"
                                                Margin="2,0,0,18"/>
 
-                                    <Button Content="🏠  Tạo phòng"
+                                    <Button Content="🏠  TẠO PHÒNG"
                                             Command="{Binding TaoPhongCommand}"
                                             Style="{StaticResource NutChinh}"
                                             Height="46"/>
@@ -129,17 +129,16 @@
 
                             <!-- Vào phòng bằng mã -->
                             <Border Grid.Column="1"
-                                    Background="{DynamicResource MauNen}"
+                                    Background="{DynamicResource MauNenPhu}"
                                     BorderBrush="{DynamicResource MauVien}"
                                     BorderThickness="1"
                                     CornerRadius="18"
                                     Padding="22"
                                     Margin="8,0,0,0">
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="🚀 Vào phòng bằng mã"
+                                    <TextBlock Text="🚀 VÀO PHÒNG BẰNG MÃ"
                                                Style="{StaticResource TieuDeNho}"
-                                               FontSize="17"
-                                               Margin="0,0,0,4"/>
+                                               Margin="0,0,0,5"/>
                                     <TextBlock Text="Nhập mã phòng gồm 6 chữ số mà chủ phòng đã gửi cho bạn:"
                                                Style="{StaticResource MoTa}"
                                                TextWrapping="Wrap"
@@ -147,33 +146,28 @@
 
                                     <TextBox Text="{Binding MaPhongNhap, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                              Style="{StaticResource ONhapLieu}"
-                                             Background="{DynamicResource MauTrang}"
                                              MaxLength="6"
-                                             FontSize="22"
+                                             FontSize="23"
                                              FontWeight="Bold"
                                              TextAlignment="Center"
-                                             Height="50"
+                                             Height="52"
                                              ToolTip="Nhập mã phòng 6 chữ số rồi bấm Vào phòng hoặc Enter">
                                         <TextBox.InputBindings>
                                             <KeyBinding Key="Enter" Command="{Binding VaoPhongCommand}"/>
                                         </TextBox.InputBindings>
                                     </TextBox>
 
-                                    <Button Content="🚀  Vào phòng &amp; đấu ngay"
+                                    <Button Content="⚔  VÀO PHÒNG &amp; ĐẤU NGAY"
                                             Command="{Binding VaoPhongCommand}"
-                                            Style="{StaticResource NutCam}"
+                                            Style="{StaticResource NutDau1v1}"
                                             Height="46"
-                                            Margin="0,14,0,18"/>
+                                            Margin="0,14,0,16"/>
 
-                                    <Border Background="{DynamicResource MauTrang}"
-                                            BorderBrush="{DynamicResource MauVien}"
-                                            BorderThickness="1"
-                                            CornerRadius="12"
-                                            Padding="14">
+                                    <Border Style="{StaticResource TheVang}" Margin="0" Padding="14">
                                         <StackPanel>
-                                            <TextBlock Text="📌 Luật đấu 1 vs 1"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource MauXanh}"
+                                            <TextBlock Text="📌 LUẬT ĐẤU 1 VS 1"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauChuVang}"
                                                        Margin="0,0,0,6"/>
                                             <TextBlock Text="• Hai người chơi cùng một bàn bài giống hệt nhau."
                                                        Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,4"/>
@@ -189,16 +183,16 @@
 
                         <!-- BƯỚC 2: CHỜ ĐỐI THỦ VÀO PHÒNG HOẶC CHỜ ĐỐI THỦ HOÀN THÀNH -->
                         <Border Visibility="{Binding LaBuocChoDoiThu, Converter={StaticResource ChuyenBoolean}}"
-                                Background="{DynamicResource MauNen}"
+                                Background="{DynamicResource MauNenPhu}"
                                 BorderBrush="{DynamicResource MauVien}"
                                 BorderThickness="1"
                                 CornerRadius="20"
                                 Padding="30"
-                                Width="520"
+                                MaxWidth="540"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
                             <StackPanel HorizontalAlignment="Center">
-                                <TextBlock Text="🔑 Mã phòng"
+                                <TextBlock Text="🔑 MÃ PHÒNG"
                                            Style="{StaticResource MoTa}"
                                            FontWeight="SemiBold"
                                            HorizontalAlignment="Center"/>
@@ -210,7 +204,7 @@
                                         Margin="0,8,0,14"
                                         HorizontalAlignment="Center">
                                     <TextBlock Text="{Binding MaPhongHienTai}"
-                                               FontSize="36"
+                                               FontSize="38"
                                                FontWeight="Bold"
                                                Foreground="{DynamicResource MauXanhDam}"
                                                HorizontalAlignment="Center"/>
@@ -220,7 +214,7 @@
                                         Command="{Binding SaoChepMaPhongCommand}"
                                         Style="{StaticResource NutPhu}"
                                         HorizontalAlignment="Center"
-                                        Margin="0,0,0,18"
+                                        Margin="0,0,0,16"
                                         Visibility="{Binding HienNutSaoChepMa, Converter={StaticResource ChuyenBoolean}}"/>
 
                                 <TextBlock Text="{Binding TieuDeChoDoiThu}"
@@ -235,7 +229,7 @@
                                            TextWrapping="Wrap"
                                            Margin="0,0,0,18"/>
 
-                                <ProgressBar Height="6" Width="300" IsIndeterminate="True"
+                                <ProgressBar Height="8" Width="320" IsIndeterminate="True"
                                              Foreground="{DynamicResource MauXanh}" Background="{DynamicResource MauThanhTienDo}"
                                              Margin="0,0,0,22"/>
 
@@ -249,18 +243,18 @@
 
                         <!-- BƯỚC 3: KẾT QUẢ 1 VS 1 (WINNER / LOSER) -->
                         <Border Visibility="{Binding LaBuocKetQua1v1, Converter={StaticResource ChuyenBoolean}}"
-                                Background="{DynamicResource MauNen}"
+                                Background="{DynamicResource MauNenPhu}"
                                 BorderBrush="{DynamicResource MauVien}"
                                 BorderThickness="1"
                                 CornerRadius="22"
-                                Padding="28"
-                                MaxWidth="640"
+                                Padding="26"
+                                MaxWidth="660"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
                             <StackPanel>
                                 <TextBlock Text="🏆"
                                            Style="{StaticResource CupChienThang}"
-                                           FontSize="58"
+                                           FontSize="60"
                                            HorizontalAlignment="Center"/>
 
                                 <TextBlock Text="{Binding TieuDeKetQua1v1}"
@@ -277,33 +271,29 @@
                                            TextAlignment="Center"
                                            TextWrapping="Wrap"
                                            HorizontalAlignment="Center"
-                                           Margin="0,0,0,20"/>
+                                           Margin="0,0,0,18"/>
 
-                                <UniformGrid Columns="2" Rows="1" Margin="-4,0,-4,20">
-                                    <!-- Thẻ Winner / Người 1 nổi bật vàng ấm -->
+                                <UniformGrid Columns="2" Rows="1" Margin="-4,0,-4,18">
+                                    <!-- Thẻ Winner / Người 1 nổi bật vàng ánh kim -->
                                     <Border Background="{DynamicResource MauHangVang}"
                                             BorderBrush="{DynamicResource MauVienVang}"
                                             BorderThickness="1.5"
-                                            CornerRadius="14"
+                                            CornerRadius="15"
                                             Padding="18"
-                                            Margin="4">
+                                            Margin="5">
                                         <StackPanel HorizontalAlignment="Center">
                                             <TextBlock Text="{Binding NhanBenTrai}"
-                                                       FontSize="14"
-                                                       FontWeight="Bold"
+                                                       FontSize="14" FontWeight="Bold"
                                                        Foreground="{DynamicResource MauChuVang}"
                                                        HorizontalAlignment="Center"/>
                                             <TextBlock Text="{Binding TenBenTrai}"
-                                                       FontSize="21"
-                                                       FontWeight="Bold"
-                                                       Foreground="{DynamicResource MauChu}"
-                                                       TextWrapping="Wrap"
-                                                       TextAlignment="Center"
+                                                       FontSize="22" FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauXanhDam}"
+                                                       TextWrapping="Wrap" TextAlignment="Center"
                                                        Margin="0,8,0,10"/>
                                             <TextBlock Text="{Binding ThoiGianBenTrai}"
-                                                       FontSize="18"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource MauXanhDam}"
+                                                       FontSize="18" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource MauChu}"
                                                        HorizontalAlignment="Center"/>
                                             <TextBlock Text="{Binding LuotBenTrai}"
                                                        Style="{StaticResource MoTa}"
@@ -316,20 +306,16 @@
                                     <Border Style="{StaticResource TheHong}" Padding="18">
                                         <StackPanel HorizontalAlignment="Center">
                                             <TextBlock Text="{Binding NhanBenPhai}"
-                                                       FontSize="14"
-                                                       FontWeight="Bold"
+                                                       FontSize="14" FontWeight="Bold"
                                                        Foreground="{DynamicResource MauChuHong}"
                                                        HorizontalAlignment="Center"/>
                                             <TextBlock Text="{Binding TenBenPhai}"
-                                                       FontSize="21"
-                                                       FontWeight="Bold"
+                                                       FontSize="22" FontWeight="Bold"
                                                        Foreground="{DynamicResource MauChu}"
-                                                       TextWrapping="Wrap"
-                                                       TextAlignment="Center"
+                                                       TextWrapping="Wrap" TextAlignment="Center"
                                                        Margin="0,8,0,10"/>
                                             <TextBlock Text="{Binding ThoiGianBenPhai}"
-                                                       FontSize="18"
-                                                       FontWeight="SemiBold"
+                                                       FontSize="18" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource MauChu}"
                                                        HorizontalAlignment="Center"/>
                                             <TextBlock Text="{Binding LuotBenPhai}"
@@ -340,17 +326,17 @@
                                     </Border>
                                 </UniformGrid>
 
-                                <UniformGrid Columns="2" Rows="1" Margin="-4,0">
-                                    <Button Content="⚔  Đấu ván mới"
+                                <UniformGrid Columns="2" Rows="1" Margin="-5,0">
+                                    <Button Content="⚔  ĐẤU VÁN MỚI"
                                             Command="{Binding DauLaiOnlineCommand}"
-                                            Style="{StaticResource NutChinh}"
-                                            Margin="4,0"
-                                            Height="44"/>
-                                    <Button Content="🏠  Về trang chủ"
+                                            Style="{StaticResource NutDau1v1}"
+                                            Margin="5,0"
+                                            Height="45"/>
+                                    <Button Content="🏠  VỀ TRANG CHỦ"
                                             Command="{Binding VeTrangChuCommand}"
-                                            Style="{StaticResource NutPhu}"
-                                            Margin="4,0"
-                                            Height="44"/>
+                                            Style="{StaticResource NutMint}"
+                                            Margin="5,0"
+                                            Height="45"/>
                                 </UniformGrid>
                             </StackPanel>
                         </Border>
@@ -362,7 +348,7 @@
                            Style="{StaticResource MoTa}"
                            FontSize="12.5"
                            TextWrapping="Wrap"
-                           Margin="2,12,2,0"/>
+                           Margin="3,12,3,0"/>
             </Grid>
         </Border>
 
