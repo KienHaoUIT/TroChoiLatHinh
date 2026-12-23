@@ -1,87 +1,205 @@
-# 🐾 Animal Memory Game (Trò Chơi Lật Hình)
+# 🐾 Animal Memory Game — Trò Chơi Lật Hình Động Vật
 
-Trò chơi lật thẻ ghi nhớ động vật phát triển bằng **WPF (.NET 10)** theo kiến trúc **MVVM**, đồng bộ dữ liệu trực tuyến qua **Supabase (PostgreSQL)**.
+Đồ án môn **Lập Trình Trực Quan (LTTQ)** — ứng dụng trò chơi lật thẻ ghi nhớ trên Windows được xây dựng bằng **WPF (.NET 10)** theo kiến trúc **MVVM thuần**, kết nối cơ sở dữ liệu đám mây **Supabase (PostgreSQL)** để lưu trữ thành tích và thi đấu **1 vs 1 trực tuyến**.
 
-- **Nền tảng:** Windows Desktop — WPF (`net10.0-windows`)
-- **Kiến trúc:** MVVM thuần (tự cài đặt `INotifyPropertyChanged`, `ICommand`, không dùng thư viện UI ngoài)
-- **Cơ sở dữ liệu:** Supabase (PostgreSQL) thông qua `Npgsql 9.0.3` (`async/await` toàn bộ)
+| Thành phần | Công nghệ / Thiết kế |
+|---|---|
+| **Nền tảng & Giao diện** | Windows Desktop — **WPF** (`net10.0-windows`), XAML `ControlTemplate` & `Storyboard` tự viết |
+| **Kiến trúc phần mềm** | **MVVM thuần** (`INotifyPropertyChanged`, `ICommand`), không phụ thuộc thư viện UI/MVVM bên ngoài |
+| **Cơ sở dữ liệu** | **Supabase (PostgreSQL)** — truy cập bất đồng bộ 100% (`async/await`) qua gói `Npgsql 9.0.3` |
+| **Quy mô giao diện** | **8 màn hình** (`UserControl`), hỗ trợ đổi giao diện **Sáng / Tối** tức thì qua `DynamicResource` |
 
 ---
 
-## 1. Tính năng chính
+## 1. Tính năng nổi bật
 
 ### 🎮 Ba chế độ chơi
-- **Chơi đơn:** 5 kích thước bàn (`2×2`, `3×3`, `4×4`, `5×5`, `6×6`), hỗ trợ **Tạm dừng** và **Gợi ý** (tối đa 3 lần/ván, `-50` điểm/lần).
-- **Time Attack (Đếm ngược):** chạy đua với đồng hồ, không gợi ý, không tạm dừng, giới hạn số lượt sai (`2×2`: 4 • `3×3`: 10 • `4×4`: 20 • `5×5`: 35 • `6×6`: 50). Từ bàn `4×4` trở lên, cứ ghép đúng 12 lá sẽ kích hoạt **Troll tráo ngẫu nhiên 4 thẻ đang úp**.
-  - **👑 Time Attack `6×6` (Trùm cuối):** nút lửa cháy & Intro mở màn, thời gian `02:10`, tự ẩn cặp thẻ đã ghép, chỉ cộng giờ khi đạt Combo (`+2.5s`), lộ mặt sai `0.5s`, sai 2 lần liên tiếp `-1s`, sai 4 lần liên tiếp bị tráo phạt 2 thẻ.
-- **Đấu 1 vs 1 Online:** tạo phòng hoặc nhập mã phòng 6 ký tự trên Supabase, hai người chơi giải chung một bố cục bàn (`seed`), theo dõi tiến độ đối thủ theo thời gian thực và hỗ trợ **Tái đấu** ngay trong phòng.
+1. **Chơi đơn (Classic):**
+   - 5 kích thước bàn: `2×2` (2 cặp), `3×3` (4 cặp + 1 ô trang trí giữa bàn), `4×4` (8 cặp), `5×5` (12 cặp + 1 ô trang trí), `6×6` (18 cặp).
+   - Hỗ trợ **Tạm dừng** (che bàn, dừng `Stopwatch` chính xác tới từng mili-giây) và **Gợi ý** (mở 1 cặp chưa ghép trong `1.2s`, tối đa 3 lần/ván, `-50` điểm/lần).
+2. **Time Attack (Chạy đua thời gian):**
+   - Đếm ngược thời gian (`2×2`: `12s` • `3×3`: `25s` • `4×4`: `50s` • `5×5`: `85s` • `6×6`: `02:10`), ghép đúng được cộng thêm giây; không gợi ý, không tạm dừng.
+   - Giới hạn số lượt sai tối đa (`2×2`: `4` • `3×3`: `10` • `4×4`: `20` • `5×5`: `35` • `6×6`: `50` lần) — hết giờ hoặc hết lượt sai đều thua ngay.
+   - **Cơ chế Troll (`4×4` trở lên):** cứ mỗi **12 lá ghép đúng** (6 cặp), hệ thống tự chọn 4 thẻ đang úp, tráo đổi vị trí cho nhau và phát sáng viền tím cảnh báo trong `4s`.
+   - **👑 Chế độ `6×6` Trùm cuối:** hiệu ứng lửa cháy quanh nút Time Attack ở trang chủ + Intro mở màn kịch tính; cặp thẻ đã ghép tự mờ biến mất khỏi bàn; lộ mặt sai chỉ `0.5s`; chỉ cộng giờ khi đạt **Combo (`+2.5s`)**; sai 2 lần liên tiếp bị phạt `-1s`, sai 4 lần liên tiếp bị tráo phạt 2 thẻ.
+3. **Đấu 1 vs 1 Online:**
+   - Tạo phòng (sinh mã 6 chữ số) hoặc nhập mã phòng để ghép cặp qua Supabase.
+   - Hai máy dùng chung `seed_ban` nên bố cục thẻ giống hệt nhau; đồng bộ số cặp đã tìm của đối thủ theo thời gian thực, xử lý thắng/thua/bỏ cuộc và hỗ trợ **Tái đấu** ngay trong phòng cũ.
 
-### ✨ Cơ chế hỗ trợ & hiệu ứng
-- **Show sớm đầu ván:** mở nhanh mặt thẻ trước khi tính giờ (`3×3`: `0.5s`, `4×4`: `1s`, `5×5`: `1.5s`, `6×6`: `2s`; riêng Time Attack `6×6`: `1.5s`). Có thể bật/tắt trong Cài đặt.
-- **Combo liên tiếp:** ghép đúng từ 2 cặp liên tiếp trở lên được cộng điểm thưởng (`+20` đến `+100` điểm/cặp) và cộng thêm thời gian trong Time Attack.
-- **Giao diện Sáng / Tối & Hoạt ảnh XAML:** lật thẻ 3D, rung khi sai, pháo giấy chiến thắng, đổi theme tức thì qua `DynamicResource`.
-
-### 📊 Quản lý dữ liệu & Cài đặt
-- **Lịch sử chơi:** xem 50 ván gần nhất, tìm kiếm theo tên, lọc theo kích thước bàn, sửa tên hoặc xóa bản ghi.
-- **Bảng xếp hạng:** Top 10 điểm cao nhất cho từng kích thước bàn (huy chương 🥇 🥈 🥉).
-- **Thống kê:** tổng số ván, điểm cao nhất, điểm/thời gian trung bình và biểu đồ cột theo từng chế độ.
-- **Cài đặt:** chỉnh âm lượng nhạc nền & hiệu ứng, bật/tắt chuyển động, bật/tắt Show sớm, chuyển chế độ Sáng/Tối (lưu tại `%LOCALAPPDATA%\TroChoiLatHinh\caidat.json`).
+### ✨ Cơ chế phụ trợ & Quản lý dữ liệu
+- **Show sớm đầu ván:** mở toàn bộ thẻ đầu ván trước khi đồng hồ chạy (`3×3`: `0.5s` • `4×4`: `1s` • `5×5`: `1.5s` • `6×6`: `2s`; riêng Time Attack `6×6`: `1.5s`). Có thể bật/tắt trong Cài đặt.
+- **Combo liên tiếp:** ghép đúng từ 2 cặp liên tiếp trở lên nhận thưởng `+20` → `+100` điểm/cặp kèm thông báo hiệu ứng bật nảy.
+- **Lịch sử • Bảng xếp hạng • Thống kê • Cài đặt:** tra cứu/lọc/sửa/xóa 50 ván gần nhất, bảng vàng Top 10 mỗi chế độ (🥇🥈🥉), biểu đồ cột tự dựng bằng XAML và lưu cấu hình cá nhân ra JSON.
 
 ---
 
 ## 2. Công thức tính điểm
 
 ```text
-Điểm = Max(0, 1000 - 10 × Số lượt lật - 2 × Số giây chơi - 50 × Số gợi ý + Thưởng Combo + Thưởng Time Attack)
+Điểm = Max(0, 1000 − 10 × Số lượt lật − 2 × Số giây chơi − 50 × Số gợi ý + Thưởng Combo + Thưởng Time Attack)
 ```
 
-- **Thưởng Combo:** ghép đúng liên tiếp lần thứ `k` (`k ≥ 2`) cộng `Min((k - 1) × 20, 100)` điểm.
-- **Thưởng Time Attack (khi thắng):** `+5 × Số giây còn dư` (nếu hết giờ hoặc hết lượt sai sẽ không lưu điểm).
+- **Thưởng Combo:** ở cặp đúng liên tiếp thứ `k` (`k ≥ 2`), cộng `Min((k − 1) × 20, 100)` điểm.
+- **Thưởng Time Attack (chỉ khi thắng):** cộng `5 × Số giây còn dư` (thua Time Attack điểm bằng `0` và không lưu lên bảng xếp hạng).
 
 ---
 
-## 3. Cấu trúc thư mục
+## 3. Kiến trúc MVVM & Luồng phụ thuộc
+
+```mermaid
+flowchart LR
+    View["View (8 UserControl XAML)<br/>Chỉ Binding & Command"] --> VM["ViewModel (TroChoiViewModel)<br/>Trạng thái, Đồng hồ, Điều hướng"]
+    VM --> DV["DichVu<br/>Chia bài, Tính điểm, Tải ảnh"]
+    VM --> DL["DuLieu (Npgsql async)<br/>KhoKetQua, KhoPhongDau"]
+    VM --> GD["GiaoDien & Âm thanh<br/>Theme Sáng/Tối, Pháo giấy, Nhạc"]
+    DL --> DB[("Supabase PostgreSQL<br/>ket_qua_choi • phong_dau")]
+```
+
+- **Phụ thuộc một chiều:** `View` chỉ giao tiếp với `ViewModel` qua `Binding` và `ICommand`, tuyệt đối không gọi trực tiếp cơ sở dữ liệu hay xử lý nghiệp vụ trong code-behind.
+- **Một `DataContext` trung tâm:** `MainWindow` khởi tạo duy nhất một `TroChoiViewModel`; việc chuyển đổi giữa 8 màn hình được điều khiển qua biến `enum ManHinh`.
+- **Tổ chức `partial class`:** `TroChoiViewModel` được tách thành 7 file theo từng mảng nghiệp vụ để code ngắn gọn, dễ đọc và dễ làm việc nhóm trên Git.
+
+---
+
+## 4. Cấu trúc dự án — Ý nghĩa từng thư mục và từng file
 
 ```text
 TroChoiLatHinh/
-├─ App.xaml / MainWindow.xaml   # Khởi động ứng dụng & điều hướng 8 màn hình
-├─ appsettings.json             # Chuỗi kết nối Supabase (ưu tiên appsettings.local.json nếu có)
-├─ CoSoDuLieu/CoSoDuLieu.sql    # Script tạo bảng ket_qua_choi & phong_dau trên Supabase
-├─ MoHinh/                      # Model: LaBai, KetQuaChoi, HangXepHang, ThongKeCheDo, PhongDau, CaiDatTroChoi
-├─ DuLieu/                      # Truy cập PostgreSQL: KetNoiDuLieu, KhoKetQua, KhoPhongDau
-├─ DichVu/                      # Nghiệp vụ thuần: TaoBanChoi (Fisher-Yates), TinhDiem, TaiAnhDongVat
-├─ Lenh/                        # ICommand: LenhCoBan, LenhBatDongBo
-├─ GiaoDien/                    # Đổi theme Sáng/Tối (QuanLyGiaoDien) & hiệu ứng PhaoGiay
-├─ ViewModel/                   # TroChoiViewModel (chia partial class theo từng nhóm chức năng)
-├─ View/                        # 8 UserControl: TrangChu, TroChoi, KetQua, DauOnline, LichSu, BangXepHang, ThongKe, CaiDat
-└─ TaiNguyen/                   # MauGiaoDien.xaml (Style/Template), 18 ảnh động vật & âm thanh MP3/WAV
+├── App.xaml / App.xaml.cs
+├── MainWindow.xaml / MainWindow.xaml.cs
+├── QuanLyNhacNen.cs / QuanLyAmThanh.cs
+├── TroChoiLatHinh.csproj / .sln / .slnx
+├── appsettings.json
+├── CoSoDuLieu/
+├── MoHinh/
+├── DuLieu/
+├── DichVu/
+├── Lenh/
+├── ViewModel/
+├── View/
+├── GiaoDien/
+└── TaiNguyen/
 ```
+
+### 4.1. Thư mục gốc (Khởi động, cấu hình & kênh âm thanh)
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `TroChoiLatHinh.csproj` | Cấu hình project WPF `.NET 10`, khai báo gói `Npgsql 9.0.3`, nhúng `Resource` ảnh động vật và copy âm thanh / `appsettings.json` ra thư mục build. |
+| `TroChoiLatHinh.sln` / `.slnx` | File Solution để mở toàn bộ dự án trong Visual Studio. |
+| `appsettings.json` | Chứa chuỗi kết nối mặc định tới Supabase PostgreSQL (`AnimalMemoryDB`). Hỗ trợ ghi đè bằng `appsettings.local.json` (đã `.gitignore`) cho từng máy cá nhân. |
+| `App.xaml` / `App.xaml.cs` | Điểm khởi chạy ứng dụng WPF; nạp từ điển tài nguyên dùng chung `TaiNguyen/MauGiaoDien.xaml` cho toàn app. |
+| `MainWindow.xaml` / `.xaml.cs` | Cửa sổ khung (Shell): khởi tạo `TroChoiViewModel` làm `DataContext`, xếp chồng 8 màn hình `UserControl`, tự co kích thước theo màn hình máy và bắt log chi tiết nếu có lỗi XAML. |
+| `QuanLyNhacNen.cs` | Kênh `MediaPlayer` phát nhạc nền ngẫu nhiên từ thư mục `TaiNguyen/AmThanh`, tự chuyển bài mới khi hết bài và điều chỉnh âm lượng độc lập. |
+| `QuanLyAmThanh.cs` | Kênh `MediaPlayer` riêng cho hiệu ứng âm thanh ngắn (`ghep-dung`, `ghep-sai`, `chien-thang`) để không làm ngắt nhạc nền đang phát. |
+
+### 4.2. Thư mục `MoHinh/` (Model — Thực thể dữ liệu)
+Chứa các lớp dữ liệu biểu diễn đối tượng trong game và bản ghi từ cơ sở dữ liệu:
+
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `LaBai.cs` | Đại diện một ô trên bàn chơi (mã cặp, tên động vật, đường dẫn ảnh, trạng thái `DaLat`, `DaGhep`, `GhepSai`, `DangGoiY`, `DangBiDoiCho`, `AnKhiDaGhep`, ô trang trí `LaTrangTri` và hàm `DoiNoiDung` để tráo thẻ tại chỗ). |
+| `KetQuaChoi.cs` | Một bản ghi kết quả ván chơi đơn / Time Attack lưu trong bảng `ket_qua_choi` (tên người chơi, kích thước bàn, số lượt, thời gian, số cặp, điểm số, ngày chơi). |
+| `HangXepHang.cs` | Kế thừa/mở rộng thông tin kết quả kèm thứ hạng hiển thị huy chương (`🥇 1`, `🥈 2`, `🥉 3`, `#4`...) cho màn hình Bảng xếp hạng. |
+| `ThongKeCheDo.cs` | Dữ liệu tổng hợp của từng kích thước bàn (số ván đã chơi, điểm cao nhất, điểm trung bình, thời gian trung bình, tỷ lệ chiều cao cột biểu đồ). |
+| `PhongDau.cs` | Thực thể ánh xạ một dòng trong bảng `phong_dau` cho chế độ 1 vs 1 Online (mã phòng, `seed_ban`, trạng thái phòng, tiến độ & thời gian hoàn thành của 2 người chơi, người thắng/thua). |
+| `CaiDatTroChoi.cs` | Mô hình cấu hình lưu xuống file JSON cục bộ (giao diện Sáng/Tối, bật/tắt & âm lượng nhạc nền/hiệu ứng, hiệu ứng chuyển động, Show sớm). |
+
+### 4.3. Thư mục `DuLieu/` (Data Access Layer — Truy cập Supabase PostgreSQL)
+Toàn bộ câu lệnh SQL đều tham số hóa (`NpgsqlParameter`) chống SQL Injection và chạy bất đồng bộ:
+
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `KetNoiDuLieu.cs` | Đọc và cache chuỗi kết nối một lần duy nhất (ưu tiên `appsettings.local.json` trước `appsettings.json`), cung cấp đối tượng `NpgsqlConnection`. |
+| `KhoKetQua.cs` | Thực hiện CRUD và truy vấn thống kê trên bảng `public.ket_qua_choi`: thêm kết quả mới, tìm kiếm & lọc 50 lịch sử gần nhất, sửa tên người chơi, xóa bản ghi, lấy Top 10 xếp hạng và tổng hợp thống kê 5 chế độ. |
+| `KhoPhongDau.cs` | Quản lý vòng đời phòng đấu 1 vs 1 trên bảng `public.phong_dau`: tạo phòng mã 6 số, vào phòng nguyên tử (tránh 2 khách vào cùng lúc), cập nhật tiến độ, chốt người thắng theo thời gian thực, xử lý bỏ cuộc và **Tái đấu** (`TaiDauAsync`). |
+
+### 4.4. Thư mục `DichVu/` (Services — Thuật toán & Nghiệp vụ thuần)
+Các lớp tĩnh tách biệt hoàn toàn khỏi giao diện WPF và SQL, dễ kiểm thử:
+
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `TaoBanChoi.cs` | Sinh danh sách `LaBai` cho bàn `n × n`: xáo trộn kho 18 loài động vật và vị trí các cặp thẻ bằng thuật toán **Fisher–Yates** (hỗ trợ truyền `Random(seed)` để đồng bộ bàn 1 vs 1), chèn ô dấu chân `🐾` vào tâm bàn lẻ (`3×3`, `5×5`). |
+| `TinhDiem.cs` | Chứa công thức chuẩn tính điểm thưởng chuỗi Combo (`TinhThuongCombo`) và tổng điểm cuối ván (`Tinh`). |
+| `TaiAnhDongVat.cs` | Tra cứu đường dẫn URI ảnh động vật trong `Resource` (`.png` / `.jpg`) kèm bộ nhớ đệm `ConcurrentDictionary` để không phải dò lại nhiều lần. |
+
+### 4.5. Thư mục `Lenh/` (Commands — Kết nối sự kiện giao diện)
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `LenhCoBan.cs` | Cài đặt `ICommand` đồng bộ cho các thao tác tức thì (chọn chế độ, lật thẻ, tạm dừng, gợi ý, đổi màn hình). |
+| `LenhBatDongBo.cs` | Cài đặt `ICommand` bất đồng bộ (`Func<object?, Task>`) cho các thao tác gọi Supabase, tự chặn bấm đúp khi đang tải và chuyển ngoại lệ về hàm xử lý lỗi an toàn. |
+
+### 4.6. Thư mục `ViewModel/` (Điều phối trạng thái & Luồng trò chơi)
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `ViewModelBase.cs` | Lớp cơ sở cài đặt `INotifyPropertyChanged` và phương thức `SetProperty<T>` giúp cập nhật giao diện gọn nhẹ. |
+| `ManHinh.cs` | `enum ManHinh` định danh 8 màn hình của ứng dụng (`TrangChu`, `Choi`, `KetQua`, `LichSu`, `BangXepHang`, `ThongKe`, `CaiDat`, `DauOnline`). |
+| `TroChoiViewModel.cs` | Phần lõi của ViewModel: khởi tạo lệnh, quản lý chọn bàn, bắt đầu ván, xử lý lật 2 thẻ đúng/sai, kết thúc ván và lưu kết quả bất đồng bộ. |
+| `TroChoiViewModel.HoTroChoi.cs` | Toàn bộ cơ chế gameplay nâng cao: đồng hồ `Stopwatch`, **Tạm dừng/Tiếp tục**, **Gợi ý**, **Show sớm**, **Combo**, **Time Attack**, **Troll tráo thẻ**, luật **Trùm cuối `6×6`** và Intro mở màn. |
+| `TroChoiViewModel.DauOnline.cs` | Điều phối sảnh chờ, tạo/vào phòng, đồng bộ tiến độ định kỳ (`DispatcherTimer`), phân định thắng thua, rời phòng và lời mời **Tái đấu 1 vs 1**. |
+| `TroChoiViewModel.LichSu.cs` | Trạng thái tìm kiếm theo tên, lọc theo kích thước bàn, sửa tên và xóa dòng lịch sử chơi. |
+| `TroChoiViewModel.BangXepHang.cs` | Tải và chuyển đổi danh sách Top 10 của từng chế độ bàn (`2×2` → `6×6`). |
+| `TroChoiViewModel.ThongKe.cs` | Tải số liệu tổng hợp toàn hệ thống và tính chiều cao tương đối cho biểu đồ cột 5 chế độ. |
+| `TroChoiViewModel.CaiDat.cs` | Đọc/ghi an toàn file `caidat.json` (ghi qua file `.tmp` rồi `File.Move`), áp dụng ngay âm lượng, hiệu ứng và giao diện Sáng/Tối. |
+
+### 4.7. Thư mục `View/` (8 Màn hình giao diện XAML)
+Mỗi màn hình là một `UserControl` độc lập (gồm cặp `.xaml` bố cục và `.xaml.cs` chỉ gọi `InitializeComponent()`):
+
+| File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `TrangChuView.xaml` | Màn hình chính: nhập tên người chơi, chọn bàn `2×2` → `6×6`, vào 3 chế độ chơi (Chơi đơn, Time Attack có hiệu ứng lửa khi chọn `6×6`, Đấu 1 vs 1) và 4 mục quản lý. |
+| `TroChoiView.xaml` | Màn hình bàn chơi: 3 thẻ thông số (lượt lật, số cặp, đồng hồ), cảnh báo tráo thẻ, lưới bài `UniformGrid` tự co giãn, thông báo Show sớm / Combo / Intro `6×6`, màn che Tạm dừng và cột trạng thái bên phải. |
+| `KetQuaView.xaml` | Màn hình tổng kết sau ván đơn / Time Attack: cúp/biểu tượng kết quả, câu nhận xét vui theo tốc độ giải, thống kê chi tiết, pháo giấy khi thắng và nút Chơi lại. |
+| `DauOnlineView.xaml` | Màn hình Đấu 1 vs 1 gồm 3 bước: chọn bàn để tạo phòng hoặc nhập mã vào phòng → phòng chờ kèm nút sao chép mã → bảng so sánh kết quả trực diện & nút **Tái đấu**. |
+| `LichSuView.xaml` | Bảng `DataGrid` 50 ván gần nhất kèm ô tìm kiếm tên, `ComboBox` lọc kích thước bàn, khung sửa tên trực tiếp và nút xóa kết quả. |
+| `BangXepHangView.xaml` | Hiển thị Top 10 theo từng tab kích thước bàn, nổi bật màu Vàng / Bạc / Đồng cho 3 thứ hạng đầu. |
+| `ThongKeView.xaml` | 4 thẻ chỉ số tổng quan và biểu đồ cột trực quan so sánh số lượt chơi, điểm trung bình, điểm cao nhất giữa 5 chế độ. |
+| `CaiDatView.xaml` | Giao diện bật/tắt và kéo thanh trượt âm lượng nhạc nền, âm thanh hiệu ứng, hiệu ứng chuyển động, Show sớm, chế độ Tối và khôi phục mặc định. |
+
+### 4.8. Thư mục `GiaoDien/`, `TaiNguyen/` và `CoSoDuLieu/`
+| Thư mục / File | Ý nghĩa & Nhiệm vụ |
+|---|---|
+| `GiaoDien/QuanLyGiaoDien.cs` | Chứa bảng mã màu song song **Sáng / Tối** (35 khóa màu `SolidColorBrush` đã `Freeze()`), cập nhật trực tiếp `Application.Current.Resources` để đổi theme mượt không cần khởi động lại. |
+| `GiaoDien/PhaoGiay.cs` | Control đồ họa nhẹ vẽ 36 mảnh pháo giấy rơi & xoay mượt trên màn hình chiến thắng (tái sử dụng `Brush` tĩnh để tối ưu bộ nhớ). |
+| `TaiNguyen/MauGiaoDien.xaml` | Từ điển giao diện trung tâm: bảng màu mặc định, style nút bấm, hiệu ứng lửa `NutTimeAttack`, template lá bài 3D `NutLaBai` (lật, nhún xanh, rung đỏ, viền vàng gợi ý, viền tím tráo chỗ, ẩn thẻ `6×6`), style `DataGrid`/`ComboBox` đồng bộ Dark Mode. |
+| `TaiNguyen/HinhAnh/` | Bộ 18 ảnh `.png` động vật sắc nét dùng cho tối đa 18 cặp trên bàn `6×6`. |
+| `TaiNguyen/AmThanh/` | 3 bản nhạc nền `.mp3` và thư mục con `HieuUng/` chứa 3 file `.wav` (`ghep-dung`, `ghep-sai`, `chien-thang`). |
+| `CoSoDuLieu/CoSoDuLieu.sql` | Script PostgreSQL khởi tạo 2 bảng `public.ket_qua_choi`, `public.phong_dau`, các chỉ mục (`INDEX`) tối ưu truy vấn và bật Row Level Security (`RLS`) trên Supabase. |
 
 ---
 
-## 4. Cài đặt và chạy dự án
+## 5. Thiết kế Cơ sở dữ liệu (Supabase PostgreSQL)
 
-### Yêu cầu
+1. **Bảng `public.ket_qua_choi`** — Lưu lịch sử các ván thắng (Chơi đơn & Time Attack):
+   - `ma_ket_qua` (`IDENTITY PK`), `ten_nguoi_choi`, `kich_thuoc_ban` (`2..6`), `so_luot_lat`, `thoi_gian_choi`, `so_cap_tim_duoc`, `diem_so`, `ngay_choi`.
+2. **Bảng `public.phong_dau`** — Đồng bộ trận đấu 1 vs 1 Online:
+   - `ma_phong` (`6 ký tự PK`), `kich_thuoc_ban`, `seed_ban`, `trang_thai` (`cho` / `dang_choi` / `ket_thuc` / `huy`), thông tin tiến độ & thời gian mili-giây của `nguoi_1` và `nguoi_2`, `nguoi_thang`, `nguoi_thua`, `ngay_tao`.
+
+---
+
+## 6. Hướng dẫn cài đặt và chạy dự án
+
+### Yêu cầu môi trường
 - **Hệ điều hành:** Windows 10 / 11
-- **SDK:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (hỗ trợ Windows Desktop / WPF)
-- **IDE:** Visual Studio 2022+ (workload *.NET desktop development*) hoặc chạy qua CLI
+- **SDK:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (có workload Windows Desktop / WPF)
+- **IDE (khuyên dùng):** Visual Studio 2022 trở lên (workload *.NET desktop development*)
 
-### Bước 1 — Cơ sở dữ liệu (Supabase)
-Dự án đã cấu hình sẵn kết nối trong `appsettings.json`. Nếu muốn dùng project Supabase riêng:
-1. Mở **Supabase SQL Editor** và chạy toàn bộ nội dung file `CoSoDuLieu/CoSoDuLieu.sql`.
-2. Tạo file `appsettings.local.json` ở thư mục gốc dự án (file này đã nằm trong `.gitignore`):
+### Cách 1 — Chạy ngay với cơ sở dữ liệu đám mây có sẵn
+1. Mở `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) bằng Visual Studio.
+2. Nhấn **F5** (Visual Studio tự restore gói `Npgsql` và kết nối Supabase qua `appsettings.json`).
+
+Hoặc chạy bằng PowerShell tại thư mục dự án:
+```powershell
+dotnet restore .\TroChoiLatHinh.csproj
+dotnet run --project .\TroChoiLatHinh.csproj
+```
+
+### Cách 2 — Cấu hình Supabase riêng (tùy chọn)
+1. Mở **Supabase SQL Editor**, dán và chạy toàn bộ file `CoSoDuLieu/CoSoDuLieu.sql`.
+2. Tạo file `appsettings.local.json` tại thư mục gốc dự án (file này được ưu tiên hơn `appsettings.json` và đã nằm trong `.gitignore`):
    ```json
    {
      "ConnectionStrings": {
-       "AnimalMemoryDB": "Host=...;Port=5432;Database=postgres;Username=...;Password=...;SSL Mode=Require;Trust Server Certificate=true"
+       "AnimalMemoryDB": "Host=<HOST>;Port=5432;Database=postgres;Username=<USER>;Password=<PASSWORD>;SSL Mode=Require;Trust Server Certificate=true"
      }
    }
    ```
-
-### Bước 2 — Build & Chạy
-- **Visual Studio:** mở `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) → nhấn **F5**.
-- **Dòng lệnh (PowerShell):**
-  ```powershell
-  dotnet restore .\TroChoiLatHinh.csproj
-  dotnet run --project .\TroChoiLatHinh.csproj
-  ```
