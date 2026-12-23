@@ -325,10 +325,8 @@ namespace TroChoiLatHinh.ViewModel
 
             ChuyenManHinh(ManHinh.Choi);
 
-            _thoiGianHoatDong.Start();
-            _dongHo.Start();
             _dongHoDauOnline.Start();
-            CapNhatLenhChoi();
+            BatDauDongHoHoacShowSom();
         }
 
         private async Task CapNhatTienDoOnlineAsync(int soCap, int soLuot)

@@ -13,6 +13,7 @@ namespace TroChoiLatHinh.MoHinh
         public bool BatAmThanh { get; set; } = true;
         public double AmLuongHieuUng { get; set; } = 60;
         public bool BatHieuUngChuyenDong { get; set; } = true;
+        public bool BatShowSom { get; set; } = true;
 
         private static string DuongDan => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),

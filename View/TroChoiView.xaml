@@ -122,6 +122,22 @@
                         </ItemsControl>
                     </Grid>
 
+                    <!-- Thông báo đang xem trước bàn bài đầu ván (không chặn thao tác) -->
+                    <Border Background="{StaticResource NenTieuDe}"
+                            BorderBrush="#99FFFFFF"
+                            BorderThickness="2"
+                            CornerRadius="20"
+                            Padding="20,9"
+                            Margin="0,12,0,0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Top"
+                            Panel.ZIndex="4"
+                            IsHitTestVisible="False"
+                            Visibility="{Binding DangShowSom, Converter={StaticResource ChuyenBoolean}}">
+                        <TextBlock Text="{Binding ThongBaoShowSom}"
+                                   FontSize="15.5" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+
                     <!-- Huy hiệu thông báo Combo nổi bật phía trên bàn chơi (không chặn click chuột) -->
                     <Border Style="{StaticResource HieuUngComboPop}"
                             Background="{StaticResource NenNutDau1v1}"

@@ -101,6 +101,7 @@ namespace TroChoiLatHinh.ViewModel
                     thamSo is LaBai laBai
                     && LaManHinhChoi
                     && !_dangTamDung
+                    && !_dangShowSom
                     && !_dangGoiY
                     && !DangLuuKetQua
                     && !_daDong
@@ -390,9 +391,7 @@ namespace TroChoiLatHinh.ViewModel
 
             ChuyenManHinh(ManHinh.Choi);
 
-            _thoiGianHoatDong.Start();
-            _dongHo.Start();
-            CapNhatLenhChoi();
+            BatDauDongHoHoacShowSom();
         }
 
         // ViewModel chỉ điều phối, thuật toán tạo bàn nằm trong dịch vụ.
@@ -413,6 +412,7 @@ namespace TroChoiLatHinh.ViewModel
                 || _daDong
                 || DangLuuKetQua
                 || _dangTamDung
+                || _dangShowSom
                 || _dangGoiY
                 || laBai.LaTrangTri
                 || _dangChoLatLai
@@ -508,7 +508,7 @@ namespace TroChoiLatHinh.ViewModel
         // Cập nhật thời gian chơi thực tế, không tính khoảng tạm dừng.
         private void DongHo_Tick(object? sender, EventArgs e)
         {
-            if (!LaManHinhChoi || _dangTamDung || _daDong || DangLuuKetQua) return;
+            if (!LaManHinhChoi || _dangTamDung || _dangShowSom || _daDong || DangLuuKetQua) return;
             CapNhatThoiGian();
             if (KiemTraHetGioTimeAttack())
                 XuLyHetGioTimeAttack();

@@ -92,6 +92,16 @@ namespace TroChoiLatHinh.ViewModel
                 OnPropertyChanged(nameof(HienPhaoGiayKetQua));
             }
         }
+        public bool BatShowSom
+        {
+            get => _caiDat.BatShowSom;
+            set
+            {
+                if (value == _caiDat.BatShowSom) return;
+                _caiDat.BatShowSom = value;
+                OnPropertyChanged(); DanhDauCaiDat();
+            }
+        }
 
         private void KhoiTaoCaiDat()
         {
@@ -124,6 +134,7 @@ namespace TroChoiLatHinh.ViewModel
             BatNhacNen = macDinh.BatNhacNen;
             BatAmThanh = macDinh.BatAmThanh;
             BatHieuUngChuyenDong = macDinh.BatHieuUngChuyenDong;
+            BatShowSom = macDinh.BatShowSom;
             DanhDauCaiDat();
         }
         private bool LuuCaiDat()

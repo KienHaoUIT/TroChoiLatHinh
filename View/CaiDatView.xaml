@@ -104,6 +104,18 @@
                                        TextWrapping="Wrap" Margin="22,6,0,0"/>
                         </StackPanel>
                     </Border>
+
+                    <Border Style="{StaticResource TheMint}" Padding="18,15">
+                        <StackPanel>
+                            <CheckBox Content="👀 Xem trước bàn bài đầu ván (Show sớm)"
+                                      IsChecked="{Binding BatShowSom, Mode=TwoWay}"
+                                      FontWeight="SemiBold" FontSize="16"
+                                      Foreground="{DynamicResource MauChu}"/>
+                            <TextBlock Text="Tự mở toàn bộ thẻ khi bắt đầu ván để ghi nhớ (3×3: 1s · 4×4: 1,5s · 5×5: 2s · 6×6: 2,5s). Đồng hồ chỉ chạy sau khi úp bài."
+                                       Style="{StaticResource MoTa}" FontSize="12.5"
+                                       TextWrapping="Wrap" Margin="22,6,0,0"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
 
