@@ -1,0 +1,345 @@
+<UserControl x:Class="TroChoiLatHinh.View.DauOnlineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:gd="clr-namespace:TroChoiLatHinh.GiaoDien"
+             HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <Grid Style="{StaticResource HieuUngManHinh}">
+        <Border Background="{DynamicResource MauTrang}"
+                BorderBrush="{DynamicResource MauVien}"
+                BorderThickness="1"
+                CornerRadius="24"
+                Padding="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Tiêu đề màn hình 1 vs 1 -->
+                <DockPanel Grid.Row="0" Margin="0,0,0,14">
+                    <Button DockPanel.Dock="Right"
+                            Content="← Quay lại"
+                            Command="{Binding QuayLaiCommand}"
+                            Style="{StaticResource NutPhu}"
+                            Visibility="{Binding LaBuocChonPhong, Converter={StaticResource ChuyenBoolean}}"/>
+                    <StackPanel>
+                        <TextBlock Text="⚔ ĐẤU 1 VS 1 ONLINE"
+                                   Style="{StaticResource TieuDeLon}"
+                                   FontSize="25"/>
+                        <TextBlock Style="{StaticResource MoTa}">
+                            <TextBlock.Text>
+                                <Binding Path="TenNguoiChoi" Mode="OneWay" StringFormat="Người chơi: {0} • Thi đấu cùng bàn bài qua Supabase"/>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </StackPanel>
+                </DockPanel>
+
+                <ProgressBar Grid.Row="1" Height="4" IsIndeterminate="True" Margin="0,0,0,10"
+                             Visibility="{Binding DangTaiDauOnline, Converter={StaticResource ChuyenBoolean}}"/>
+
+                <!-- Nội dung chính: 3 bước loại trừ lẫn nhau -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid>
+                        <!-- BƯỚC 1: TẠO PHÒNG HOẶC VÀO PHÒNG -->
+                        <Grid Visibility="{Binding LaBuocChonPhong, Converter={StaticResource ChuyenBoolean}}"
+                              IsEnabled="{Binding CoTheThaoTacDauOnline}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.15*"/>
+                                <ColumnDefinition Width="1*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Tạo phòng mới -->
+                            <Border Grid.Column="0"
+                                    Background="{DynamicResource MauNenPhu}"
+                                    BorderBrush="{DynamicResource MauVien}"
+                                    BorderThickness="1"
+                                    CornerRadius="18"
+                                    Padding="18"
+                                    Margin="0,0,8,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="🏠 TẠO PHÒNG MỚI"
+                                               Style="{StaticResource TieuDeNho}"
+                                               Margin="0,0,0,6"/>
+                                    <TextBlock Text="Chọn kích thước bàn thi đấu (hai máy sẽ nhận cùng một bàn bài):"
+                                               Style="{StaticResource MoTa}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,12"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Button Grid.Row="0" Grid.Column="0" Content="2 × 2  •  Dễ"
+                                                Command="{Binding ChonCheDo2x2Command}" Tag="{Binding LaCheDo2x2}"
+                                                Style="{StaticResource NutMint}" Padding="5,7" Margin="3" Height="42"/>
+                                        <Button Grid.Row="0" Grid.Column="1" Content="3 × 3  •  Vừa"
+                                                Command="{Binding ChonCheDo3x3Command}" Tag="{Binding LaCheDo3x3}"
+                                                Style="{StaticResource NutVang}" Padding="5,7" Margin="3" Height="42"/>
+                                        <Button Grid.Row="1" Grid.Column="0" Content="4 × 4  •  Khó"
+                                                Command="{Binding ChonCheDo4x4Command}" Tag="{Binding LaCheDo4x4}"
+                                                Style="{StaticResource NutVang}" Padding="5,7" Margin="3" Height="42"/>
+                                        <Button Grid.Row="1" Grid.Column="1" Content="5 × 5  •  Cao thủ"
+                                                Command="{Binding ChonCheDo5x5Command}" Tag="{Binding LaCheDo5x5}"
+                                                Style="{StaticResource NutVang}" Padding="5,7" Margin="3" Height="42"/>
+                                        <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="6 × 6  •  Chiến thần"
+                                                Command="{Binding ChonCheDo6x6Command}" Tag="{Binding LaCheDo6x6}"
+                                                Style="{StaticResource NutVang}" Padding="5,7" Margin="3" Height="42"/>
+                                    </Grid>
+
+                                    <TextBlock Text="{Binding TenCheDo}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource MauXanhDam}"
+                                               Margin="0,12,0,3"/>
+                                    <TextBlock Text="{Binding MoTaCheDo}"
+                                               Style="{StaticResource MoTa}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,16"/>
+
+                                    <Button Content="🏠  TẠO PHÒNG"
+                                            Command="{Binding TaoPhongCommand}"
+                                            Style="{StaticResource NutChinh}"
+                                            Height="46"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Vào phòng bằng mã -->
+                            <Border Grid.Column="1"
+                                    Background="{DynamicResource MauNenPhu}"
+                                    BorderBrush="{DynamicResource MauVien}"
+                                    BorderThickness="1"
+                                    CornerRadius="18"
+                                    Padding="18"
+                                    Margin="8,0,0,0">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="🚀 VÀO PHÒNG BẰNG MÃ"
+                                               Style="{StaticResource TieuDeNho}"
+                                               Margin="0,0,0,6"/>
+                                    <TextBlock Text="Nhập mã phòng gồm 6 chữ số mà chủ phòng đã gửi cho bạn:"
+                                               Style="{StaticResource MoTa}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,14"/>
+
+                                    <TextBox Text="{Binding MaPhongNhap, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource ONhapLieu}"
+                                             MaxLength="6"
+                                             FontSize="22"
+                                             FontWeight="Bold"
+                                             TextAlignment="Center"
+                                             Height="50"
+                                             ToolTip="Nhập mã phòng 6 chữ số rồi bấm Vào phòng hoặc Enter">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Enter" Command="{Binding VaoPhongCommand}"/>
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+
+                                    <Button Content="🚀  VÀO PHÒNG &amp; ĐẤU NGAY"
+                                            Command="{Binding VaoPhongCommand}"
+                                            Style="{StaticResource NutMint}"
+                                            Height="46"
+                                            Margin="0,14,0,18"/>
+
+                                    <Border Style="{StaticResource TheVang}" Margin="0" Padding="14">
+                                        <StackPanel>
+                                            <TextBlock Text="📌 LUẬT ĐẤU 1 VS 1"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauXanhDam}"
+                                                       Margin="0,0,0,6"/>
+                                            <TextBlock Text="• Hai người chơi cùng một bàn bài giống hệt nhau."
+                                                       Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• Không dùng gợi ý và không tạm dừng trong trận."
+                                                       Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                            <TextBlock Text="• Ai giải nhanh hơn (hoặc ít lượt hơn nếu hòa giờ) sẽ là Winner."
+                                                       Style="{StaticResource MoTa}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- BƯỚC 2: CHỜ ĐỐI THỦ VÀO PHÒNG HOẶC CHỜ ĐỐI THỦ HOÀN THÀNH -->
+                        <Border Visibility="{Binding LaBuocChoDoiThu, Converter={StaticResource ChuyenBoolean}}"
+                                Background="{DynamicResource MauNenPhu}"
+                                BorderBrush="{DynamicResource MauVien}"
+                                BorderThickness="1"
+                                CornerRadius="20"
+                                Padding="28"
+                                MaxWidth="560"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock Text="MÃ PHÒNG"
+                                           Style="{StaticResource MoTa}"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"/>
+                                <Border Background="{DynamicResource MauTrang}"
+                                        BorderBrush="{DynamicResource MauXanh}"
+                                        BorderThickness="2"
+                                        CornerRadius="14"
+                                        Padding="28,10"
+                                        Margin="0,8,0,12"
+                                        HorizontalAlignment="Center">
+                                    <TextBlock Text="{Binding MaPhongHienTai}"
+                                               FontSize="38"
+                                               FontWeight="Bold"
+                                               Foreground="{DynamicResource MauXanhDam}"
+                                               HorizontalAlignment="Center"/>
+                                </Border>
+
+                                <Button Content="📋 Sao chép mã phòng"
+                                        Command="{Binding SaoChepMaPhongCommand}"
+                                        Style="{StaticResource NutPhu}"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,16"
+                                        Visibility="{Binding HienNutSaoChepMa, Converter={StaticResource ChuyenBoolean}}"/>
+
+                                <TextBlock Text="{Binding TieuDeChoDoiThu}"
+                                           Style="{StaticResource TieuDeNho}"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,8"/>
+
+                                <TextBlock Text="{Binding MoTaChoDoiThu}"
+                                           Style="{StaticResource MoTa}"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,18"/>
+
+                                <ProgressBar Height="8" Width="320" IsIndeterminate="True" Margin="0,0,0,22"/>
+
+                                <Button Content="Rời phòng"
+                                        Command="{Binding RoiPhongCommand}"
+                                        Style="{StaticResource NutHong}"
+                                        HorizontalAlignment="Center"
+                                        Padding="24,10"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- BƯỚC 3: KẾT QUẢ 1 VS 1 (WINNER / LOSER) -->
+                        <Border Visibility="{Binding LaBuocKetQua1v1, Converter={StaticResource ChuyenBoolean}}"
+                                Background="{DynamicResource MauNenPhu}"
+                                BorderBrush="{DynamicResource MauVien}"
+                                BorderThickness="1"
+                                CornerRadius="22"
+                                Padding="24"
+                                MaxWidth="680"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                            <StackPanel>
+                                <TextBlock Text="🏆"
+                                           Style="{StaticResource CupChienThang}"
+                                           FontSize="60"
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="{Binding TieuDeKetQua1v1}"
+                                           Style="{StaticResource TieuDeLon}"
+                                           FontSize="27"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,8,0,6"/>
+
+                                <TextBlock Text="{Binding PhuDeKetQua1v1}"
+                                           Style="{StaticResource MoTa}"
+                                           FontSize="15"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,0,0,18"/>
+
+                                <UniformGrid Columns="2" Rows="1" Margin="0,0,0,18">
+                                    <!-- Thẻ Winner / Người 1 -->
+                                    <Border Style="{StaticResource TheMint}" Padding="18">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding NhanBenTrai}"
+                                                       FontSize="14"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauChuNhan}"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding TenBenTrai}"
+                                                       FontSize="22"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauXanhDam}"
+                                                       TextWrapping="Wrap"
+                                                       TextAlignment="Center"
+                                                       Margin="0,8,0,10"/>
+                                            <TextBlock Text="{Binding ThoiGianBenTrai}"
+                                                       FontSize="18"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource MauChu}"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding LuotBenTrai}"
+                                                       Style="{StaticResource MoTa}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Thẻ Loser / Người 2 -->
+                                    <Border Style="{StaticResource TheHong}" Padding="18">
+                                        <StackPanel HorizontalAlignment="Center">
+                                            <TextBlock Text="{Binding NhanBenPhai}"
+                                                       FontSize="14"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauChu}"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding TenBenPhai}"
+                                                       FontSize="22"
+                                                       FontWeight="Bold"
+                                                       Foreground="{DynamicResource MauXanhDam}"
+                                                       TextWrapping="Wrap"
+                                                       TextAlignment="Center"
+                                                       Margin="0,8,0,10"/>
+                                            <TextBlock Text="{Binding ThoiGianBenPhai}"
+                                                       FontSize="18"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource MauChu}"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding LuotBenPhai}"
+                                                       Style="{StaticResource MoTa}"
+                                                       HorizontalAlignment="Center"
+                                                       Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+
+                                <UniformGrid Columns="2" Rows="1">
+                                    <Button Content="⚔  ĐẤU VÁN MỚI"
+                                            Command="{Binding DauLaiOnlineCommand}"
+                                            Style="{StaticResource NutChinh}"
+                                            Margin="0,0,6,0"
+                                            Height="44"/>
+                                    <Button Content="⌂  VỀ TRANG CHỦ"
+                                            Command="{Binding VeTrangChuCommand}"
+                                            Style="{StaticResource NutMint}"
+                                            Margin="6,0,0,0"
+                                            Height="44"/>
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+
+                <TextBlock Grid.Row="3"
+                           Text="{Binding ThongBaoDauOnline}"
+                           Foreground="{DynamicResource MauChuPhu}"
+                           TextWrapping="Wrap"
+                           Margin="3,12,3,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Pháo giấy khi người chơi hiện tại thắng hoặc hòa 1 vs 1 -->
+        <Viewbox Stretch="Uniform" IsHitTestVisible="False" Panel.ZIndex="10"
+                 Visibility="{Binding LaBuocKetQua1v1, Converter={StaticResource ChuyenBoolean}}">
+            <gd:PhaoGiay Visibility="{Binding HienPhaoGiay1v1, Converter={StaticResource ChuyenBoolean}}"/>
+        </Viewbox>
+    </Grid>
+</UserControl>

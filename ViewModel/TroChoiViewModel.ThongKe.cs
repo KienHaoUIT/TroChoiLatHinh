@@ -83,6 +83,7 @@ namespace TroChoiLatHinh.ViewModel
             LaManHinhKetQua = false;
             LaManHinhLichSu = false;
             LaManHinhBangXepHang = false;
+            LaManHinhDauOnline = false;
             LaManHinhThongKe = true;
             _nhacNen.PhatNgauNhien();
             await TaiThongKeAsync();
@@ -95,7 +96,7 @@ namespace TroChoiLatHinh.ViewModel
             DaTaiThongKe = false;
             DanhSachThongKe.Clear();
             CapNhatChiSoThongKe();
-            ThongBaoThongKe = "Đang tải thống kê từ SQL Server...";
+            ThongBaoThongKe = "Đang tải thống kê từ Supabase...";
             try
             {
                 var danhSach = await _khoKetQua.LayThongKeAsync();
@@ -117,7 +118,7 @@ namespace TroChoiLatHinh.ViewModel
                 DanhSachThongKe.Clear();
                 DaTaiThongKe = false;
                 CapNhatChiSoThongKe();
-                ThongBaoThongKe = "Không tải được thống kê. Kiểm tra SQL Server rồi bấm Làm mới. Chi tiết: " + loi.Message;
+                ThongBaoThongKe = "Không tải được thống kê. Kiểm tra kết nối Supabase rồi bấm Làm mới. Chi tiết: " + loi.Message;
             }
             finally { DangTaiThongKe = false; }
         }

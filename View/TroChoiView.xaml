@@ -15,9 +15,11 @@
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                     <Button Content="💡 Gợi ý" Command="{Binding GoiYCommand}"
                             Style="{StaticResource NutVang}" Padding="12,9" Margin="0,0,8,0"
+                            Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"
                             ToolTip="Mở một cặp trong 1,2 giây; tối đa 3 lần, trừ 50 điểm/lần."/>
                     <Button Content="⏸ Tạm dừng" Command="{Binding TamDungCommand}"
-                            Style="{StaticResource NutMint}" Padding="12,9" Margin="0,0,8,0"/>
+                            Style="{StaticResource NutMint}" Padding="12,9" Margin="0,0,8,0"
+                            Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"/>
                     <Button Content="⌂  Trang chủ" Command="{Binding VeTrangChuCommand}"
                             Style="{StaticResource NutPhu}" Padding="15,9"/>
                 </StackPanel>
@@ -175,7 +177,22 @@
 
                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
-                        <Border Background="{DynamicResource MauGoiY}" CornerRadius="10" Padding="9" Margin="0,0,0,10">
+                        <Border Background="{DynamicResource MauXanhNhat}" CornerRadius="10" Padding="9" Margin="0,0,0,10"
+                                Visibility="{Binding DangDauOnline, Converter={StaticResource ChuyenBoolean}}">
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" Foreground="{DynamicResource MauXanhDam}" TextWrapping="Wrap">
+                                    <TextBlock.Text>
+                                        <Binding Path="MaPhongHienTai" Mode="OneWay" StringFormat="⚔ ĐẤU 1 VS 1 • Phòng {0}"/>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                                <TextBlock Text="{Binding TienDoDoiThuHienThi}" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MauChu}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                                <TextBlock Text="Giải nhanh hơn đối thủ để thắng!"
+                                           Style="{StaticResource MoTa}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border Background="{DynamicResource MauGoiY}" CornerRadius="10" Padding="9" Margin="0,0,0,10"
+                                Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}">
                             <StackPanel>
                                 <TextBlock 
                                            FontWeight="Bold" Foreground="{DynamicResource MauXanhDam}" TextWrapping="Wrap">
@@ -238,6 +255,7 @@
                         <Button Content="Chơi lại"
                                 Command="{Binding ChoiLaiCommand}"
                                 Style="{StaticResource NutVang}"
+                                Visibility="{Binding LaCheDoChoiDon, Converter={StaticResource ChuyenBoolean}}"
                                 Margin="0,0,0,9"/>
 
                         <Button Content="Về trang chủ"

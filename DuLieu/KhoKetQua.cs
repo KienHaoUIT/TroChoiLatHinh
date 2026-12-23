@@ -1,94 +1,52 @@
-using System.Data;
-using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
+using Npgsql;
+using NpgsqlTypes;
 using TroChoiLatHinh.MoHinh;
 
 namespace TroChoiLatHinh.DuLieu
 {
-    // Lớp KhoKetQua thực hiện CRUD với SQL Server.
+    // Lớp KhoKetQua thực hiện CRUD với Supabase (PostgreSQL).
     public class KhoKetQua
     {
-        private readonly KetNoiDuLieu _ketNoiDuLieu;
+        private readonly KetNoiDuLieu _ketNoiDuLieu = new();
 
-        public KhoKetQua()
-        {
-            _ketNoiDuLieu = new KetNoiDuLieu();
-        }
-
-        // Lưu kết quả hoàn thành vào SQL Server.
         public async Task LuuKetQuaAsync(KetQuaChoi ketQua)
         {
-            const string cauLenhSql = @"
-                INSERT INTO dbo.KetQuaChoi
-                (
-                    TenNguoiChoi,
-                    KichThuocBan,
-                    SoLuotLat,
-                    ThoiGianChoi,
-                    SoCapTimDuoc,
-                    DiemSo,
-                    NgayChoi
-                )
+            const string sql = @"
+                INSERT INTO public.ket_qua_choi
+                    (ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                     thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi)
                 VALUES
-                (
-                    @TenNguoiChoi,
-                    @KichThuocBan,
-                    @SoLuotLat,
-                    @ThoiGianChoi,
-                    @SoCapTimDuoc,
-                    @DiemSo,
-                    @NgayChoi
-                );";
+                    (@TenNguoiChoi, @KichThuocBan, @SoLuotLat,
+                     @ThoiGianChoi, @SoCapTimDuoc, @DiemSo, @NgayChoi);";
 
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
 
-            using SqlCommand lenh = new SqlCommand(cauLenhSql, ketNoi);
-
-            // Dùng tham số để truyền dữ liệu an toàn vào câu lệnh SQL.
-            lenh.Parameters.Add("@TenNguoiChoi", SqlDbType.NVarChar, 50)
-                .Value = ketQua.TenNguoiChoi;
-
-            lenh.Parameters.Add("@KichThuocBan", SqlDbType.Int)
-                .Value = ketQua.KichThuocBan;
-
-            lenh.Parameters.Add("@SoLuotLat", SqlDbType.Int)
-                .Value = ketQua.SoLuotLat;
-
-            lenh.Parameters.Add("@ThoiGianChoi", SqlDbType.Int)
-                .Value = ketQua.ThoiGianChoi;
-
-            lenh.Parameters.Add("@SoCapTimDuoc", SqlDbType.Int)
-                .Value = ketQua.SoCapTimDuoc;
-
-            lenh.Parameters.Add("@DiemSo", SqlDbType.Int)
-                .Value = ketQua.DiemSo;
-
-            lenh.Parameters.Add("@NgayChoi", SqlDbType.DateTime2)
-                .Value = ketQua.NgayChoi;
+            lenh.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = ketQua.TenNguoiChoi;
+            lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = ketQua.KichThuocBan;
+            lenh.Parameters.Add("@SoLuotLat", NpgsqlDbType.Integer).Value = ketQua.SoLuotLat;
+            lenh.Parameters.Add("@ThoiGianChoi", NpgsqlDbType.Integer).Value = ketQua.ThoiGianChoi;
+            lenh.Parameters.Add("@SoCapTimDuoc", NpgsqlDbType.Integer).Value = ketQua.SoCapTimDuoc;
+            lenh.Parameters.Add("@DiemSo", NpgsqlDbType.Integer).Value = ketQua.DiemSo;
+            // Npgsql yêu cầu UTC cho cột timestamptz.
+            lenh.Parameters.Add("@NgayChoi", NpgsqlDbType.TimestampTz).Value = ketQua.NgayChoi.ToUniversalTime();
 
             await lenh.ExecuteNonQueryAsync();
         }
 
-        // Lọc toàn bộ bảng trước khi lấy tối đa 50 kết quả gần nhất.
-        // CHARINDEX tìm chuỗi con theo collation của SQL Server, không coi % và _ là wildcard.
+        // STRPOS(LOWER(...)) tìm chuỗi con không phân biệt hoa thường và coi % _ là ký tự thường.
         public async Task<List<KetQuaChoi>> LayDanhSachKetQuaAsync(
             string tuKhoa = "", int kichThuocBan = 0)
         {
-            const string cauLenhSql = @"
-                SELECT TOP (50)
-                    MaKetQua,
-                    TenNguoiChoi,
-                    KichThuocBan,
-                    SoLuotLat,
-                    ThoiGianChoi,
-                    SoCapTimDuoc,
-                    DiemSo,
-                    NgayChoi
-                FROM dbo.KetQuaChoi
-                WHERE (@TuKhoa = N'' OR CHARINDEX(@TuKhoa, TenNguoiChoi) > 0)
-                  AND (@KichThuocBan = 0 OR KichThuocBan = @KichThuocBan)
-                ORDER BY NgayChoi DESC, MaKetQua DESC;";
+            const string sql = @"
+                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                       thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi
+                FROM public.ket_qua_choi
+                WHERE (@TuKhoa = '' OR STRPOS(LOWER(ten_nguoi_choi), LOWER(@TuKhoa)) > 0)
+                  AND (@KichThuocBan = 0 OR kich_thuoc_ban = @KichThuocBan)
+                ORDER BY ngay_choi DESC, ma_ket_qua DESC
+                LIMIT 50;";
 
             tuKhoa = tuKhoa.Trim();
             if (tuKhoa.Length > 50)
@@ -96,55 +54,52 @@ namespace TroChoiLatHinh.DuLieu
             if (kichThuocBan != 0 && (kichThuocBan < 2 || kichThuocBan > 6))
                 throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
 
-            List<KetQuaChoi> danhSach = new List<KetQuaChoi>();
-
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            var danhSach = new List<KetQuaChoi>();
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+            lenh.Parameters.Add("@TuKhoa", NpgsqlDbType.Text).Value = tuKhoa;
+            lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
 
-            using SqlCommand lenh = new SqlCommand(cauLenhSql, ketNoi);
-            lenh.Parameters.Add("@TuKhoa", SqlDbType.NVarChar, 50).Value = tuKhoa;
-            lenh.Parameters.Add("@KichThuocBan", SqlDbType.Int).Value = kichThuocBan;
-            using SqlDataReader docDuLieu = await lenh.ExecuteReaderAsync();
-
-            while (await docDuLieu.ReadAsync())
+            await using var doc = await lenh.ExecuteReaderAsync();
+            while (await doc.ReadAsync())
             {
-                KetQuaChoi ketQua = new KetQuaChoi
+                danhSach.Add(new KetQuaChoi
                 {
-                    MaKetQua = docDuLieu.GetInt32(0),
-                    TenNguoiChoi = docDuLieu.GetString(1),
-                    KichThuocBan = docDuLieu.GetInt32(2),
-                    SoLuotLat = docDuLieu.GetInt32(3),
-                    ThoiGianChoi = docDuLieu.GetInt32(4),
-                    SoCapTimDuoc = docDuLieu.GetInt32(5),
-                    DiemSo = docDuLieu.GetInt32(6),
-                    NgayChoi = docDuLieu.GetDateTime(7)
-                };
-
-                danhSach.Add(ketQua);
+                    MaKetQua = doc.GetInt32(0),
+                    TenNguoiChoi = doc.GetString(1),
+                    KichThuocBan = doc.GetInt32(2),
+                    SoLuotLat = doc.GetInt32(3),
+                    ThoiGianChoi = doc.GetInt32(4),
+                    SoCapTimDuoc = doc.GetInt32(5),
+                    DiemSo = doc.GetInt32(6),
+                    NgayChoi = doc.GetDateTime(7).ToLocalTime()
+                });
             }
 
             return danhSach;
         }
-        // Top 10 ván có thành tích tốt nhất trong một chế độ, trên toàn bộ bảng.
-        // Khóa chính là tiêu chí cuối để thứ tự ổn định khi mọi thành tích bằng nhau.
+
         public async Task<List<HangXepHang>> LayBangXepHangAsync(int kichThuocBan)
         {
             if (kichThuocBan is < 2 or > 6)
                 throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
 
             const string sql = @"
-                SELECT TOP (10) MaKetQua, TenNguoiChoi, KichThuocBan,
-                    SoLuotLat, ThoiGianChoi, SoCapTimDuoc, DiemSo, NgayChoi
-                FROM dbo.KetQuaChoi
-                WHERE KichThuocBan = @KichThuocBan
-                ORDER BY DiemSo DESC, ThoiGianChoi ASC, SoLuotLat ASC, MaKetQua ASC;";
+                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                       thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi
+                FROM public.ket_qua_choi
+                WHERE kich_thuoc_ban = @KichThuocBan
+                ORDER BY diem_so DESC, thoi_gian_choi ASC, so_luot_lat ASC, ma_ket_qua ASC
+                LIMIT 10;";
 
-            List<HangXepHang> danhSach = new();
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            var danhSach = new List<HangXepHang>();
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
-            using SqlCommand lenh = new SqlCommand(sql, ketNoi);
-            lenh.Parameters.Add("@KichThuocBan", SqlDbType.Int).Value = kichThuocBan;
-            using SqlDataReader doc = await lenh.ExecuteReaderAsync();
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+            lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
+
+            await using var doc = await lenh.ExecuteReaderAsync();
             while (await doc.ReadAsync())
             {
                 danhSach.Add(new HangXepHang
@@ -157,29 +112,32 @@ namespace TroChoiLatHinh.DuLieu
                     ThoiGianChoi = doc.GetInt32(4),
                     SoCapTimDuoc = doc.GetInt32(5),
                     DiemSo = doc.GetInt32(6),
-                    NgayChoi = doc.GetDateTime(7)
+                    NgayChoi = doc.GetDateTime(7).ToLocalTime()
                 });
             }
+
             return danhSach;
         }
 
-        // Tổng hợp toàn bộ kết quả hợp lệ; luôn trả về đủ 5 chế độ, kể cả khi chưa có ván.
         public async Task<List<ThongKeCheDo>> LayThongKeAsync()
         {
             const string sql = @"
-                SELECT c.KichThuocBan, COUNT_BIG(k.MaKetQua) AS SoVanChoi,
-                    COALESCE(SUM(CAST(k.DiemSo AS BIGINT)), 0) AS TongDiem,
-                    COALESCE(SUM(CAST(k.ThoiGianChoi AS BIGINT)), 0) AS TongThoiGian,
-                    MAX(k.DiemSo) AS DiemCaoNhat
-                FROM (VALUES (2), (3), (4), (5), (6)) AS c(KichThuocBan)
-                LEFT JOIN dbo.KetQuaChoi AS k ON k.KichThuocBan = c.KichThuocBan
-                GROUP BY c.KichThuocBan
-                ORDER BY c.KichThuocBan;";
-            List<ThongKeCheDo> danhSach = new();
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+                SELECT c.kich_thuoc_ban,
+                       COUNT(k.ma_ket_qua) AS so_van_choi,
+                       COALESCE(SUM(k.diem_so), 0)::BIGINT AS tong_diem,
+                       COALESCE(SUM(k.thoi_gian_choi), 0)::BIGINT AS tong_thoi_gian,
+                       MAX(k.diem_so) AS diem_cao_nhat
+                FROM (VALUES (2), (3), (4), (5), (6)) AS c(kich_thuoc_ban)
+                LEFT JOIN public.ket_qua_choi AS k ON k.kich_thuoc_ban = c.kich_thuoc_ban
+                GROUP BY c.kich_thuoc_ban
+                ORDER BY c.kich_thuoc_ban;";
+
+            var danhSach = new List<ThongKeCheDo>();
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
-            using SqlCommand lenh = new SqlCommand(sql, ketNoi);
-            using SqlDataReader doc = await lenh.ExecuteReaderAsync();
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+
+            await using var doc = await lenh.ExecuteReaderAsync();
             while (await doc.ReadAsync())
             {
                 danhSach.Add(new ThongKeCheDo
@@ -191,34 +149,39 @@ namespace TroChoiLatHinh.DuLieu
                     DiemCaoNhat = doc.IsDBNull(4) ? null : doc.GetInt32(4)
                 });
             }
+
             return danhSach;
         }
 
-        // UPDATE: chỉ cho phép sửa tên, không thay đổi thành tích.
         public async Task<bool> CapNhatTenNguoiChoiAsync(int maKetQua, string tenMoi)
         {
             tenMoi = tenMoi.Trim();
             if (tenMoi.Length == 0 || tenMoi.Length > 50)
                 throw new ArgumentException("Tên người chơi phải từ 1 đến 50 ký tự.");
 
-            const string sql = @"UPDATE dbo.KetQuaChoi
-                SET TenNguoiChoi = @TenNguoiChoi WHERE MaKetQua = @MaKetQua;";
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            const string sql = @"
+                UPDATE public.ket_qua_choi
+                SET ten_nguoi_choi = @TenNguoiChoi
+                WHERE ma_ket_qua = @MaKetQua;";
+
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
-            using SqlCommand lenh = new SqlCommand(sql, ketNoi);
-            lenh.Parameters.Add("@TenNguoiChoi", SqlDbType.NVarChar, 50).Value = tenMoi;
-            lenh.Parameters.Add("@MaKetQua", SqlDbType.Int).Value = maKetQua;
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+            lenh.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = tenMoi;
+            lenh.Parameters.Add("@MaKetQua", NpgsqlDbType.Integer).Value = maKetQua;
+
             return await lenh.ExecuteNonQueryAsync() == 1;
         }
 
-        // DELETE: xóa đúng bản ghi đã chọn bằng khóa chính.
         public async Task<bool> XoaKetQuaAsync(int maKetQua)
         {
-            const string sql = "DELETE FROM dbo.KetQuaChoi WHERE MaKetQua = @MaKetQua;";
-            using SqlConnection ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            const string sql = "DELETE FROM public.ket_qua_choi WHERE ma_ket_qua = @MaKetQua;";
+
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
             await ketNoi.OpenAsync();
-            using SqlCommand lenh = new SqlCommand(sql, ketNoi);
-            lenh.Parameters.Add("@MaKetQua", SqlDbType.Int).Value = maKetQua;
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+            lenh.Parameters.Add("@MaKetQua", NpgsqlDbType.Integer).Value = maKetQua;
+
             return await lenh.ExecuteNonQueryAsync() == 1;
         }
     }

@@ -28,7 +28,7 @@
                         <TextBlock Text="📋 LỊCH SỬ CHƠI"
                                    Style="{StaticResource TieuDeLon}"
                                    FontSize="25"/>
-                        <TextBlock Text="Các kết quả đã lưu trong SQL Server"
+                        <TextBlock Text="Các kết quả đã lưu trên Supabase"
                                    Style="{StaticResource MoTa}"/>
                     </StackPanel>
                 </DockPanel>

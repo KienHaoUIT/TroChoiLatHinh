@@ -89,6 +89,7 @@ namespace TroChoiLatHinh.ViewModel
             LaManHinhKetQua = false;
             LaManHinhLichSu = false;
             LaManHinhThongKe = false;
+            LaManHinhDauOnline = false;
             LaManHinhBangXepHang = true;
             _nhacNen.PhatNgauNhien();
             await TaiBangXepHangAsync();
@@ -110,7 +111,7 @@ namespace TroChoiLatHinh.ViewModel
             }
             catch (Exception loi)
             {
-                ThongBaoBangXepHang = "Không tải được bảng xếp hạng. Hãy kiểm tra SQL Server và thử Làm mới. Chi tiết: " + loi.Message;
+                ThongBaoBangXepHang = "Không tải được bảng xếp hạng. Hãy kiểm tra kết nối Supabase và thử Làm mới. Chi tiết: " + loi.Message;
             }
             finally { DangTaiBangXepHang = false; }
         }

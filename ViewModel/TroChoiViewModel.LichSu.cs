@@ -77,6 +77,7 @@ namespace TroChoiLatHinh.ViewModel
                 _dangLuuKetQua = value;
                 OnPropertyChanged();
                 ChoiLaiCommand.CapNhatTrangThai();
+                MoDauOnlineCommand?.CapNhatTrangThai();
                 XemLichSuCommand.CapNhatTrangThai();
                 XemBangXepHangCommand.CapNhatTrangThai();
                 XemThongKeCommand.CapNhatTrangThai();
@@ -136,6 +137,7 @@ namespace TroChoiLatHinh.ViewModel
             LaManHinhKetQua = false;
             LaManHinhBangXepHang = false;
             LaManHinhThongKe = false;
+            LaManHinhDauOnline = false;
             LaManHinhLichSu = true;
             _nhacNen.PhatNgauNhien();
             await LamMoiLichSuAsync();
