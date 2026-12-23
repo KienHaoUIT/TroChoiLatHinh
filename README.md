@@ -47,12 +47,12 @@
 ## 3. Kiến trúc MVVM & Luồng phụ thuộc
 
 ```mermaid
-flowchart LR
-    View["View (8 UserControl XAML)<br/>Chỉ Binding & Command"] --> VM["ViewModel (TroChoiViewModel)<br/>Trạng thái, Đồng hồ, Điều hướng"]
-    VM --> DV["DichVu<br/>Chia bài, Tính điểm, Tải ảnh"]
-    VM --> DL["DuLieu (Npgsql async)<br/>KhoKetQua, KhoPhongDau"]
-    VM --> GD["GiaoDien & Âm thanh<br/>Theme Sáng/Tối, Pháo giấy, Nhạc"]
-    DL --> DB[("Supabase PostgreSQL<br/>ket_qua_choi • phong_dau")]
+flowchart TD
+    View["View (8 UserControl XAML) - Chỉ Binding và Command"] --> VM["ViewModel (TroChoiViewModel) - Trạng thái, Đồng hồ, Điều hướng"]
+    VM --> DV["DichVu - Chia bài, Tính điểm, Tải ảnh"]
+    VM --> DL["DuLieu (Npgsql async) - KhoKetQua, KhoPhongDau"]
+    VM --> GD["GiaoDien và Âm thanh - Theme Sáng/Tối, Pháo giấy, Nhạc"]
+    DL --> DB[("Supabase PostgreSQL - ket_qua_choi, phong_dau")]
 ```
 
 - **Phụ thuộc một chiều:** `View` chỉ giao tiếp với `ViewModel` qua `Binding` và `ICommand`, tuyệt đối không gọi trực tiếp cơ sở dữ liệu hay xử lý nghiệp vụ trong code-behind.
@@ -176,19 +176,38 @@ Mỗi màn hình là một `UserControl` độc lập (gồm cặp `.xaml` bố 
 
 ---
 
-## 6. Hướng dẫn cài đặt và chạy dự án
+## 6. Hướng dẫn cài đặt và chạy dự án (từ đầu cho người mới)
 
-### Yêu cầu môi trường
-- **Hệ điều hành:** Windows 10 / 11
-- **SDK:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (có workload Windows Desktop / WPF)
-- **IDE (khuyên dùng):** Visual Studio 2022 trở lên (workload *.NET desktop development*)
+Dự án đã kết nối sẵn cơ sở dữ liệu đám mây **Supabase** trong `appsettings.json`, nên bạn **không cần cài đặt thêm SQL hay cấu hình database**. Chỉ cần làm lần lượt các bước sau trên máy **Windows 10 / 11**:
 
-### Chạy dự án
-Dự án đã cấu hình sẵn kết nối đám mây Supabase trong `appsettings.json`, không cần cài đặt thêm cơ sở dữ liệu cục bộ:
+### Bước 1 — Cài đặt Git và .NET 10 SDK (chỉ làm 1 lần nếu máy chưa có)
+1. **Cài Git:** tải bộ cài tại https://git-scm.com/downloads/win → mở file vừa tải và nhấn **Next** mặc định cho đến khi hoàn tất.
+2. **Cài .NET 10 SDK:** tải bản **Windows x64 Installer** tại https://dotnet.microsoft.com/download/dotnet/10.0 → mở lên và nhấn **Install**.
 
-- **Bằng Visual Studio:** mở `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) → nhấn **F5**.
-- **Bằng PowerShell / Terminal** (tại thư mục dự án):
-  ```powershell
-  dotnet restore .\TroChoiLatHinh.csproj
-  dotnet run --project .\TroChoiLatHinh.csproj
-  ```
+*(Sau khi cài xong, nếu đang mở sẵn cửa sổ Terminal/PowerShell thì hãy tắt đi mở lại để Windows nhận lệnh `git` và `dotnet`.)*
+
+### Bước 2 — Mở PowerShell và tạo thư mục chứa dự án
+1. Nhấn phím **Windows** trên bàn phím, gõ **`PowerShell`**, rồi nhấn **Enter**.
+2. Copy và dán 2 lệnh sau vào cửa sổ PowerShell (nhấn **Enter**) để tạo một thư mục mới ở ổ `C:\` và đi vào thư mục đó:
+   ```powershell
+   mkdir C:\ProjectGame
+   cd C:\ProjectGame
+   ```
+   *(Lưu ý: nên đặt đường dẫn gọn, không dấu và không khoảng trắng như `C:\ProjectGame` để tránh lỗi đường dẫn trên dòng lệnh.)*
+
+### Bước 3 — Tải mã nguồn từ GitHub về máy (`git clone`)
+Chạy tiếp 2 lệnh sau để kéo toàn bộ dự án về và di chuyển vào bên trong thư mục mã nguồn:
+```powershell
+git clone https://github.com/KienHaoUIT/TroChoiLatHinh.git
+cd TroChoiLatHinh
+```
+
+### Bước 4 — Chạy trò chơi
+Chạy 2 lệnh dưới đây để tải thư viện cần thiết và mở game:
+```powershell
+dotnet restore .\TroChoiLatHinh.csproj
+dotnet run --project .\TroChoiLatHinh.csproj
+```
+Chờ vài giây cho lần biên dịch đầu tiên, cửa sổ trò chơi **Animal Memory Game** sẽ tự động hiện lên!
+
+> **Mẹo (nếu máy bạn có cài Visual Studio 2022+):** sau khi xong **Bước 3**, bạn cũng có thể mở thư mục `C:\ProjectGame\TroChoiLatHinh`, nhấp đúp vào file `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) rồi nhấn phím **F5** để chạy game.
