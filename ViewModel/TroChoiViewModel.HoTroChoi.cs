@@ -255,9 +255,9 @@ namespace TroChoiLatHinh.ViewModel
         private static int LayThoiGianShowSomMs(int kichThuocBan) => kichThuocBan switch
         {
             3 => 500,
-            4 => 1500,
-            5 => 2000,
-            6 => 2500,
+            4 => 1000,
+            5 => 1500,
+            6 => 2000,
             _ => 0
         };
 
