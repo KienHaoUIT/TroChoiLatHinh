@@ -326,16 +326,25 @@
                                     </Border>
                                 </UniformGrid>
 
-                                <UniformGrid Columns="2" Rows="1" Margin="-5,0">
-                                    <Button Content="⚔  ĐẤU VÁN MỚI"
-                                            Command="{Binding DauLaiOnlineCommand}"
+                                <UniformGrid Columns="3" Rows="1" Margin="-4,0">
+                                    <Button Content="{Binding NhanNutTaiDau}"
+                                            Command="{Binding TaiDauOnlineCommand}"
                                             Style="{StaticResource NutDau1v1}"
-                                            Margin="5,0"
+                                            FontSize="13.5" Padding="6,10"
+                                            Margin="4,0"
+                                            Height="45"
+                                            ToolTip="Tái đấu ngay với đối thủ trong cùng mã phòng"/>
+                                    <Button Content="🏠  PHÒNG MỚI"
+                                            Command="{Binding DauLaiOnlineCommand}"
+                                            Style="{StaticResource NutChinh}"
+                                            FontSize="13.5" Padding="6,10"
+                                            Margin="4,0"
                                             Height="45"/>
-                                    <Button Content="🏠  VỀ TRANG CHỦ"
+                                    <Button Content="⌂  TRANG CHỦ"
                                             Command="{Binding VeTrangChuCommand}"
-                                            Style="{StaticResource NutMint}"
-                                            Margin="5,0"
+                                            Style="{StaticResource NutPhu}"
+                                            FontSize="13.5" Padding="6,10"
+                                            Margin="4,0"
                                             Height="45"/>
                                 </UniformGrid>
                             </StackPanel>

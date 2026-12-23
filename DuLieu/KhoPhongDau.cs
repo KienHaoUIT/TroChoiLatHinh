@@ -206,6 +206,76 @@ namespace TroChoiLatHinh.DuLieu
             await lenh.ExecuteNonQueryAsync();
         }
 
+        // Tái đấu trong cùng mã phòng: người bấm trước đặt lại phòng về 'cho', người bấm sau vào thẳng 'dang_choi'.
+        public async Task<(PhongDau? Phong, bool LaNguoi1)> TaiDauAsync(
+            string maPhong, string tenNguoiChoi, int kichThuocBan, int seedMoi)
+        {
+            maPhong = maPhong.Trim();
+            tenNguoiChoi = tenNguoiChoi.Trim();
+            if (maPhong.Length != 6)
+                throw new ArgumentException("Mã phòng phải gồm đúng 6 chữ số.");
+            if (tenNguoiChoi.Length is 0 or > 50)
+                throw new ArgumentException("Tên người chơi phải từ 1 đến 50 ký tự.");
+            if (kichThuocBan is < 2 or > 6)
+                throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
+
+            string sqlDatLai = $@"
+                UPDATE public.phong_dau
+                SET trang_thai = 'cho',
+                    kich_thuoc_ban = @KichThuocBan,
+                    seed_ban = @SeedMoi,
+                    ten_nguoi_1 = @TenNguoiChoi,
+                    so_cap_1 = 0,
+                    so_luot_1 = 0,
+                    thoi_gian_ms_1 = NULL,
+                    bo_cuoc_1 = false,
+                    ten_nguoi_2 = NULL,
+                    so_cap_2 = 0,
+                    so_luot_2 = 0,
+                    thoi_gian_ms_2 = NULL,
+                    bo_cuoc_2 = false,
+                    nguoi_thang = NULL,
+                    nguoi_thua = NULL,
+                    ngay_tao = now()
+                WHERE ma_phong = @MaPhong
+                  AND trang_thai = 'ket_thuc'
+                RETURNING {CotPhong};";
+
+            string sqlThamGia = $@"
+                UPDATE public.phong_dau
+                SET ten_nguoi_2 = @TenNguoiChoi,
+                    trang_thai = 'dang_choi'
+                WHERE ma_phong = @MaPhong
+                  AND trang_thai = 'cho'
+                  AND ten_nguoi_2 IS NULL
+                RETURNING {CotPhong};";
+
+            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
+            await ketNoi.OpenAsync();
+
+            await using (var lenhDatLai = new NpgsqlCommand(sqlDatLai, ketNoi))
+            {
+                lenhDatLai.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong;
+                lenhDatLai.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = tenNguoiChoi;
+                lenhDatLai.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
+                lenhDatLai.Parameters.Add("@SeedMoi", NpgsqlDbType.Integer).Value = seedMoi;
+
+                await using var doc = await lenhDatLai.ExecuteReaderAsync();
+                if (await doc.ReadAsync()) return (DocPhong(doc), true);
+            }
+
+            await using (var lenhThamGia = new NpgsqlCommand(sqlThamGia, ketNoi))
+            {
+                lenhThamGia.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong;
+                lenhThamGia.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = tenNguoiChoi;
+
+                await using var doc = await lenhThamGia.ExecuteReaderAsync();
+                if (await doc.ReadAsync()) return (DocPhong(doc), false);
+            }
+
+            return (null, false);
+        }
+
         private static PhongDau DocPhong(NpgsqlDataReader doc) => new()
         {
             MaPhong = doc.GetString(0),
