@@ -16,6 +16,16 @@ namespace TroChoiLatHinh.ViewModel
         private readonly DispatcherTimer _dongHoCombo = new();
         private readonly DispatcherTimer _dongHoShowSom = new();
         private readonly DispatcherTimer _dongHoDoiCho = new();
+        private readonly DispatcherTimer _dongHoIntroTrumCuoi = new();
+        private static readonly string[] CacLoiChucKinhDi =
+        {
+            "Cánh cửa đã khóa chặt... Không gợi ý. Không thể dừng lại.\nChúc bạn may mắn... sống sót qua 36 lá bài này! 👁️",
+            "Đừng chớp mắt... những lá bài đang âm thầm đổi chỗ trong bóng tối.\nChúc bạn may mắn... nếu trí nhớ của bạn đủ mạnh! 🩸",
+            "Mọi sai lầm đều phải trả giá bằng thời gian...\nChúc bạn may mắn... kẻ thách thức Trùm Cuối! ☠️",
+            "Đồng hồ sắp đếm ngược. Không còn đường lui nữa rồi...\nChúc bạn may mắn... hy vọng bạn không phát điên trước khi hết giờ! 🕯️"
+        };
+        private bool _dangIntroTrumCuoi;
+        private string _loiChucKinhDi = string.Empty;
         private LaBai[] _capGoiY = Array.Empty<LaBai>();
         private LaBai[] _cacLaBiDoiCho = Array.Empty<LaBai>();
         private bool _hienCanhBaoDoiCho;
@@ -237,6 +247,8 @@ namespace TroChoiLatHinh.ViewModel
             OnPropertyChanged(nameof(TomTatTimeAttack));
         }
 
+        public bool DangIntroTrumCuoi => _dangIntroTrumCuoi;
+        public string LoiChucKinhDi => _loiChucKinhDi;
         public bool DangShowSom => _dangShowSom;
         public string ThongBaoShowSom => _thongBaoShowSom;
 
@@ -250,6 +262,35 @@ namespace TroChoiLatHinh.ViewModel
         };
 
         private void BatDauDongHoHoacShowSom()
+        {
+            if (LaTimeAttackTrumCuoi)
+            {
+                _dangIntroTrumCuoi = true;
+                _loiChucKinhDi = CacLoiChucKinhDi[_ngauNhien.Next(CacLoiChucKinhDi.Length)];
+                OnPropertyChanged(nameof(DangIntroTrumCuoi));
+                OnPropertyChanged(nameof(LoiChucKinhDi));
+
+                _dongHoIntroTrumCuoi.Stop();
+                _dongHoIntroTrumCuoi.Interval = TimeSpan.FromMilliseconds(BatHieuUngChuyenDong ? 2600 : 1800);
+                _dongHoIntroTrumCuoi.Start();
+                CapNhatLenhChoi();
+                return;
+            }
+
+            BatDauShowSomHoacDongHo();
+        }
+
+        private void DongHoIntroTrumCuoi_Tick(object? sender, EventArgs e)
+        {
+            _dongHoIntroTrumCuoi.Stop();
+            if (_daDong || !LaManHinhChoi || !_dangIntroTrumCuoi) return;
+
+            _dangIntroTrumCuoi = false;
+            OnPropertyChanged(nameof(DangIntroTrumCuoi));
+            BatDauShowSomHoacDongHo();
+        }
+
+        private void BatDauShowSomHoacDongHo()
         {
             int thoiGianMs = (DangDauOnline || BatShowSom)
                 ? (LaTimeAttackTrumCuoi ? 1500 : LayThoiGianShowSomMs(KichThuocBan))
@@ -269,6 +310,8 @@ namespace TroChoiLatHinh.ViewModel
             {
                 if (!bai.LaTrangTri) bai.DaLat = true;
             }
+            OnPropertyChanged(nameof(DangIntroTrumCuoi));
+            OnPropertyChanged(nameof(LoiChucKinhDi));
             OnPropertyChanged(nameof(DangShowSom));
             OnPropertyChanged(nameof(ThongBaoShowSom));
 
@@ -300,6 +343,8 @@ namespace TroChoiLatHinh.ViewModel
 
             _dangShowSom = false;
             _dangDongShowSom = false;
+            OnPropertyChanged(nameof(DangIntroTrumCuoi));
+            OnPropertyChanged(nameof(LoiChucKinhDi));
             OnPropertyChanged(nameof(DangShowSom));
             _thoiGianHoatDong.Start();
             _dongHo.Start();
@@ -307,7 +352,7 @@ namespace TroChoiLatHinh.ViewModel
         }
 
         private bool CoTheTamDung() => LaManHinhChoi && !_daDong && !DangLuuKetQua
-            && !DangDauOnline && !_dangTimeAttack && SoCapDaTim < SoCapCanTim && !_dangTamDung && !_dangShowSom;
+            && !DangDauOnline && !_dangTimeAttack && !_dangIntroTrumCuoi && SoCapDaTim < SoCapCanTim && !_dangTamDung && !_dangShowSom;
         private bool CoTheTiepTuc() => LaManHinhChoi && !_daDong && !DangLuuKetQua && _dangTamDung;
         private bool CoTheGoiY() => CoTheTamDung() && CoGoiYTrongVan && !_dangChoLatLai && !_dangGoiY
             && _laBaiThuNhat == null && SoGoiYConLai > 0;
@@ -318,6 +363,7 @@ namespace TroChoiLatHinh.ViewModel
             _dongHoCombo.Tick += DongHoCombo_Tick;
             _dongHoShowSom.Tick += DongHoShowSom_Tick;
             _dongHoDoiCho.Tick += DongHoDoiCho_Tick;
+            _dongHoIntroTrumCuoi.Tick += DongHoIntroTrumCuoi_Tick;
             TamDungCommand = new LenhCoBan(_ => TamDung(), _ => CoTheTamDung());
             TiepTucCommand = new LenhCoBan(_ => TiepTuc(), _ => CoTheTiepTuc());
             GoiYCommand = new LenhCoBan(_ => GoiY(), _ => CoTheGoiY());
@@ -618,11 +664,14 @@ namespace TroChoiLatHinh.ViewModel
             _dongHoCombo.Stop();
             _dongHoShowSom.Stop();
             _dongHoDoiCho.Stop();
+            _dongHoIntroTrumCuoi.Stop();
             _thoiGianHoatDong.Reset();
             UpCapGoiY();
             TatHighlightDoiCho();
             _dangGoiY = false;
             _dangDongGoiY = false;
+            _dangIntroTrumCuoi = false;
+            _loiChucKinhDi = string.Empty;
             _dangShowSom = false;
             _dangDongShowSom = false;
             _thongBaoShowSom = string.Empty;
@@ -637,6 +686,8 @@ namespace TroChoiLatHinh.ViewModel
             _thuaDoHetLuotSai = false;
             _hanGoiY = _hanLatSai = _hanCombo = _hanDoiCho = TimeSpan.Zero;
             DatTamDung(false);
+            OnPropertyChanged(nameof(DangIntroTrumCuoi));
+            OnPropertyChanged(nameof(LoiChucKinhDi));
             OnPropertyChanged(nameof(DangShowSom));
             OnPropertyChanged(nameof(ThongBaoShowSom));
             CapNhatSoGoiY();

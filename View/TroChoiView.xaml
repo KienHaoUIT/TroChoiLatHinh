@@ -191,6 +191,39 @@
                                     Style="{StaticResource NutChinh}" Padding="28,12" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
+
+                    <!-- Intro kinh dị khi vào chế độ Time Attack 6x6 (Trùm cuối) -->
+                    <Border Style="{StaticResource HieuUngIntroKinhDi}"
+                            Background="{StaticResource NenIntroKinhDi}"
+                            BorderBrush="#DC2626"
+                            BorderThickness="2"
+                            CornerRadius="14"
+                            Panel.ZIndex="6"
+                            Visibility="{Binding DangIntroTrumCuoi, Converter={StaticResource ChuyenBoolean}}">
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="28" MaxWidth="520">
+                            <TextBlock Text="💀"
+                                       Style="{StaticResource HieuUngBieuTuongKinhDi}"
+                                       FontSize="66"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,10"/>
+                            <Border Background="#38DC2626" BorderBrush="#EF4444" BorderThickness="1"
+                                    CornerRadius="10" Padding="14,5" HorizontalAlignment="Center" Margin="0,0,0,14">
+                                <TextBlock Text="⚠️  CHẾ ĐỘ TRÙM CUỐI • 6 × 6  ⚠️"
+                                           FontSize="13.5" FontWeight="Bold" Foreground="#FCA5A5"
+                                           HorizontalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="{Binding LoiChucKinhDi}"
+                                       FontSize="18.5" FontWeight="Bold"
+                                       Foreground="#FFF1F2"
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       LineHeight="28"/>
+                            <TextBlock Text="⏱ 02:10   •   ❤️ 50 LƯỢT SAI   •   👁️ THẺ SẼ TỰ TRÁO CHỖ"
+                                       FontSize="12.5" FontWeight="SemiBold"
+                                       Foreground="#F87171"
+                                       TextAlignment="Center" TextWrapping="Wrap"
+                                       Margin="0,16,0,0"/>
+                        </StackPanel>
+                    </Border>
                 </Grid>
             </Border>
 

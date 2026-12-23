@@ -101,6 +101,7 @@ namespace TroChoiLatHinh.ViewModel
                     thamSo is LaBai laBai
                     && LaManHinhChoi
                     && !_dangTamDung
+                    && !_dangIntroTrumCuoi
                     && !_dangShowSom
                     && !_dangGoiY
                     && !DangLuuKetQua
@@ -420,6 +421,7 @@ namespace TroChoiLatHinh.ViewModel
                 || _daDong
                 || DangLuuKetQua
                 || _dangTamDung
+                || _dangIntroTrumCuoi
                 || _dangShowSom
                 || _dangGoiY
                 || laBai.LaTrangTri
@@ -526,7 +528,7 @@ namespace TroChoiLatHinh.ViewModel
         // Cập nhật thời gian chơi thực tế, không tính khoảng tạm dừng.
         private void DongHo_Tick(object? sender, EventArgs e)
         {
-            if (!LaManHinhChoi || _dangTamDung || _dangShowSom || _daDong || DangLuuKetQua) return;
+            if (!LaManHinhChoi || _dangTamDung || _dangIntroTrumCuoi || _dangShowSom || _daDong || DangLuuKetQua) return;
             CapNhatThoiGian();
             if (KiemTraHetGioTimeAttack())
                 XuLyHetGioTimeAttack();
