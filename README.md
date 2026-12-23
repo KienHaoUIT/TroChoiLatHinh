@@ -183,23 +183,12 @@ Mỗi màn hình là một `UserControl` độc lập (gồm cặp `.xaml` bố 
 - **SDK:** [.NET 10 SDK](https://dotnet.microsoft.com/download) (có workload Windows Desktop / WPF)
 - **IDE (khuyên dùng):** Visual Studio 2022 trở lên (workload *.NET desktop development*)
 
-### Cách 1 — Chạy ngay với cơ sở dữ liệu đám mây có sẵn
-1. Mở `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) bằng Visual Studio.
-2. Nhấn **F5** (Visual Studio tự restore gói `Npgsql` và kết nối Supabase qua `appsettings.json`).
+### Chạy dự án
+Dự án đã cấu hình sẵn kết nối đám mây Supabase trong `appsettings.json`, không cần cài đặt thêm cơ sở dữ liệu cục bộ:
 
-Hoặc chạy bằng PowerShell tại thư mục dự án:
-```powershell
-dotnet restore .\TroChoiLatHinh.csproj
-dotnet run --project .\TroChoiLatHinh.csproj
-```
-
-### Cách 2 — Cấu hình Supabase riêng (tùy chọn)
-1. Mở **Supabase SQL Editor**, dán và chạy toàn bộ file `CoSoDuLieu/CoSoDuLieu.sql`.
-2. Tạo file `appsettings.local.json` tại thư mục gốc dự án (file này được ưu tiên hơn `appsettings.json` và đã nằm trong `.gitignore`):
-   ```json
-   {
-     "ConnectionStrings": {
-       "AnimalMemoryDB": "Host=<HOST>;Port=5432;Database=postgres;Username=<USER>;Password=<PASSWORD>;SSL Mode=Require;Trust Server Certificate=true"
-     }
-   }
-   ```
+- **Bằng Visual Studio:** mở `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) → nhấn **F5**.
+- **Bằng PowerShell / Terminal** (tại thư mục dự án):
+  ```powershell
+  dotnet restore .\TroChoiLatHinh.csproj
+  dotnet run --project .\TroChoiLatHinh.csproj
+  ```
