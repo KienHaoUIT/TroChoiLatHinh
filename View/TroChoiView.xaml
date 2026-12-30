@@ -55,10 +55,16 @@
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock Text="🐾 CẶP ĐÃ TÌM" FontSize="11.5" FontWeight="SemiBold"
                                Foreground="{DynamicResource MauChuPhu}" HorizontalAlignment="Center"/>
-                    <TextBlock FontSize="24" FontWeight="Bold"
+                    <TextBlock FontSize="23" FontWeight="Bold"
                                Foreground="{DynamicResource MauChuNhan}" HorizontalAlignment="Center">
                         <Run Text="{Binding SoCapDaTim, Mode=OneWay}"/><Run Text="/" FontWeight="Normal" Foreground="{DynamicResource MauChuPhu}"/><Run Text="{Binding SoCapCanTim, Mode=OneWay}"/>
                     </TextBlock>
+                    <ProgressBar Height="4" Width="130" Margin="0,3,0,0"
+                                 Minimum="0" Maximum="{Binding SoCapCanTim, Mode=OneWay}"
+                                 Value="{Binding SoCapDaTim, Mode=OneWay}"
+                                 Foreground="{DynamicResource MauTienDo}"
+                                 Background="{DynamicResource MauThanhTienDo}"
+                                 BorderThickness="0"/>
                 </StackPanel>
             </Border>
 
@@ -217,7 +223,7 @@
                                        Foreground="#FFF1F2"
                                        TextAlignment="Center" TextWrapping="Wrap"
                                        LineHeight="28"/>
-                            <TextBlock Text="⏱ 02:10   •   ❤️ 50 LƯỢT SAI   •   👁️ THẺ SẼ TỰ TRÁO CHỖ"
+                            <TextBlock Text="{Binding ThongTinIntroTrumCuoi}"
                                        FontSize="12.5" FontWeight="SemiBold"
                                        Foreground="#F87171"
                                        TextAlignment="Center" TextWrapping="Wrap"

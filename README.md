@@ -18,7 +18,7 @@
    - 5 kích thước bàn: `2×2` (2 cặp), `3×3` (4 cặp + 1 ô trang trí giữa bàn), `4×4` (8 cặp), `5×5` (12 cặp + 1 ô trang trí), `6×6` (18 cặp).
    - Hỗ trợ **Tạm dừng** (che bàn, dừng `Stopwatch` chính xác tới từng mili-giây) và **Gợi ý** (mở 1 cặp chưa ghép trong `1.2s`, tối đa 3 lần/ván, `-50` điểm/lần).
 2. **Time Attack (Chạy đua thời gian):**
-   - Đếm ngược thời gian (`2×2`: `12s` • `3×3`: `25s` • `4×4`: `50s` • `5×5`: `85s` • `6×6`: `02:10`), ghép đúng được cộng thêm giây; không gợi ý, không tạm dừng.
+   - Đếm ngược thời gian (`2×2`: `12s` • `3×3`: `25s` • `4×4`: `50s` • `5×5`: `85s` • `6×6`: `02:20`), ghép đúng được cộng thêm giây; không gợi ý, không tạm dừng.
    - Giới hạn số lượt sai tối đa (`2×2`: `4` • `3×3`: `10` • `4×4`: `20` • `5×5`: `35` • `6×6`: `50` lần) — hết giờ hoặc hết lượt sai đều thua ngay.
    - **Cơ chế Troll (`4×4` trở lên):** cứ mỗi **12 lá ghép đúng** (6 cặp), hệ thống tự chọn 4 thẻ đang úp, tráo đổi vị trí cho nhau và phát sáng viền tím cảnh báo trong `4s`.
    - **👑 Chế độ `6×6` Trùm cuối:** hiệu ứng lửa cháy quanh nút Time Attack ở trang chủ + Intro mở màn kịch tính; cặp thẻ đã ghép tự mờ biến mất khỏi bàn; lộ mặt sai chỉ `0.5s`; chỉ cộng giờ khi đạt **Combo (`+2.5s`)**; sai 2 lần liên tiếp bị phạt `-1s`, sai 4 lần liên tiếp bị tráo phạt 2 thẻ.

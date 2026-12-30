@@ -50,6 +50,7 @@ namespace TroChoiLatHinh.GiaoDien
             ("MauTrangTriChu", "#8DA5B6", "#8EA6BC"),
             ("MauVienChon", "#3577AE", "#7CC0F0"),
             ("MauChonDong", "#3875A8", "#356B99"),
+            ("MauNenIconThe", "#80FFFFFF", "#26FFFFFF"),
         };
 
         // Được gọi trên UI thread từ ViewModel cài đặt.

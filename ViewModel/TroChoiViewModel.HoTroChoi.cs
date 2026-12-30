@@ -249,6 +249,8 @@ namespace TroChoiLatHinh.ViewModel
 
         public bool DangIntroTrumCuoi => _dangIntroTrumCuoi;
         public string LoiChucKinhDi => _loiChucKinhDi;
+        public string ThongTinIntroTrumCuoi =>
+            $"⏱ {TimeSpan.FromSeconds(LayGioiHanTimeAttack(6)):mm\\:ss}   •   ❤️ {LayGioiHanLanSai(6)} LƯỢT SAI   •   👁️ THẺ SẼ TỰ TRÁO CHỖ";
         public bool DangShowSom => _dangShowSom;
         public string ThongBaoShowSom => _thongBaoShowSom;
 
@@ -401,6 +403,8 @@ namespace TroChoiLatHinh.ViewModel
 
         private void GhiNhanGhepDungCombo()
         {
+            if (KiemTraHetGioTimeAttack()) return;
+
             _chuoiCombo++;
             if (_chuoiCombo > _comboCaoNhat) _comboCaoNhat = _chuoiCombo;
             if (LaTimeAttackTrumCuoi)

@@ -19,6 +19,13 @@ namespace TroChoiLatHinh.ViewModel
                 new(6, "6 × 6 - Chiến thần")
             };
 
+        public IReadOnlyList<KeyValuePair<string, string>> CacLoaiCheDoXepHang { get; } =
+            new List<KeyValuePair<string, string>>
+            {
+                new("classic", "🎮 Classic"),
+                new("time_attack", "⚡ Time Attack")
+            };
+
         private int _cheDoXepHang = 2;
         public int CheDoXepHang
         {
@@ -34,7 +41,23 @@ namespace TroChoiLatHinh.ViewModel
             }
         }
 
-        public string TieuDeXepHang => $"TOP 10 • {CheDoXepHang} × {CheDoXepHang}";
+        private string _loaiCheDoXepHang = "classic";
+        public string LoaiCheDoXepHang
+        {
+            get => _loaiCheDoXepHang;
+            set
+            {
+                string chuan = value == "time_attack" ? "time_attack" : "classic";
+                if (_loaiCheDoXepHang == chuan || DangTaiBangXepHang) return;
+                _loaiCheDoXepHang = chuan;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(TieuDeXepHang));
+                if (LaManHinhBangXepHang) _ = TaiBangXepHangAsync();
+            }
+        }
+
+        public string TieuDeXepHang =>
+            $"TOP 10 • {(LoaiCheDoXepHang == "time_attack" ? "Time Attack" : "Classic")} • {CheDoXepHang} × {CheDoXepHang}";
 
         private bool _dangTaiBangXepHang;
         public bool DangTaiBangXepHang
@@ -72,6 +95,7 @@ namespace TroChoiLatHinh.ViewModel
         {
             if (DangTaiBangXepHang || DangTaiLichSu || DangLuuKetQua) return;
             CheDoXepHang = KichThuocBan;
+            LoaiCheDoXepHang = _dangTimeAttack ? "time_attack" : "classic";
             ChuyenManHinh(ManHinh.BangXepHang);
             await TaiBangXepHangAsync();
         }
@@ -84,7 +108,7 @@ namespace TroChoiLatHinh.ViewModel
             ThongBaoBangXepHang = "Đang tải bảng xếp hạng...";
             try
             {
-                var danhSach = await _khoKetQua.LayBangXepHangAsync(CheDoXepHang);
+                var danhSach = await _khoKetQua.LayBangXepHangAsync(CheDoXepHang, LoaiCheDoXepHang);
                 foreach (var item in danhSach) DanhSachXepHang.Add(item);
                 ThongBaoBangXepHang = danhSach.Count == 0
                     ? "Chưa có kết quả ở chế độ này. Hãy hoàn thành một ván chơi!"

@@ -8,8 +8,11 @@ namespace TroChoiLatHinh.MoHinh
         // Tên người chơi.
         public string TenNguoiChoi { get; set; } = string.Empty;
 
-        // Kích thước bàn: 2 hoặc 3.
+        // Kích thước bàn: 2 đến 6.
         public int KichThuocBan { get; set; }
+
+        // Loại chế độ chơi: "classic" hoặc "time_attack".
+        public string LoaiCheDo { get; set; } = "classic";
 
         // Tổng số lượt lật hai lá bài.
         public int SoLuotLat { get; set; }
@@ -28,6 +31,8 @@ namespace TroChoiLatHinh.MoHinh
 
         // Hiển thị chế độ chơi trong bảng lịch sử.
         public string CheDoHienThi => $"{KichThuocBan} × {KichThuocBan}";
+
+        public string LoaiCheDoHienThi => LoaiCheDo == "time_attack" ? "⚡ Time Attack" : "🎮 Classic";
 
         public string ThoiGianHienThi =>
             TimeSpan.FromSeconds(ThoiGianChoi).ToString(@"mm\:ss");

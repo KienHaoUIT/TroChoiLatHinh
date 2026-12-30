@@ -16,6 +16,9 @@ namespace TroChoiLatHinh.ViewModel
         public LenhCoBan LuuCaiDatCommand { get; private set; } = null!;
         public LenhCoBan KhoiPhucCaiDatCommand { get; private set; } = null!;
         public LenhCoBan NgheThuCommand { get; private set; } = null!;
+        public LenhCoBan DoiGiaoDienNhanhCommand { get; private set; } = null!;
+
+        public string NhanNutGiaoDien => GiaoDienToi ? "☀️ Sáng" : "🌙 Tối";
 
         public string ThongBaoCaiDat
         {
@@ -30,7 +33,9 @@ namespace TroChoiLatHinh.ViewModel
                 if (value == _caiDat.GiaoDienToi) return;
                 _caiDat.GiaoDienToi = value;
                 QuanLyGiaoDien.ApDung(value);
-                OnPropertyChanged(); DanhDauCaiDat();
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(NhanNutGiaoDien));
+                DanhDauCaiDat();
             }
         }
         public bool BatNhacNen
@@ -116,6 +121,7 @@ namespace TroChoiLatHinh.ViewModel
             KhoiPhucCaiDatCommand = new LenhCoBan(_ => KhoiPhucCaiDat());
             NgheThuCommand = new LenhCoBan(_ => _amThanh.Phat("ghep-dung"),
                 _ => BatAmThanh && AmLuongHieuUng > 0);
+            DoiGiaoDienNhanhCommand = new LenhCoBan(_ => { GiaoDienToi = !GiaoDienToi; LuuCaiDat(); });
         }
 
         private void XemCaiDat()

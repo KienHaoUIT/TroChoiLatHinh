@@ -37,12 +37,17 @@
                             <Button DockPanel.Dock="Right" Content="🔄 Làm mới"
                                     Command="{Binding LamMoiBangXepHangCommand}"
                                     Style="{StaticResource NutMint}" Margin="10,0,0,0" Height="40" Padding="14,0"/>
-                            <ComboBox DockPanel.Dock="Right" Width="190" Height="40" FontSize="13.5"
+                            <ComboBox DockPanel.Dock="Right" Width="175" Height="40" FontSize="13.5" Margin="8,0,0,0"
                                       IsEnabled="{Binding CoTheThaoTacBangXepHang}"
                                       ItemsSource="{Binding CacCheDoXepHang}" DisplayMemberPath="Value"
                                       SelectedValuePath="Key" SelectedValue="{Binding CheDoXepHang, Mode=TwoWay}"/>
-                            <TextBlock Text="{Binding TieuDeXepHang}" FontSize="21" FontWeight="Bold"
-                                       Foreground="{DynamicResource MauXanhDam}" VerticalAlignment="Center"/>
+                            <ComboBox DockPanel.Dock="Right" Width="155" Height="40" FontSize="13.5"
+                                      IsEnabled="{Binding CoTheThaoTacBangXepHang}"
+                                      ItemsSource="{Binding CacLoaiCheDoXepHang}" DisplayMemberPath="Value"
+                                      SelectedValuePath="Key" SelectedValue="{Binding LoaiCheDoXepHang, Mode=TwoWay}"/>
+                            <TextBlock Text="{Binding TieuDeXepHang}" FontSize="19" FontWeight="Bold"
+                                       Foreground="{DynamicResource MauXanhDam}" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"/>
                         </DockPanel>
 
                         <TextBlock Text="Ưu tiên điểm cao → thời gian ít → số lượt lật ít. Mỗi dòng là một ván chơi."

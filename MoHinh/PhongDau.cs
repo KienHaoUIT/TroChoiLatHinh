@@ -4,6 +4,7 @@ namespace TroChoiLatHinh.MoHinh
     public class PhongDau
     {
         public string MaPhong { get; set; } = string.Empty;
+        public int MaLuot { get; set; } = 1;
         public int KichThuocBan { get; set; }
         public int SeedBan { get; set; }
         public string TrangThai { get; set; } = "cho";
@@ -13,12 +14,16 @@ namespace TroChoiLatHinh.MoHinh
         public int SoLuot1 { get; set; }
         public int? ThoiGianMs1 { get; set; }
         public bool BoCuoc1 { get; set; }
+        public bool MatKetNoi1 { get; set; }
+        public bool SanSangTaiDau1 { get; set; }
 
         public string? TenNguoi2 { get; set; }
         public int SoCap2 { get; set; }
         public int SoLuot2 { get; set; }
         public int? ThoiGianMs2 { get; set; }
         public bool BoCuoc2 { get; set; }
+        public bool MatKetNoi2 { get; set; }
+        public bool SanSangTaiDau2 { get; set; }
 
         public string? NguoiThang { get; set; }
         public string? NguoiThua { get; set; }
@@ -38,8 +43,9 @@ namespace TroChoiLatHinh.MoHinh
             return 0;
         }
 
-        public static string DinhDangThoiGian(int? thoiGianMs, bool boCuoc)
+        public static string DinhDangThoiGian(int? thoiGianMs, bool boCuoc, bool matKetNoi = false)
         {
+            if (matKetNoi) return "Mất kết nối";
             if (boCuoc) return "Bỏ cuộc";
             if (thoiGianMs is null) return "Chưa xong";
             return $"{thoiGianMs.Value / 1000.0:0.00} giây";

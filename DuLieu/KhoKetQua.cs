@@ -11,12 +11,13 @@ namespace TroChoiLatHinh.DuLieu
 
         public async Task LuuKetQuaAsync(KetQuaChoi ketQua)
         {
+            string loaiCheDo = ChuanHoaLoaiCheDo(ketQua.LoaiCheDo, choPhepRong: false);
             const string sql = @"
                 INSERT INTO public.ket_qua_choi
-                    (ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                    (ten_nguoi_choi, kich_thuoc_ban, loai_che_do, so_luot_lat,
                      thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi)
                 VALUES
-                    (@TenNguoiChoi, @KichThuocBan, @SoLuotLat,
+                    (@TenNguoiChoi, @KichThuocBan, @LoaiCheDo, @SoLuotLat,
                      @ThoiGianChoi, @SoCapTimDuoc, @DiemSo, @NgayChoi);";
 
             await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
@@ -25,6 +26,7 @@ namespace TroChoiLatHinh.DuLieu
 
             lenh.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = ketQua.TenNguoiChoi;
             lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = ketQua.KichThuocBan;
+            lenh.Parameters.Add("@LoaiCheDo", NpgsqlDbType.Text).Value = loaiCheDo;
             lenh.Parameters.Add("@SoLuotLat", NpgsqlDbType.Integer).Value = ketQua.SoLuotLat;
             lenh.Parameters.Add("@ThoiGianChoi", NpgsqlDbType.Integer).Value = ketQua.ThoiGianChoi;
             lenh.Parameters.Add("@SoCapTimDuoc", NpgsqlDbType.Integer).Value = ketQua.SoCapTimDuoc;
@@ -37,18 +39,20 @@ namespace TroChoiLatHinh.DuLieu
 
         // STRPOS(LOWER(...)) tìm chuỗi con không phân biệt hoa thường và coi % _ là ký tự thường.
         public async Task<List<KetQuaChoi>> LayDanhSachKetQuaAsync(
-            string tuKhoa = "", int kichThuocBan = 0)
+            string tuKhoa = "", int kichThuocBan = 0, string loaiCheDo = "")
         {
             const string sql = @"
-                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, loai_che_do, so_luot_lat,
                        thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi
                 FROM public.ket_qua_choi
                 WHERE (@TuKhoa = '' OR STRPOS(LOWER(ten_nguoi_choi), LOWER(@TuKhoa)) > 0)
                   AND (@KichThuocBan = 0 OR kich_thuoc_ban = @KichThuocBan)
+                  AND (@LoaiCheDo = '' OR loai_che_do = @LoaiCheDo)
                 ORDER BY ngay_choi DESC, ma_ket_qua DESC
                 LIMIT 50;";
 
             tuKhoa = tuKhoa.Trim();
+            loaiCheDo = ChuanHoaLoaiCheDo(loaiCheDo, choPhepRong: true);
             if (tuKhoa.Length > 50)
                 throw new ArgumentException("Từ khóa không được vượt quá 50 ký tự.");
             if (kichThuocBan != 0 && (kichThuocBan < 2 || kichThuocBan > 6))
@@ -60,6 +64,7 @@ namespace TroChoiLatHinh.DuLieu
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@TuKhoa", NpgsqlDbType.Text).Value = tuKhoa;
             lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
+            lenh.Parameters.Add("@LoaiCheDo", NpgsqlDbType.Text).Value = loaiCheDo;
 
             await using var doc = await lenh.ExecuteReaderAsync();
             while (await doc.ReadAsync())
@@ -69,27 +74,30 @@ namespace TroChoiLatHinh.DuLieu
                     MaKetQua = doc.GetInt32(0),
                     TenNguoiChoi = doc.GetString(1),
                     KichThuocBan = doc.GetInt32(2),
-                    SoLuotLat = doc.GetInt32(3),
-                    ThoiGianChoi = doc.GetInt32(4),
-                    SoCapTimDuoc = doc.GetInt32(5),
-                    DiemSo = doc.GetInt32(6),
-                    NgayChoi = doc.GetDateTime(7).ToLocalTime()
+                    LoaiCheDo = doc.GetString(3),
+                    SoLuotLat = doc.GetInt32(4),
+                    ThoiGianChoi = doc.GetInt32(5),
+                    SoCapTimDuoc = doc.GetInt32(6),
+                    DiemSo = doc.GetInt32(7),
+                    NgayChoi = doc.GetDateTime(8).ToLocalTime()
                 });
             }
 
             return danhSach;
         }
 
-        public async Task<List<HangXepHang>> LayBangXepHangAsync(int kichThuocBan)
+        public async Task<List<HangXepHang>> LayBangXepHangAsync(int kichThuocBan, string loaiCheDo = "classic")
         {
             if (kichThuocBan is < 2 or > 6)
                 throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
+            loaiCheDo = ChuanHoaLoaiCheDo(loaiCheDo, choPhepRong: false);
 
             const string sql = @"
-                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, so_luot_lat,
+                SELECT ma_ket_qua, ten_nguoi_choi, kich_thuoc_ban, loai_che_do, so_luot_lat,
                        thoi_gian_choi, so_cap_tim_duoc, diem_so, ngay_choi
                 FROM public.ket_qua_choi
                 WHERE kich_thuoc_ban = @KichThuocBan
+                  AND loai_che_do = @LoaiCheDo
                 ORDER BY diem_so DESC, thoi_gian_choi ASC, so_luot_lat ASC, ma_ket_qua ASC
                 LIMIT 10;";
 
@@ -98,6 +106,7 @@ namespace TroChoiLatHinh.DuLieu
             await ketNoi.OpenAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
+            lenh.Parameters.Add("@LoaiCheDo", NpgsqlDbType.Text).Value = loaiCheDo;
 
             await using var doc = await lenh.ExecuteReaderAsync();
             while (await doc.ReadAsync())
@@ -108,15 +117,26 @@ namespace TroChoiLatHinh.DuLieu
                     MaKetQua = doc.GetInt32(0),
                     TenNguoiChoi = doc.GetString(1),
                     KichThuocBan = doc.GetInt32(2),
-                    SoLuotLat = doc.GetInt32(3),
-                    ThoiGianChoi = doc.GetInt32(4),
-                    SoCapTimDuoc = doc.GetInt32(5),
-                    DiemSo = doc.GetInt32(6),
-                    NgayChoi = doc.GetDateTime(7).ToLocalTime()
+                    LoaiCheDo = doc.GetString(3),
+                    SoLuotLat = doc.GetInt32(4),
+                    ThoiGianChoi = doc.GetInt32(5),
+                    SoCapTimDuoc = doc.GetInt32(6),
+                    DiemSo = doc.GetInt32(7),
+                    NgayChoi = doc.GetDateTime(8).ToLocalTime()
                 });
             }
 
             return danhSach;
+        }
+
+        private static string ChuanHoaLoaiCheDo(string? loaiCheDo, bool choPhepRong)
+        {
+            string chuan = (loaiCheDo ?? string.Empty).Trim().ToLowerInvariant();
+            if (chuan.Length == 0)
+                return choPhepRong ? string.Empty : "classic";
+            if (chuan is "classic" or "time_attack")
+                return chuan;
+            throw new ArgumentException("Loại chế độ phải là 'classic' hoặc 'time_attack'.");
         }
 
         public async Task<List<ThongKeCheDo>> LayThongKeAsync()

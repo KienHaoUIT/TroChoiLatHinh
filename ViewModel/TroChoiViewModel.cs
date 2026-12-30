@@ -432,6 +432,13 @@ namespace TroChoiLatHinh.ViewModel
                 return;
             }
 
+            // Kiểm tra hạn Time Attack ngay trước khi nhận thao tác lật (không đợi tick 200ms).
+            if (KiemTraHetGioTimeAttack())
+            {
+                XuLyHetGioTimeAttack();
+                return;
+            }
+
             laBai.DaLat = true;
 
             // Nếu chưa có lá bài thứ nhất thì lưu lại.
@@ -449,6 +456,13 @@ namespace TroChoiLatHinh.ViewModel
             // So sánh mã cặp của hai lá bài.
             if (_laBaiThuNhat.MaCap == _laBaiThuHai.MaCap)
             {
+                // Chốt lại deadline ngay trước khi cộng thưởng thời gian hoặc xác nhận chiến thắng.
+                if (KiemTraHetGioTimeAttack())
+                {
+                    XuLyHetGioTimeAttack();
+                    return;
+                }
+
                 _laBaiThuNhat.DaGhep = true;
                 _laBaiThuHai.DaGhep = true;
 
@@ -490,6 +504,11 @@ namespace TroChoiLatHinh.ViewModel
                     XuLyHetGioTimeAttack(hetLuotSai: true);
                     return;
                 }
+                if (KiemTraHetGioTimeAttack())
+                {
+                    XuLyHetGioTimeAttack();
+                    return;
+                }
             }
 
             CapNhatLenhChoi();
@@ -500,6 +519,11 @@ namespace TroChoiLatHinh.ViewModel
         {
             _dongHoLatSai.Stop();
             if (_daDong || !LaManHinhChoi || _dangTamDung || !_dangChoLatLai || DangLuuKetQua) return;
+            if (KiemTraHetGioTimeAttack())
+            {
+                XuLyHetGioTimeAttack();
+                return;
+            }
             if (_thoiGianHoatDong.Elapsed < _hanLatSai)
             {
                 HenGioTheoHan(_dongHoLatSai, _hanLatSai);
@@ -571,6 +595,13 @@ namespace TroChoiLatHinh.ViewModel
             _thoiGianHoatDong.Stop();
             CapNhatThoiGian();
 
+            // Chặn tuyệt đối trường hợp hết giờ ngay trước thời điểm chốt thắng.
+            if (KiemTraHetGioTimeAttack())
+            {
+                XuLyHetGioTimeAttack();
+                return;
+            }
+
             // Tính điểm trước khi chuyển sang màn hình kết quả (cộng điểm thưởng combo và thời gian dư Time Attack).
             _diemThuongTimeAttack = _dangTimeAttack ? _thoiGianConLaiGiay * 5 : 0;
             DiemSo = TinhDiem.Tinh(SoLuotLat, ThoiGianGiay, DiemTruGoiY, TongDiemThuongCombo + _diemThuongTimeAttack);
@@ -583,6 +614,7 @@ namespace TroChoiLatHinh.ViewModel
             {
                 TenNguoiChoi = TenNguoiChoi,
                 KichThuocBan = KichThuocBan,
+                LoaiCheDo = _dangTimeAttack ? "time_attack" : "classic",
                 SoLuotLat = SoLuotLat,
                 ThoiGianChoi = ThoiGianGiay,
                 SoCapTimDuoc = SoCapDaTim,

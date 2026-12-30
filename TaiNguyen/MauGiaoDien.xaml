@@ -48,6 +48,7 @@
     <SolidColorBrush x:Key="MauTrangTriChu" Color="#8DA5B6"/>
     <SolidColorBrush x:Key="MauVienChon" Color="#3577AE"/>
     <SolidColorBrush x:Key="MauChonDong" Color="#3875A8"/>
+    <SolidColorBrush x:Key="MauNenIconThe" Color="#80FFFFFF"/>
 
     <!-- ====================================== -->
     <!-- 2. GRADIENT & HIỆU ỨNG NỀN            -->
@@ -1216,6 +1217,40 @@
                 </MultiDataTrigger.EnterActions>
             </MultiDataTrigger>
         </Style.Triggers>
+    </Style>
+
+    <!-- Nút gạt (Toggle Switch) hiện đại cho màn hình Cài đặt -->
+    <Style x:Key="NutGat" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource MauChu}"/>
+        <Setter Property="FontSize" Value="15.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <DockPanel LastChildFill="True">
+                        <Border x:Name="Ranh" DockPanel.Dock="Right"
+                                Width="48" Height="26" CornerRadius="13"
+                                Background="{DynamicResource MauVien}"
+                                Padding="3" VerticalAlignment="Center" Margin="12,0,0,0">
+                            <Ellipse x:Name="Cham" Width="20" Height="20" Fill="White"
+                                     HorizontalAlignment="Left"/>
+                        </Border>
+                        <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Ranh" Property="Background" Value="{DynamicResource MauXanh}"/>
+                            <Setter TargetName="Cham" Property="HorizontalAlignment" Value="Right"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- Mẫu hiển thị một lá bài, dùng chung cho mọi kích thước bàn -->

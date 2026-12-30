@@ -38,7 +38,8 @@
                         <Grid IsEnabled="{Binding CoTheThaoTacLichSu}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="165"/>
+                                <ColumnDefinition Width="155"/>
+                                <ColumnDefinition Width="155"/>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
@@ -54,15 +55,22 @@
                             </TextBox>
 
                             <ComboBox Grid.Column="1"
+                                      ItemsSource="{Binding CacLoaiCheDoLoc}"
+                                      DisplayMemberPath="Value"
+                                      SelectedValuePath="Key"
+                                      SelectedValue="{Binding LoaiCheDoLocLichSu, Mode=TwoWay}"
+                                      Height="40" FontSize="13.5" Margin="0,0,8,0"/>
+
+                            <ComboBox Grid.Column="2"
                                       ItemsSource="{Binding CacCheDoLoc}"
                                       DisplayMemberPath="Value"
                                       SelectedValuePath="Key"
                                       SelectedValue="{Binding CheDoLocLichSu, Mode=TwoWay}"
                                       Height="40" FontSize="13.5" Margin="0,0,8,0"/>
 
-                            <Button Grid.Column="2" Content="🔍 Tìm kiếm" Command="{Binding TimKiemLichSuCommand}"
+                            <Button Grid.Column="3" Content="🔍 Tìm kiếm" Command="{Binding TimKiemLichSuCommand}"
                                     Style="{StaticResource NutMint}" Height="40" Padding="15,0" Margin="0,0,8,0"/>
-                            <Button Grid.Column="3" Content="✖ Bỏ lọc" Command="{Binding XoaBoLocLichSuCommand}"
+                            <Button Grid.Column="4" Content="✖ Bỏ lọc" Command="{Binding XoaBoLocLichSuCommand}"
                                     Style="{StaticResource NutPhu}" Height="40" Padding="13,0"/>
                         </Grid>
 
@@ -110,13 +118,14 @@
                       ColumnHeaderHeight="40"
                       RowHeight="40">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="👤 Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="120" Width="*"/>
-                    <DataGridTextColumn Header="🎯 Chế độ" Binding="{Binding CheDoHienThi}" Width="95"/>
-                    <DataGridTextColumn Header="🔄 Lượt" Binding="{Binding SoLuotLat}" Width="80"/>
-                    <DataGridTextColumn Header="⏱ Thời gian" Binding="{Binding ThoiGianHienThi}" Width="105"/>
-                    <DataGridTextColumn Header="🐾 Cặp" Binding="{Binding SoCapTimDuoc}" Width="75"/>
-                    <DataGridTextColumn Header="⭐ Điểm" Binding="{Binding DiemSo}" Width="85"/>
-                    <DataGridTextColumn Header="📅 Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="155"/>
+                    <DataGridTextColumn Header="👤 Người chơi" Binding="{Binding TenNguoiChoi}" MinWidth="110" Width="*"/>
+                    <DataGridTextColumn Header="🕹 Luật chơi" Binding="{Binding LoaiCheDoHienThi}" Width="125"/>
+                    <DataGridTextColumn Header="🎯 Bàn" Binding="{Binding CheDoHienThi}" Width="80"/>
+                    <DataGridTextColumn Header="🔄 Lượt" Binding="{Binding SoLuotLat}" Width="75"/>
+                    <DataGridTextColumn Header="⏱ Thời gian" Binding="{Binding ThoiGianHienThi}" Width="95"/>
+                    <DataGridTextColumn Header="🐾 Cặp" Binding="{Binding SoCapTimDuoc}" Width="70"/>
+                    <DataGridTextColumn Header="⭐ Điểm" Binding="{Binding DiemSo}" Width="80"/>
+                    <DataGridTextColumn Header="📅 Ngày chơi" Binding="{Binding NgayChoiHienThi}" Width="145"/>
                 </DataGrid.Columns>
             </DataGrid>
 

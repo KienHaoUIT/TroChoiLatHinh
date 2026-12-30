@@ -17,8 +17,16 @@ namespace TroChoiLatHinh.ViewModel
         public IReadOnlyList<KeyValuePair<int, string>> CacCheDoLoc { get; } =
             new List<KeyValuePair<int, string>>
             {
-                new(0, "Tất cả chế độ"), new(2, "2 × 2"), new(3, "3 × 3"),
+                new(0, "Tất cả kích thước"), new(2, "2 × 2"), new(3, "3 × 3"),
                 new(4, "4 × 4"), new(5, "5 × 5"), new(6, "6 × 6")
+            };
+
+        public IReadOnlyList<KeyValuePair<string, string>> CacLoaiCheDoLoc { get; } =
+            new List<KeyValuePair<string, string>>
+            {
+                new("", "Tất cả luật chơi"),
+                new("classic", "🎮 Classic"),
+                new("time_attack", "⚡ Time Attack")
             };
 
         private string _tuKhoaLichSu = string.Empty;
@@ -45,12 +53,28 @@ namespace TroChoiLatHinh.ViewModel
             }
         }
 
+        private string _loaiCheDoLocLichSu = string.Empty;
+        public string LoaiCheDoLocLichSu
+        {
+            get => _loaiCheDoLocLichSu;
+            set
+            {
+                string chuan = value ?? string.Empty;
+                if (_loaiCheDoLocLichSu == chuan) return;
+                _loaiCheDoLocLichSu = chuan;
+                OnPropertyChanged();
+            }
+        }
+
         // Bộ lọc đã áp dụng thành công; CRUD và Làm mới dùng đúng bộ lọc này.
         private string _tuKhoaDaApDung = string.Empty;
         private int _cheDoDaApDung;
+        private string _loaiCheDoDaApDung = string.Empty;
         public string MoTaBoLocLichSu =>
             $"Đang hiển thị: {(_tuKhoaDaApDung.Length == 0 ? "mọi tên" : "tên chứa «" + _tuKhoaDaApDung + "»")} · " +
-            $"{(_cheDoDaApDung == 0 ? "tất cả chế độ" : $"{_cheDoDaApDung} × {_cheDoDaApDung}")} · {DanhSachKetQua.Count} kết quả (tối đa 50).";
+            $"{(_cheDoDaApDung == 0 ? "mọi kích thước" : $"{_cheDoDaApDung} × {_cheDoDaApDung}")} · " +
+            $"{(_loaiCheDoDaApDung == "time_attack" ? "Time Attack" : _loaiCheDoDaApDung == "classic" ? "Classic" : "mọi luật chơi")} · " +
+            $"{DanhSachKetQua.Count} kết quả (tối đa 50).";
 
         private bool _dangTaiLichSu;
         public bool DangTaiLichSu
@@ -137,40 +161,42 @@ namespace TroChoiLatHinh.ViewModel
         }
 
         // Chỉ thay danh sách sau khi SELECT thành công; khi lỗi giữ dữ liệu cũ.
-        private Task<int> NapLichSuAsync() => NapLichSuAsync(_tuKhoaDaApDung, _cheDoDaApDung);
+        private Task<int> NapLichSuAsync() => NapLichSuAsync(_tuKhoaDaApDung, _cheDoDaApDung, _loaiCheDoDaApDung);
 
-        private async Task<int> NapLichSuAsync(string tuKhoa, int cheDo)
+        private async Task<int> NapLichSuAsync(string tuKhoa, int cheDo, string loaiCheDo)
         {
-            var danhSach = await _khoKetQua.LayDanhSachKetQuaAsync(tuKhoa, cheDo);
+            var danhSach = await _khoKetQua.LayDanhSachKetQuaAsync(tuKhoa, cheDo, loaiCheDo);
             KetQuaDangChon = null;
             DanhSachKetQua.Clear();
             foreach (var item in danhSach) DanhSachKetQua.Add(item);
             _tuKhoaDaApDung = tuKhoa;
             _cheDoDaApDung = cheDo;
+            _loaiCheDoDaApDung = loaiCheDo;
             OnPropertyChanged(nameof(MoTaBoLocLichSu));
             return danhSach.Count;
         }
 
-        private Task LamMoiLichSuAsync() => TaiLichSuTheoBoLocAsync(_tuKhoaDaApDung, _cheDoDaApDung);
+        private Task LamMoiLichSuAsync() => TaiLichSuTheoBoLocAsync(_tuKhoaDaApDung, _cheDoDaApDung, _loaiCheDoDaApDung);
 
-        private Task TimKiemLichSuAsync() => TaiLichSuTheoBoLocAsync(TuKhoaLichSu.Trim(), CheDoLocLichSu);
+        private Task TimKiemLichSuAsync() => TaiLichSuTheoBoLocAsync(TuKhoaLichSu.Trim(), CheDoLocLichSu, LoaiCheDoLocLichSu);
 
         private async Task XoaBoLocLichSuAsync()
         {
             if (DangTaiLichSu) return;
             TuKhoaLichSu = string.Empty;
             CheDoLocLichSu = 0;
-            await TaiLichSuTheoBoLocAsync(string.Empty, 0);
+            LoaiCheDoLocLichSu = string.Empty;
+            await TaiLichSuTheoBoLocAsync(string.Empty, 0, string.Empty);
         }
 
-        private async Task TaiLichSuTheoBoLocAsync(string tuKhoa, int cheDo)
+        private async Task TaiLichSuTheoBoLocAsync(string tuKhoa, int cheDo, string loaiCheDo)
         {
             if (DangTaiLichSu) return;
             DangTaiLichSu = true;
             ThongBaoLichSu = "Đang tải lịch sử...";
             try
             {
-                int soLuong = await NapLichSuAsync(tuKhoa, cheDo);
+                int soLuong = await NapLichSuAsync(tuKhoa, cheDo, loaiCheDo);
                 ThongBaoLichSu = soLuong == 0 ? "Không tìm thấy kết quả phù hợp."
                     : $"Đã tải {soLuong} kết quả phù hợp gần nhất.";
             }
