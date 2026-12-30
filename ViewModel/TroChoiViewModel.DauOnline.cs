@@ -677,7 +677,7 @@ namespace TroChoiLatHinh.ViewModel
                 NhanBenPhai = "🤝 HÒA";
                 TenBenPhai = ten2; ThoiGianBenPhai = tg2; LuotBenPhai = luot2;
                 _coPhaoGiay1v1 = true;
-                _amThanh.Phat("chien-thang");
+                _amThanh.Phat("draw-1v1");
             }
             else if (slotThang == 1)
             {
