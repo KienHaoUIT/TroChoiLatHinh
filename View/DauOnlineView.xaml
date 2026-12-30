@@ -252,64 +252,141 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center">
                             <StackPanel>
-                                <!-- Banner nền chiến thắng 3D hiển thị tên người chiến thắng và điểm số -->
-                                <Border Height="250"
+                                <!-- Banner nền kết quả 1 vs 1 (VICTORY / DEFEAT / DRAW) hiển thị tên người chiến thắng và điểm số -->
+                                <Border Height="260"
                                         CornerRadius="18"
-                                        BorderBrush="#FACC15"
                                         BorderThickness="2"
                                         ClipToBounds="True"
                                         Margin="0,0,0,14">
-                                    <Border.Background>
-                                        <ImageBrush ImageSource="pack://application:,,,/TaiNguyen/HinhAnh/nen-chien-thang-1v1.png"
-                                                    Stretch="UniformToFill"
-                                                    AlignmentX="Center"
-                                                    AlignmentY="Center"/>
-                                    </Border.Background>
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="BorderBrush" Value="#FACC15"/>
+                                            <Setter Property="Background">
+                                                <Setter.Value>
+                                                    <ImageBrush ImageSource="pack://application:,,,/TaiNguyen/HinhAnh/nen-chien-thang-1v1.png"
+                                                                Stretch="UniformToFill"
+                                                                AlignmentX="Center"
+                                                                AlignmentY="Top"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="thua">
+                                                    <Setter Property="BorderBrush" Value="#94A3B8"/>
+                                                    <Setter Property="Background">
+                                                        <Setter.Value>
+                                                            <ImageBrush ImageSource="pack://application:,,,/TaiNguyen/HinhAnh/nen-that-bai-1v1.png"
+                                                                        Stretch="UniformToFill"
+                                                                        AlignmentX="Center"
+                                                                        AlignmentY="Top"/>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="hoa">
+                                                    <Setter Property="BorderBrush" Value="#38BDF8"/>
+                                                    <Setter Property="Background">
+                                                        <Setter.Value>
+                                                            <ImageBrush ImageSource="pack://application:,,,/TaiNguyen/HinhAnh/nen-hoa-1v1.png"
+                                                                        Stretch="UniformToFill"
+                                                                        AlignmentX="Center"
+                                                                        AlignmentY="Center"/>
+                                                        </Setter.Value>
+                                                    </Setter>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
                                     <Grid>
-                                        <!-- Nhãn huy hiệu VICTORY / DEFEAT / HÒA phủ gọn lên khung giữa dưới vương miện -->
-                                        <StackPanel HorizontalAlignment="Center"
-                                                    VerticalAlignment="Bottom"
-                                                    Margin="16,0,16,14">
-                                            <Border Background="#F20D1F7A"
-                                                    BorderBrush="#FDE047"
-                                                    BorderThickness="2"
-                                                    CornerRadius="15"
-                                                    Padding="22,4"
-                                                    HorizontalAlignment="Center"
-                                                    Margin="0,0,0,8">
-                                                <TextBlock Text="{Binding NhanHuyHieu1v1}"
-                                                           FontSize="16" FontWeight="ExtraBold"
-                                                           Foreground="#FFFBEB"
-                                                           HorizontalAlignment="Center"/>
-                                            </Border>
+                                        <!-- Chỉ hiện nhãn DRAW ở giữa khi Hòa (Thắng/Thua đã có sẵn chữ VICTORY/DEFEAT trên ảnh nền) -->
+                                        <Border Background="#E80C4A6E"
+                                                BorderBrush="#BAE6FD"
+                                                BorderThickness="2"
+                                                CornerRadius="16"
+                                                Padding="24,6"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                Margin="0,0,0,46">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="hoa">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding NhanHuyHieu1v1}"
+                                                       FontSize="18" FontWeight="ExtraBold"
+                                                       Foreground="#E0F2FE"
+                                                       HorizontalAlignment="Center"/>
+                                        </Border>
 
-                                            <!-- Khung hiển thị tên người thắng & điểm số nổi bật -->
-                                            <Border Background="#F21A0A3B"
-                                                    BorderBrush="#FACC15"
-                                                    BorderThickness="2"
-                                                    CornerRadius="16"
-                                                    Padding="28,10"
-                                                    MinWidth="270"
-                                                    HorizontalAlignment="Center">
-                                                <StackPanel HorizontalAlignment="Center">
-                                                    <TextBlock Text="{Binding TenNguoiThang1v1}"
-                                                               FontSize="21" FontWeight="Bold"
-                                                               Foreground="#FFFFFF"
-                                                               TextAlignment="Center"
-                                                               TextTrimming="CharacterEllipsis"
-                                                               MaxWidth="360"/>
+                                        <!-- Dải thông tin tên người thắng + điểm số đặt gọn ở đáy banner, không che chữ VICTORY/DEFEAT -->
+                                        <Border VerticalAlignment="Bottom"
+                                                BorderThickness="0,1.5,0,0"
+                                                Padding="18,10">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#DC120E05"/>
+                                                    <Setter Property="BorderBrush" Value="#FACC15"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="thua">
+                                                            <Setter Property="Background" Value="#DC0B1324"/>
+                                                            <Setter Property="BorderBrush" Value="#94A3B8"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="hoa">
+                                                            <Setter Property="Background" Value="#DC082032"/>
+                                                            <Setter Property="BorderBrush" Value="#38BDF8"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <DockPanel LastChildFill="True">
+                                                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" HorizontalAlignment="Right">
                                                     <TextBlock Text="{Binding DiemChienThang1v1}"
-                                                               FontSize="30" FontWeight="Black"
-                                                               Foreground="#FDE047"
-                                                               TextAlignment="Center"
-                                                               Margin="0,2,0,2"/>
+                                                               FontSize="22" FontWeight="Black"
+                                                               HorizontalAlignment="Right">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#FDE047"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="thua">
+                                                                        <Setter Property="Foreground" Value="#E2E8F0"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="hoa">
+                                                                        <Setter Property="Foreground" Value="#7DD3FC"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+
+                                                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                                                    <TextBlock Text="{Binding TenNguoiThang1v1}"
+                                                               FontSize="17" FontWeight="Bold"
+                                                               Foreground="#FFFFFF"
+                                                               TextTrimming="CharacterEllipsis"/>
                                                     <TextBlock Text="{Binding ThongSoChienThang1v1}"
                                                                FontSize="12.5" FontWeight="SemiBold"
-                                                               Foreground="#E9D5FF"
-                                                               TextAlignment="Center"/>
+                                                               Margin="0,2,0,0">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#FEF08A"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="thua">
+                                                                        <Setter Property="Foreground" Value="#CBD5E1"/>
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding TrangThaiKetQua1v1}" Value="hoa">
+                                                                        <Setter Property="Foreground" Value="#BAE6FD"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
                                                 </StackPanel>
-                                            </Border>
-                                        </StackPanel>
+                                            </DockPanel>
+                                        </Border>
                                     </Grid>
                                 </Border>
 
