@@ -31,6 +31,7 @@
     <Content Include="TaiNguyen\AmThanh\*.wav" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="TaiNguyen\AmThanh\*.wma" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="TaiNguyen\AmThanh\HieuUng\*.wav" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="TaiNguyen\AmThanh\HieuUng\*.mp3" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

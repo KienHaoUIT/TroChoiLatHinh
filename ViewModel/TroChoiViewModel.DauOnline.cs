@@ -43,6 +43,10 @@ namespace TroChoiLatHinh.ViewModel
 
         private string _tieuDeKetQua1v1 = string.Empty;
         private string _phuDeKetQua1v1 = string.Empty;
+        private string _nhanHuyHieu1v1 = "🏆 VICTORY";
+        private string _tenNguoiThang1v1 = string.Empty;
+        private string _diemChienThang1v1 = string.Empty;
+        private string _thongSoChienThang1v1 = string.Empty;
         private bool _coPhaoGiay1v1;
         private string _nhanBenTrai = string.Empty;
         private string _tenBenTrai = string.Empty;
@@ -180,6 +184,30 @@ namespace TroChoiLatHinh.ViewModel
         {
             get => _phuDeKetQua1v1;
             private set => SetProperty(ref _phuDeKetQua1v1, value);
+        }
+
+        public string NhanHuyHieu1v1
+        {
+            get => _nhanHuyHieu1v1;
+            private set => SetProperty(ref _nhanHuyHieu1v1, value);
+        }
+
+        public string TenNguoiThang1v1
+        {
+            get => _tenNguoiThang1v1;
+            private set => SetProperty(ref _tenNguoiThang1v1, value);
+        }
+
+        public string DiemChienThang1v1
+        {
+            get => _diemChienThang1v1;
+            private set => SetProperty(ref _diemChienThang1v1, value);
+        }
+
+        public string ThongSoChienThang1v1
+        {
+            get => _thongSoChienThang1v1;
+            private set => SetProperty(ref _thongSoChienThang1v1, value);
         }
 
         public bool HienPhaoGiay1v1 => _coPhaoGiay1v1 && BatHieuUngChuyenDong;
@@ -621,8 +649,19 @@ namespace TroChoiLatHinh.ViewModel
                 ? "Bạn đã bị xử thua do mất kết nối quá thời hạn."
                 : "Bạn đã thua trận này — thử phục thù ván mới nhé!";
 
+            int diem1 = phong.ThoiGianMs1.HasValue
+                ? DichVu.TinhDiem.Tinh(phong.SoLuot1, (int)Math.Round(phong.ThoiGianMs1.Value / 1000.0), 0, 0)
+                : 0;
+            int diem2 = phong.ThoiGianMs2.HasValue
+                ? DichVu.TinhDiem.Tinh(phong.SoLuot2, (int)Math.Round(phong.ThoiGianMs2.Value / 1000.0), 0, 0)
+                : 0;
+
             if (slotThang == 0)
             {
+                NhanHuyHieu1v1 = "🤝 HÒA NHAU";
+                TenNguoiThang1v1 = $"{ten1}  &  {ten2}";
+                DiemChienThang1v1 = $"{Math.Max(diem1, diem2):N0} ĐIỂM";
+                ThongSoChienThang1v1 = $"⏱ {tg1}  •  🔄 {luot1}";
                 TieuDeKetQua1v1 = "🤝 HÒA NHAU!";
                 PhuDeKetQua1v1 = "Hai bạn có cùng thời gian và số lượt lật!";
                 NhanBenTrai = "🤝 HÒA";
@@ -630,10 +669,16 @@ namespace TroChoiLatHinh.ViewModel
                 NhanBenPhai = "🤝 HÒA";
                 TenBenPhai = ten2; ThoiGianBenPhai = tg2; LuotBenPhai = luot2;
                 _coPhaoGiay1v1 = true;
-                _amThanh.Phat("chien-thang");
+                _amThanh.Phat("victory-1v1");
             }
             else if (slotThang == 1)
             {
+                NhanHuyHieu1v1 = toiThang ? "🏆 VICTORY" : "💔 DEFEAT";
+                TenNguoiThang1v1 = ten1.ToUpperInvariant();
+                DiemChienThang1v1 = phong.ThoiGianMs1.HasValue ? $"{diem1:N0} ĐIỂM" : "CHIẾN THẮNG";
+                ThongSoChienThang1v1 = phong.ThoiGianMs1.HasValue
+                    ? $"⏱ {tg1}  •  🔄 {luot1}"
+                    : (phong.MatKetNoi2 ? "Đối thủ mất kết nối" : "Đối thủ bỏ cuộc");
                 TieuDeKetQua1v1 = $"🏆 {ten1.ToUpperInvariant()} CHIẾN THẮNG!";
                 PhuDeKetQua1v1 = toiThang ? phuDeThang : phuDeThua;
                 NhanBenTrai = "🏆 WINNER";
@@ -641,10 +686,16 @@ namespace TroChoiLatHinh.ViewModel
                 NhanBenPhai = "LOSER";
                 TenBenPhai = ten2; ThoiGianBenPhai = tg2; LuotBenPhai = luot2;
                 _coPhaoGiay1v1 = toiThang;
-                if (toiThang) _amThanh.Phat("chien-thang");
+                if (toiThang) _amThanh.Phat("victory-1v1");
             }
             else
             {
+                NhanHuyHieu1v1 = toiThang ? "🏆 VICTORY" : "💔 DEFEAT";
+                TenNguoiThang1v1 = ten2.ToUpperInvariant();
+                DiemChienThang1v1 = phong.ThoiGianMs2.HasValue ? $"{diem2:N0} ĐIỂM" : "CHIẾN THẮNG";
+                ThongSoChienThang1v1 = phong.ThoiGianMs2.HasValue
+                    ? $"⏱ {tg2}  •  🔄 {luot2}"
+                    : (phong.MatKetNoi1 ? "Đối thủ mất kết nối" : "Đối thủ bỏ cuộc");
                 TieuDeKetQua1v1 = $"🏆 {ten2.ToUpperInvariant()} CHIẾN THẮNG!";
                 PhuDeKetQua1v1 = toiThang ? phuDeThang : phuDeThua;
                 NhanBenTrai = "🏆 WINNER";
@@ -652,7 +703,7 @@ namespace TroChoiLatHinh.ViewModel
                 NhanBenPhai = "LOSER";
                 TenBenPhai = ten1; ThoiGianBenPhai = tg1; LuotBenPhai = luot1;
                 _coPhaoGiay1v1 = toiThang;
-                if (toiThang) _amThanh.Phat("chien-thang");
+                if (toiThang) _amThanh.Phat("victory-1v1");
             }
 
             OnPropertyChanged(nameof(HienPhaoGiay1v1));

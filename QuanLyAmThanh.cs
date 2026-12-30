@@ -31,8 +31,10 @@ namespace TroChoiLatHinh
             if (!BatAmThanh || AmLuong <= 0) return;
             try
             {
-                string tep = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
-                    "TaiNguyen", "AmThanh", "HieuUng", tenTep + ".wav");
+                string thuMuc = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,
+                    "TaiNguyen", "AmThanh", "HieuUng");
+                string tep = Path.Combine(thuMuc, tenTep + ".wav");
+                if (!File.Exists(tep)) tep = Path.Combine(thuMuc, tenTep + ".mp3");
                 if (!File.Exists(tep)) return;
                 double amLuong = AmLuong;
                 _phat.Close();
