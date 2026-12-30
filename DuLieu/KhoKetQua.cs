@@ -20,8 +20,7 @@ namespace TroChoiLatHinh.DuLieu
                     (@TenNguoiChoi, @KichThuocBan, @LoaiCheDo, @SoLuotLat,
                      @ThoiGianChoi, @SoCapTimDuoc, @DiemSo, @NgayChoi);";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
 
             lenh.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = ketQua.TenNguoiChoi;
@@ -59,8 +58,7 @@ namespace TroChoiLatHinh.DuLieu
                 throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
 
             var danhSach = new List<KetQuaChoi>();
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@TuKhoa", NpgsqlDbType.Text).Value = tuKhoa;
             lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
@@ -102,8 +100,7 @@ namespace TroChoiLatHinh.DuLieu
                 LIMIT 10;";
 
             var danhSach = new List<HangXepHang>();
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@KichThuocBan", NpgsqlDbType.Integer).Value = kichThuocBan;
             lenh.Parameters.Add("@LoaiCheDo", NpgsqlDbType.Text).Value = loaiCheDo;
@@ -153,8 +150,7 @@ namespace TroChoiLatHinh.DuLieu
                 ORDER BY c.kich_thuoc_ban;";
 
             var danhSach = new List<ThongKeCheDo>();
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
 
             await using var doc = await lenh.ExecuteReaderAsync();
@@ -184,8 +180,7 @@ namespace TroChoiLatHinh.DuLieu
                 SET ten_nguoi_choi = @TenNguoiChoi
                 WHERE ma_ket_qua = @MaKetQua;";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@TenNguoiChoi", NpgsqlDbType.Text).Value = tenMoi;
             lenh.Parameters.Add("@MaKetQua", NpgsqlDbType.Integer).Value = maKetQua;
@@ -197,8 +192,7 @@ namespace TroChoiLatHinh.DuLieu
         {
             const string sql = "DELETE FROM public.ket_qua_choi WHERE ma_ket_qua = @MaKetQua;";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@MaKetQua", NpgsqlDbType.Integer).Value = maKetQua;
 

@@ -31,8 +31,7 @@ namespace TroChoiLatHinh.DuLieu
                 VALUES (@MaPhong, 1, @KichThuocBan, @SeedBan, @TenNguoi1, now())
                 RETURNING {CotPhong};";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
 
             for (int lan = 0; lan < 5; lan++)
             {
@@ -78,8 +77,7 @@ namespace TroChoiLatHinh.DuLieu
                   AND ten_nguoi_2 IS NULL
                 RETURNING {CotPhong};";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong;
             lenh.Parameters.Add("@TenNguoi2", NpgsqlDbType.Text).Value = tenNguoi2;
@@ -90,8 +88,7 @@ namespace TroChoiLatHinh.DuLieu
 
         public async Task<PhongDau?> LayPhongAsync(string maPhong)
         {
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await KiemTraHetHanMatKetNoiAsync(ketNoi, maPhong.Trim());
             return await DocPhongTheoMaAsync(ketNoi, maPhong.Trim());
         }
@@ -100,8 +97,7 @@ namespace TroChoiLatHinh.DuLieu
         public async Task<PhongDau?> NhipTimAsync(string maPhong, bool laNguoi1, int maLuot)
         {
             maPhong = maPhong.Trim();
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
 
             if (maLuot >= 1)
             {
@@ -127,8 +123,7 @@ namespace TroChoiLatHinh.DuLieu
                 ? "UPDATE public.phong_dau SET so_cap_1 = @SoCap, so_luot_1 = @SoLuot, nhip_tim_1 = now() WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi';"
                 : "UPDATE public.phong_dau SET so_cap_2 = @SoCap, so_luot_2 = @SoLuot, nhip_tim_2 = now() WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi';";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong.Trim();
             lenh.Parameters.Add("@MaLuot", NpgsqlDbType.Integer).Value = maLuot;
@@ -193,8 +188,7 @@ namespace TroChoiLatHinh.DuLieu
                     WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi'
                     RETURNING {CotPhong};";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong.Trim();
             lenh.Parameters.Add("@MaLuot", NpgsqlDbType.Integer).Value = maLuot;
@@ -236,8 +230,7 @@ namespace TroChoiLatHinh.DuLieu
                         nguoi_thua = CASE WHEN trang_thai = 'dang_choi' THEN ten_nguoi_2 ELSE nguoi_thua END
                     WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('dang_choi', 'ket_thuc');";
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
             lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong.Trim();
             lenh.Parameters.Add("@MaLuot", NpgsqlDbType.Integer).Value = maLuot;
@@ -256,8 +249,7 @@ namespace TroChoiLatHinh.DuLieu
             if (kichThuocBan is < 2 or > 6)
                 throw new ArgumentOutOfRangeException(nameof(kichThuocBan));
 
-            await using var ketNoi = _ketNoiDuLieu.TaoKetNoi();
-            await ketNoi.OpenAsync();
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var giaoDich = await ketNoi.BeginTransactionAsync();
 
             string sqlXacNhan = laNguoi1
