@@ -23,13 +23,15 @@
    - **Cơ chế Troll (`4×4` trở lên):** cứ mỗi **12 lá ghép đúng** (6 cặp), hệ thống tự chọn 4 thẻ đang úp, tráo đổi vị trí cho nhau và phát sáng viền tím cảnh báo trong `4s`.
    - **👑 Chế độ `6×6` Trùm cuối:** hiệu ứng lửa cháy quanh nút Time Attack ở trang chủ + Intro mở màn kịch tính; cặp thẻ đã ghép tự mờ biến mất khỏi bàn; lộ mặt sai chỉ `0.5s`; chỉ cộng giờ khi đạt **Combo (`+2.5s`)**; sai 2 lần liên tiếp bị phạt `-1s`, sai 4 lần liên tiếp bị tráo phạt 2 thẻ.
 3. **Đấu 1 vs 1 Online:**
-   - Tạo phòng (sinh mã 6 chữ số) hoặc nhập mã phòng để ghép cặp qua Supabase.
-   - Hai máy dùng chung `seed_ban` nên bố cục thẻ giống hệt nhau; đồng bộ số cặp đã tìm của đối thủ theo thời gian thực, xử lý thắng/thua/bỏ cuộc và hỗ trợ **Tái đấu** ngay trong phòng cũ.
+   - Tạo phòng (sinh mã 6 chữ số) hoặc nhập mã phòng để vào **phòng chờ** qua Supabase.
+   - **Đồng bộ Sẵn sàng 2 chiều:** cả Chủ phòng và Đối thủ đều phải bấm **Sẵn sàng** (`san_sang_1`, `san_sang_2`), sau đó hệ thống đếm ngược đồng bộ `2s` theo mốc thời gian máy chủ (`bat_dau_luc`) để hai máy mở bàn bài cùng một lúc.
+   - **Thắng / Thua tức thì (First-to-Finish):** hai máy dùng chung `seed_ban` nên bố cục thẻ giống hệt nhau; ai ghép xong toàn bộ cặp trước sẽ thắng ngay lập tức, bên còn lại tự dừng bàn chơi và chuyển thẳng sang màn hình **DEFEAT** (kèm huy hiệu `VICTORY` / `DEFEAT` / `DRAW` nền trong suốt và 3 âm thanh riêng).
+   - **Heartbeat chống treo phòng & Tái đấu 2 chiều:** tự xử thua nếu mất kết nối quá `25s`; hỗ trợ **Tái đấu** xác nhận từ cả hai phía và lưu lịch sử lượt cũ vào bảng `luot_dau_online`.
 
 ### ✨ Cơ chế phụ trợ & Quản lý dữ liệu
 - **Show sớm đầu ván:** mở toàn bộ thẻ đầu ván trước khi đồng hồ chạy (`3×3`: `0.5s` • `4×4`: `1s` • `5×5`: `1.5s` • `6×6`: `2s`; riêng Time Attack `6×6`: `1.5s`). Có thể bật/tắt trong Cài đặt.
 - **Combo liên tiếp:** ghép đúng từ 2 cặp liên tiếp trở lên nhận thưởng `+20` → `+100` điểm/cặp kèm thông báo hiệu ứng bật nảy.
-- **Lịch sử • Bảng xếp hạng • Thống kê • Cài đặt:** tra cứu/lọc/sửa/xóa 50 ván gần nhất, bảng vàng Top 10 mỗi chế độ (🥇🥈🥉), biểu đồ cột tự dựng bằng XAML và lưu cấu hình cá nhân ra JSON.
+- **Lịch sử • Bảng xếp hạng • Thống kê • Cài đặt:** tra cứu/lọc/sửa/xóa 50 ván gần nhất, bảng vàng Top 10 tách riêng theo **Classic / Time Attack** và kích thước bàn (🥇🥈🥉), biểu đồ cột tự dựng bằng XAML và lưu cấu hình cá nhân ra JSON.
 
 ---
 
@@ -52,7 +54,7 @@ flowchart TD
     VM --> DV["DichVu - Chia bài, Tính điểm, Tải ảnh"]
     VM --> DL["DuLieu (Npgsql async) - KhoKetQua, KhoPhongDau"]
     VM --> GD["GiaoDien và Âm thanh - Theme Sáng/Tối, Pháo giấy, Nhạc"]
-    DL --> DB[("Supabase PostgreSQL - ket_qua_choi, phong_dau")]
+    DL --> DB[("Supabase PostgreSQL - ket_qua_choi, phong_dau, luot_dau_online")]
 ```
 
 - **Phụ thuộc một chiều:** `View` chỉ giao tiếp với `ViewModel` qua `Binding` và `ICommand`, tuyệt đối không gọi trực tiếp cơ sở dữ liệu hay xử lý nghiệp vụ trong code-behind.
@@ -84,13 +86,13 @@ TroChoiLatHinh/
 ### 4.1. Thư mục gốc (Khởi động, cấu hình & kênh âm thanh)
 | File | Ý nghĩa & Nhiệm vụ |
 |---|---|
-| `TroChoiLatHinh.csproj` | Cấu hình project WPF `.NET 10`, khai báo gói `Npgsql 9.0.3`, nhúng `Resource` ảnh động vật và copy âm thanh / `appsettings.json` ra thư mục build. |
+| `TroChoiLatHinh.csproj` | Cấu hình project WPF `.NET 10`, khai báo gói `Npgsql 9.0.3`, nhúng `Resource` ảnh động vật và copy âm thanh / `appsettings.json` ra thư mục build (hỗ trợ đóng gói Windows Portable với `ExcludeFromSingleFile="true"`). |
 | `TroChoiLatHinh.sln` / `.slnx` | File Solution để mở toàn bộ dự án trong Visual Studio. |
 | `appsettings.json` | Chứa chuỗi kết nối mặc định tới Supabase PostgreSQL (`AnimalMemoryDB`). Hỗ trợ ghi đè bằng `appsettings.local.json` (đã `.gitignore`) cho từng máy cá nhân. |
 | `App.xaml` / `App.xaml.cs` | Điểm khởi chạy ứng dụng WPF; nạp từ điển tài nguyên dùng chung `TaiNguyen/MauGiaoDien.xaml` cho toàn app. |
 | `MainWindow.xaml` / `.xaml.cs` | Cửa sổ khung (Shell): khởi tạo `TroChoiViewModel` làm `DataContext`, xếp chồng 8 màn hình `UserControl`, tự co kích thước theo màn hình máy và bắt log chi tiết nếu có lỗi XAML. |
 | `QuanLyNhacNen.cs` | Kênh `MediaPlayer` phát nhạc nền ngẫu nhiên từ thư mục `TaiNguyen/AmThanh`, tự chuyển bài mới khi hết bài và điều chỉnh âm lượng độc lập. |
-| `QuanLyAmThanh.cs` | Kênh `MediaPlayer` riêng cho hiệu ứng âm thanh ngắn (`ghep-dung`, `ghep-sai`, `chien-thang`) để không làm ngắt nhạc nền đang phát. |
+| `QuanLyAmThanh.cs` | Kênh `MediaPlayer` riêng cho hiệu ứng âm thanh ngắn (`ghep-dung`, `ghep-sai`, `chien-thang`, `victory-1v1`, `defeat-1v1`, `draw-1v1`, hỗ trợ cả `.wav` và `.mp3`) để không làm ngắt nhạc nền đang phát. |
 
 ### 4.2. Thư mục `MoHinh/` (Model — Thực thể dữ liệu)
 Chứa các lớp dữ liệu biểu diễn đối tượng trong game và bản ghi từ cơ sở dữ liệu:
@@ -101,7 +103,7 @@ Chứa các lớp dữ liệu biểu diễn đối tượng trong game và bản
 | `KetQuaChoi.cs` | Một bản ghi kết quả ván chơi đơn / Time Attack lưu trong bảng `ket_qua_choi` (tên người chơi, kích thước bàn, số lượt, thời gian, số cặp, điểm số, ngày chơi). |
 | `HangXepHang.cs` | Kế thừa/mở rộng thông tin kết quả kèm thứ hạng hiển thị huy chương (`🥇 1`, `🥈 2`, `🥉 3`, `#4`...) cho màn hình Bảng xếp hạng. |
 | `ThongKeCheDo.cs` | Dữ liệu tổng hợp của từng kích thước bàn (số ván đã chơi, điểm cao nhất, điểm trung bình, thời gian trung bình, tỷ lệ chiều cao cột biểu đồ). |
-| `PhongDau.cs` | Thực thể ánh xạ một dòng trong bảng `phong_dau` cho chế độ 1 vs 1 Online (mã phòng, `seed_ban`, trạng thái phòng, tiến độ & thời gian hoàn thành của 2 người chơi, người thắng/thua). |
+| `PhongDau.cs` | Thực thể ánh xạ một dòng trong bảng `phong_dau` cho chế độ 1 vs 1 Online (mã phòng, `ma_luot`, `seed_ban`, trạng thái phòng, tiến độ & thời gian của 2 người chơi, `san_sang_1/2`, `san_sang_tai_dau_1/2`, `mat_ket_noi_1/2`, `cho_bat_dau_ms`, người thắng/thua). |
 | `CaiDatTroChoi.cs` | Mô hình cấu hình lưu xuống file JSON cục bộ (giao diện Sáng/Tối, bật/tắt & âm lượng nhạc nền/hiệu ứng, hiệu ứng chuyển động, Show sớm). |
 
 ### 4.3. Thư mục `DuLieu/` (Data Access Layer — Truy cập Supabase PostgreSQL)
@@ -109,9 +111,9 @@ Toàn bộ câu lệnh SQL đều tham số hóa (`NpgsqlParameter`) chống SQL
 
 | File | Ý nghĩa & Nhiệm vụ |
 |---|---|
-| `KetNoiDuLieu.cs` | Đọc và cache chuỗi kết nối một lần duy nhất (ưu tiên `appsettings.local.json` trước `appsettings.json`), cung cấp đối tượng `NpgsqlConnection`. |
+| `KetNoiDuLieu.cs` | Đọc và cache chuỗi kết nối một lần duy nhất (ưu tiên `appsettings.local.json` trước `appsettings.json`), cung cấp `NpgsqlConnection` và tự động bổ sung các cột/bảng mới (`DamBaoCauTrucBangAsync`) khi mở kết nối Supabase. |
 | `KhoKetQua.cs` | Thực hiện CRUD và truy vấn thống kê trên bảng `public.ket_qua_choi`: thêm kết quả mới, tìm kiếm & lọc 50 lịch sử gần nhất, sửa tên người chơi, xóa bản ghi, lấy Top 10 xếp hạng và tổng hợp thống kê 5 chế độ. |
-| `KhoPhongDau.cs` | Quản lý vòng đời phòng đấu 1 vs 1 trên bảng `public.phong_dau`: tạo phòng mã 6 số, vào phòng nguyên tử (tránh 2 khách vào cùng lúc), cập nhật tiến độ, chốt người thắng theo thời gian thực, xử lý bỏ cuộc và **Tái đấu** (`TaiDauAsync`). |
+| `KhoPhongDau.cs` | Quản lý vòng đời phòng đấu 1 vs 1 trên bảng `public.phong_dau`: tạo phòng mã 6 số, vào phòng chờ nguyên tử, đồng bộ sẵn sàng 2 người (`CapNhatSanSangAsync`) kèm mốc đếm ngược `bat_dau_luc`, chốt thắng/thua tức thì (`HoanThanhAsync`), heartbeat timeout, bỏ cuộc và tái đấu xác nhận 2 chiều (`TaiDauAsync`). |
 
 ### 4.4. Thư mục `DichVu/` (Services — Thuật toán & Nghiệp vụ thuần)
 Các lớp tĩnh tách biệt hoàn toàn khỏi giao diện WPF và SQL, dễ kiểm thử:
@@ -149,7 +151,7 @@ Mỗi màn hình là một `UserControl` độc lập (gồm cặp `.xaml` bố 
 | `TrangChuView.xaml` | Màn hình chính: nhập tên người chơi, chọn bàn `2×2` → `6×6`, vào 3 chế độ chơi (Chơi đơn, Time Attack có hiệu ứng lửa khi chọn `6×6`, Đấu 1 vs 1) và 4 mục quản lý. |
 | `TroChoiView.xaml` | Màn hình bàn chơi: 3 thẻ thông số (lượt lật, số cặp, đồng hồ), cảnh báo tráo thẻ, lưới bài `UniformGrid` tự co giãn, thông báo Show sớm / Combo / Intro `6×6`, màn che Tạm dừng và cột trạng thái bên phải. |
 | `KetQuaView.xaml` | Màn hình tổng kết sau ván đơn / Time Attack: cúp/biểu tượng kết quả, câu nhận xét vui theo tốc độ giải, thống kê chi tiết, pháo giấy khi thắng và nút Chơi lại. |
-| `DauOnlineView.xaml` | Màn hình Đấu 1 vs 1 gồm 3 bước: chọn bàn để tạo phòng hoặc nhập mã vào phòng → phòng chờ kèm nút sao chép mã → bảng so sánh kết quả trực diện & nút **Tái đấu**. |
+| `DauOnlineView.xaml` | Màn hình Đấu 1 vs 1 gồm 3 bước: chọn bàn để tạo phòng hoặc nhập mã vào phòng chờ → phòng chờ hiển thị trạng thái sẵn sàng 2 người, nút sao chép mã, nút **Sẵn sàng** & đếm ngược đồng bộ `2s` → banner kết quả `VICTORY` / `DEFEAT` / `DRAW`, so sánh trực diện & nút **Tái đấu**. |
 | `LichSuView.xaml` | Bảng `DataGrid` 50 ván gần nhất kèm ô tìm kiếm tên, `ComboBox` lọc kích thước bàn, khung sửa tên trực tiếp và nút xóa kết quả. |
 | `BangXepHangView.xaml` | Hiển thị Top 10 theo từng tab kích thước bàn, nổi bật màu Vàng / Bạc / Đồng cho 3 thứ hạng đầu. |
 | `ThongKeView.xaml` | 4 thẻ chỉ số tổng quan và biểu đồ cột trực quan so sánh số lượt chơi, điểm trung bình, điểm cao nhất giữa 5 chế độ. |
@@ -161,32 +163,45 @@ Mỗi màn hình là một `UserControl` độc lập (gồm cặp `.xaml` bố 
 | `GiaoDien/QuanLyGiaoDien.cs` | Chứa bảng mã màu song song **Sáng / Tối** (35 khóa màu `SolidColorBrush` đã `Freeze()`), cập nhật trực tiếp `Application.Current.Resources` để đổi theme mượt không cần khởi động lại. |
 | `GiaoDien/PhaoGiay.cs` | Control đồ họa nhẹ vẽ 36 mảnh pháo giấy rơi & xoay mượt trên màn hình chiến thắng (tái sử dụng `Brush` tĩnh để tối ưu bộ nhớ). |
 | `TaiNguyen/MauGiaoDien.xaml` | Từ điển giao diện trung tâm: bảng màu mặc định, style nút bấm, hiệu ứng lửa `NutTimeAttack`, template lá bài 3D `NutLaBai` (lật, nhún xanh, rung đỏ, viền vàng gợi ý, viền tím tráo chỗ, ẩn thẻ `6×6`), style `DataGrid`/`ComboBox` đồng bộ Dark Mode. |
-| `TaiNguyen/HinhAnh/` | Bộ 18 ảnh `.png` động vật sắc nét dùng cho tối đa 18 cặp trên bàn `6×6`. |
-| `TaiNguyen/AmThanh/` | 3 bản nhạc nền `.mp3` và thư mục con `HieuUng/` chứa 3 file `.wav` (`ghep-dung`, `ghep-sai`, `chien-thang`). |
-| `CoSoDuLieu/CoSoDuLieu.sql` | Script PostgreSQL khởi tạo 2 bảng `public.ket_qua_choi`, `public.phong_dau`, các chỉ mục (`INDEX`) tối ưu truy vấn và bật Row Level Security (`RLS`) trên Supabase. |
+| `TaiNguyen/HinhAnh/` | Bộ 18 ảnh `.png` động vật sắc nét dùng cho tối đa 18 cặp trên bàn `6×6` và 3 ảnh chữ huy hiệu 1 vs 1 nền trong suốt (`chu-victory-1v1.png`, `chu-defeat-1v1.png`, `chu-draw-1v1.png`). |
+| `TaiNguyen/AmThanh/` | 3 bản nhạc nền `.mp3` và thư mục con `HieuUng/` chứa 6 file hiệu ứng (`ghep-dung.wav`, `ghep-sai.wav`, `chien-thang.wav`, `victory-1v1.mp3`, `defeat-1v1.mp3`, `draw-1v1.wav`). |
+| `CoSoDuLieu/CoSoDuLieu.sql` | Script PostgreSQL khởi tạo/cập nhật 3 bảng `public.ket_qua_choi`, `public.phong_dau`, `public.luot_dau_online`, các chỉ mục (`INDEX`) tối ưu truy vấn và bật Row Level Security (`RLS`) trên Supabase. |
 
 ---
 
 ## 5. Thiết kế Cơ sở dữ liệu (Supabase PostgreSQL)
 
 1. **Bảng `public.ket_qua_choi`** — Lưu lịch sử các ván thắng (Chơi đơn & Time Attack):
-   - `ma_ket_qua` (`IDENTITY PK`), `ten_nguoi_choi`, `kich_thuoc_ban` (`2..6`), `so_luot_lat`, `thoi_gian_choi`, `so_cap_tim_duoc`, `diem_so`, `ngay_choi`.
+   - `ma_ket_qua` (`IDENTITY PK`), `ten_nguoi_choi`, `kich_thuoc_ban` (`2..6`), `loai_che_do` (`classic` / `time_attack`), `so_luot_lat`, `thoi_gian_choi`, `so_cap_tim_duoc`, `diem_so`, `ngay_choi`.
 2. **Bảng `public.phong_dau`** — Đồng bộ trận đấu 1 vs 1 Online:
-   - `ma_phong` (`6 ký tự PK`), `kich_thuoc_ban`, `seed_ban`, `trang_thai` (`cho` / `dang_choi` / `ket_thuc` / `huy`), thông tin tiến độ & thời gian mili-giây của `nguoi_1` và `nguoi_2`, `nguoi_thang`, `nguoi_thua`, `ngay_tao`.
+   - `ma_phong` (`6 ký tự PK`), `ma_luot`, `kich_thuoc_ban`, `seed_ban`, `trang_thai` (`cho` / `dang_choi` / `ket_thuc` / `huy`), thông tin tiến độ & thời gian mili-giây của `nguoi_1` và `nguoi_2`, `san_sang_1/2`, `san_sang_tai_dau_1/2`, `mat_ket_noi_1/2`, `nhip_tim_1/2`, `bat_dau_luc`, `nguoi_thang`, `nguoi_thua`, `ngay_tao`.
+3. **Bảng `public.luot_dau_online`** — Lưu lịch sử từng lượt đấu 1 vs 1 (không bị ghi đè khi tái đấu):
+   - Khóa chính tổng hợp `(ma_phong, ma_luot)` tham chiếu `public.phong_dau (ma_phong) ON DELETE CASCADE`, lưu toàn bộ kết quả lượt đấu, người thắng/thua và `ngay_ket_thuc`.
 
 ---
 
-## 6. Hướng dẫn cài đặt và chạy dự án (từ đầu cho người mới)
+## 6. Hướng dẫn chạy trò chơi (Windows 10 / 11)
 
-Dự án đã kết nối sẵn cơ sở dữ liệu đám mây **Supabase** trong `appsettings.json`, nên bạn **không cần cài đặt thêm SQL hay cấu hình database**. Chỉ cần làm lần lượt các bước sau trên máy **Windows 10 / 11**:
+Dự án đã kết nối sẵn cơ sở dữ liệu đám mây **Supabase** trong `appsettings.json`, nên người chơi **không cần cài SQL hay cấu hình database**.
 
-### Bước 1 — Cài đặt Git và .NET 10 SDK (chỉ làm 1 lần nếu máy chưa có)
+### Cách 1 — Chạy nhanh bằng bản Windows Portable (Khuyên dùng)
+Dành cho giảng viên và bạn bè muốn chơi ngay **không cần cài .NET 10 SDK hay Visual Studio**:
+
+1. **Giải nén toàn bộ** file `TroChoiLatHinh-Windows-Portable.zip` ra một thư mục riêng.
+   *(Không mở trực tiếp `.exe` bên trong cửa sổ `.zip`; giữ nguyên `appsettings.json` và thư mục `TaiNguyen/` nằm cạnh `TroChoiLatHinh.exe`.)*
+2. Nhấp đúp vào **`TroChoiLatHinh.exe`** để mở game và chơi ngay.
+3. Nếu Windows SmartScreen hiện cảnh báo *"Windows protected your PC"*: bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).
+4. Cần kết nối Internet để lưu Lịch sử, xem Bảng xếp hạng và chơi chế độ Đấu 1 vs 1 Online.
+
+### Cách 2 — Chạy từ mã nguồn (Git + .NET 10 SDK / Visual Studio)
+
+#### Bước 1 — Cài đặt Git và .NET 10 SDK (chỉ làm 1 lần nếu máy chưa có)
 1. **Cài Git:** tải bộ cài tại https://git-scm.com/downloads/win → mở file vừa tải và nhấn **Next** mặc định cho đến khi hoàn tất.
 2. **Cài .NET 10 SDK:** tải bản **Windows x64 Installer** tại https://dotnet.microsoft.com/download/dotnet/10.0 → mở lên và nhấn **Install**.
 
 *(Sau khi cài xong, nếu đang mở sẵn cửa sổ Terminal/PowerShell thì hãy tắt đi mở lại để Windows nhận lệnh `git` và `dotnet`.)*
 
-### Bước 2 — Mở PowerShell và tạo thư mục chứa dự án
+#### Bước 2 — Mở PowerShell và tạo thư mục chứa dự án
 1. Nhấn phím **Windows** trên bàn phím, gõ **`PowerShell`**, rồi nhấn **Enter**.
 2. Copy và dán 2 lệnh sau vào cửa sổ PowerShell (nhấn **Enter**) để tạo một thư mục mới ở ổ `C:\` và đi vào thư mục đó:
    ```powershell
@@ -195,14 +210,14 @@ Dự án đã kết nối sẵn cơ sở dữ liệu đám mây **Supabase** tro
    ```
    *(Lưu ý: nên đặt đường dẫn gọn, không dấu và không khoảng trắng như `C:\ProjectGame` để tránh lỗi đường dẫn trên dòng lệnh.)*
 
-### Bước 3 — Tải mã nguồn từ GitHub về máy (`git clone`)
+#### Bước 3 — Tải mã nguồn từ GitHub về máy (`git clone`)
 Chạy tiếp 2 lệnh sau để kéo toàn bộ dự án về và di chuyển vào bên trong thư mục mã nguồn:
 ```powershell
 git clone https://github.com/KienHaoUIT/TroChoiLatHinh.git
 cd TroChoiLatHinh
 ```
 
-### Bước 4 — Chạy trò chơi
+#### Bước 4 — Chạy trò chơi
 Chạy 2 lệnh dưới đây để tải thư viện cần thiết và mở game:
 ```powershell
 dotnet restore .\TroChoiLatHinh.csproj
@@ -211,3 +226,21 @@ dotnet run --project .\TroChoiLatHinh.csproj
 Chờ vài giây cho lần biên dịch đầu tiên, cửa sổ trò chơi **Animal Memory Game** sẽ tự động hiện lên!
 
 > **Mẹo (nếu máy bạn có cài Visual Studio 2022+):** sau khi xong **Bước 3**, bạn cũng có thể mở thư mục `C:\ProjectGame\TroChoiLatHinh`, nhấp đúp vào file `TroChoiLatHinh.sln` (hoặc `TroChoiLatHinh.slnx`) rồi nhấn phím **F5** để chạy game.
+
+---
+
+## 7. Tự đóng gói bản Windows Portable (`.exe` + `.zip`)
+
+Chạy các lệnh sau trong PowerShell tại thư mục gốc dự án để tạo bản phát hành độc lập (`win-x64`, self-contained `.NET 10`):
+
+```powershell
+dotnet publish TroChoiLatHinh.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
+  -o release\TroChoiLatHinh-Windows-Portable
+
+Compress-Archive -Path release\TroChoiLatHinh-Windows-Portable `
+  -DestinationPath release\TroChoiLatHinh-Windows-Portable.zip -CompressionLevel Optimal
+```
+
+Gói kết quả nằm tại `release\TroChoiLatHinh-Windows-Portable\` và `release\TroChoiLatHinh-Windows-Portable.zip` (thư mục `release/` đã được thêm vào `.gitignore` để không đẩy file nặng lên Git).
