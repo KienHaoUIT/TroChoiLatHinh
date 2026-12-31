@@ -15,6 +15,7 @@ namespace TroChoiLatHinh.MoHinh
         public int? ThoiGianMs1 { get; set; }
         public bool BoCuoc1 { get; set; }
         public bool MatKetNoi1 { get; set; }
+        public bool SanSang1 { get; set; }
         public bool SanSangTaiDau1 { get; set; }
 
         public string? TenNguoi2 { get; set; }
@@ -23,11 +24,13 @@ namespace TroChoiLatHinh.MoHinh
         public int? ThoiGianMs2 { get; set; }
         public bool BoCuoc2 { get; set; }
         public bool MatKetNoi2 { get; set; }
+        public bool SanSang2 { get; set; }
         public bool SanSangTaiDau2 { get; set; }
 
         public string? NguoiThang { get; set; }
         public string? NguoiThua { get; set; }
         public DateTime NgayTao { get; set; }
+        public int ChoBatDauMs { get; set; }
 
         // Trả về: 1 (người 1 thắng), 2 (người 2 thắng), 0 (hòa), -1 (chưa xong).
         public int XacDinhSlotThang()
@@ -35,6 +38,8 @@ namespace TroChoiLatHinh.MoHinh
             if (TrangThai != "ket_thuc") return -1;
             if (BoCuoc1 && !BoCuoc2) return 2;
             if (BoCuoc2 && !BoCuoc1) return 1;
+            if (ThoiGianMs1 is not null && ThoiGianMs2 is null) return 1;
+            if (ThoiGianMs2 is not null && ThoiGianMs1 is null) return 2;
             if (ThoiGianMs1 is null || ThoiGianMs2 is null) return 0;
             if (ThoiGianMs1.Value != ThoiGianMs2.Value)
                 return ThoiGianMs1.Value < ThoiGianMs2.Value ? 1 : 2;
@@ -47,7 +52,7 @@ namespace TroChoiLatHinh.MoHinh
         {
             if (matKetNoi) return "Mất kết nối";
             if (boCuoc) return "Bỏ cuộc";
-            if (thoiGianMs is null) return "Chưa xong";
+            if (thoiGianMs is null) return "Chưa hoàn thành";
             return $"{thoiGianMs.Value / 1000.0:0.00} giây";
         }
     }

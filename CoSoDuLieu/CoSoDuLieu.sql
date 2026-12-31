@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS public.phong_dau
     thoi_gian_ms_1 integer NULL,
     bo_cuoc_1 boolean NOT NULL DEFAULT false,
     mat_ket_noi_1 boolean NOT NULL DEFAULT false,
+    san_sang_1 boolean NOT NULL DEFAULT false,
     san_sang_tai_dau_1 boolean NOT NULL DEFAULT false,
     nhip_tim_1 timestamptz NULL,
     ten_nguoi_2 text NULL CHECK (ten_nguoi_2 IS NULL OR char_length(ten_nguoi_2) BETWEEN 1 AND 50),
@@ -48,16 +49,21 @@ CREATE TABLE IF NOT EXISTS public.phong_dau
     thoi_gian_ms_2 integer NULL,
     bo_cuoc_2 boolean NOT NULL DEFAULT false,
     mat_ket_noi_2 boolean NOT NULL DEFAULT false,
+    san_sang_2 boolean NOT NULL DEFAULT false,
     san_sang_tai_dau_2 boolean NOT NULL DEFAULT false,
     nhip_tim_2 timestamptz NULL,
     nguoi_thang text NULL,
     nguoi_thua text NULL,
+    bat_dau_luc timestamptz NULL,
     ngay_tao timestamptz NOT NULL DEFAULT now()
 );
 
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS ma_luot integer NOT NULL DEFAULT 1;
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS mat_ket_noi_1 boolean NOT NULL DEFAULT false;
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS mat_ket_noi_2 boolean NOT NULL DEFAULT false;
+ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_1 boolean NOT NULL DEFAULT false;
+ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_2 boolean NOT NULL DEFAULT false;
+ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS bat_dau_luc timestamptz NULL;
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_tai_dau_1 boolean NOT NULL DEFAULT false;
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_tai_dau_2 boolean NOT NULL DEFAULT false;
 ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS nhip_tim_1 timestamptz NULL;

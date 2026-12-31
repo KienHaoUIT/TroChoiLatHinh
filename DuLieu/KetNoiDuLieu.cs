@@ -40,6 +40,9 @@ namespace TroChoiLatHinh.DuLieu
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS ma_luot integer NOT NULL DEFAULT 1;
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS mat_ket_noi_1 boolean NOT NULL DEFAULT false;
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS mat_ket_noi_2 boolean NOT NULL DEFAULT false;
+                    ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_1 boolean NOT NULL DEFAULT false;
+                    ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_2 boolean NOT NULL DEFAULT false;
+                    ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS bat_dau_luc timestamptz NULL;
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_tai_dau_1 boolean NOT NULL DEFAULT false;
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS san_sang_tai_dau_2 boolean NOT NULL DEFAULT false;
                     ALTER TABLE public.phong_dau ADD COLUMN IF NOT EXISTS nhip_tim_1 timestamptz NULL;

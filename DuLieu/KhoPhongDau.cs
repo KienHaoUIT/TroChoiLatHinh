@@ -12,9 +12,14 @@ namespace TroChoiLatHinh.DuLieu
 
         private const string CotPhong = @"
             ma_phong, ma_luot, kich_thuoc_ban, seed_ban, trang_thai,
-            ten_nguoi_1, so_cap_1, so_luot_1, thoi_gian_ms_1, bo_cuoc_1, mat_ket_noi_1, san_sang_tai_dau_1,
-            ten_nguoi_2, so_cap_2, so_luot_2, thoi_gian_ms_2, bo_cuoc_2, mat_ket_noi_2, san_sang_tai_dau_2,
-            nguoi_thang, nguoi_thua, ngay_tao";
+            ten_nguoi_1, so_cap_1, so_luot_1, thoi_gian_ms_1, bo_cuoc_1, mat_ket_noi_1, san_sang_1, san_sang_tai_dau_1,
+            ten_nguoi_2, so_cap_2, so_luot_2, thoi_gian_ms_2, bo_cuoc_2, mat_ket_noi_2, san_sang_2, san_sang_tai_dau_2,
+            nguoi_thang, nguoi_thua, ngay_tao,
+            CASE
+                WHEN bat_dau_luc IS NOT NULL AND bat_dau_luc > now()
+                THEN LEAST(10000, FLOOR(EXTRACT(EPOCH FROM (bat_dau_luc - now())) * 1000)::integer)
+                ELSE 0
+            END AS cho_bat_dau_ms";
 
         private readonly KetNoiDuLieu _ketNoiDuLieu = new();
 
@@ -69,7 +74,10 @@ namespace TroChoiLatHinh.DuLieu
             string sql = $@"
                 UPDATE public.phong_dau
                 SET ten_nguoi_2 = @TenNguoi2,
-                    trang_thai = 'dang_choi',
+                    trang_thai = 'cho',
+                    san_sang_1 = false,
+                    san_sang_2 = false,
+                    bat_dau_luc = NULL,
                     nhip_tim_1 = COALESCE(nhip_tim_1, now()),
                     nhip_tim_2 = now()
                 WHERE ma_phong = @MaPhong
@@ -84,6 +92,52 @@ namespace TroChoiLatHinh.DuLieu
 
             await using var doc = await lenh.ExecuteReaderAsync();
             return await doc.ReadAsync() ? DocPhong(doc) : null;
+        }
+
+        // Cập nhật trạng thái sẵn sàng của một người chơi.
+        // Khi cả hai cùng sẵn sàng, chuyển phòng sang 'dang_choi' và đặt mốc đếm ngược đồng bộ 2 giây phía server.
+        public async Task<PhongDau?> CapNhatSanSangAsync(string maPhong, bool laNguoi1, int maLuot, bool sanSang)
+        {
+            maPhong = maPhong.Trim();
+            if (maLuot < 1) return null;
+
+            string sql = laNguoi1
+                ? $@"
+                    UPDATE public.phong_dau
+                    SET san_sang_1 = @SanSang,
+                        nhip_tim_1 = now(),
+                        trang_thai = CASE WHEN @SanSang AND san_sang_2 THEN 'dang_choi' ELSE 'cho' END,
+                        bat_dau_luc = CASE WHEN @SanSang AND san_sang_2 THEN now() + interval '2 seconds' ELSE NULL END,
+                        nhip_tim_2 = CASE WHEN @SanSang AND san_sang_2 THEN now() ELSE nhip_tim_2 END
+                    WHERE ma_phong = @MaPhong
+                      AND ma_luot = @MaLuot
+                      AND trang_thai = 'cho'
+                      AND ten_nguoi_2 IS NOT NULL
+                    RETURNING {CotPhong};"
+                : $@"
+                    UPDATE public.phong_dau
+                    SET san_sang_2 = @SanSang,
+                        nhip_tim_2 = now(),
+                        trang_thai = CASE WHEN @SanSang AND san_sang_1 THEN 'dang_choi' ELSE 'cho' END,
+                        bat_dau_luc = CASE WHEN @SanSang AND san_sang_1 THEN now() + interval '2 seconds' ELSE NULL END,
+                        nhip_tim_1 = CASE WHEN @SanSang AND san_sang_1 THEN now() ELSE nhip_tim_1 END
+                    WHERE ma_phong = @MaPhong
+                      AND ma_luot = @MaLuot
+                      AND trang_thai = 'cho'
+                      AND ten_nguoi_2 IS NOT NULL
+                    RETURNING {CotPhong};";
+
+            await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
+            await using var lenh = new NpgsqlCommand(sql, ketNoi);
+            lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong;
+            lenh.Parameters.Add("@MaLuot", NpgsqlDbType.Integer).Value = maLuot;
+            lenh.Parameters.Add("@SanSang", NpgsqlDbType.Boolean).Value = sanSang;
+
+            await using var doc = await lenh.ExecuteReaderAsync();
+            if (await doc.ReadAsync()) return DocPhong(doc);
+
+            await doc.DisposeAsync();
+            return await DocPhongTheoMaAsync(ketNoi, maPhong);
         }
 
         public async Task<PhongDau?> LayPhongAsync(string maPhong)
@@ -103,7 +157,7 @@ namespace TroChoiLatHinh.DuLieu
             {
                 string sqlNhipTim = laNguoi1
                     ? "UPDATE public.phong_dau SET nhip_tim_1 = now() WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('cho', 'dang_choi');"
-                    : "UPDATE public.phong_dau SET nhip_tim_2 = now() WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi';";
+                    : "UPDATE public.phong_dau SET nhip_tim_2 = now() WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('cho', 'dang_choi');";
 
                 await using var lenh = new NpgsqlCommand(sqlNhipTim, ketNoi);
                 lenh.Parameters.Add("@MaPhong", NpgsqlDbType.Text).Value = maPhong;
@@ -132,59 +186,31 @@ namespace TroChoiLatHinh.DuLieu
             await lenh.ExecuteNonQueryAsync();
         }
 
-        // Chốt thời gian về đích an toàn (idempotent): gửi lại khi rớt mạng không ghi đè thời gian đã chốt.
+        // Ai giải xong trước sẽ thắng ngay lập tức (nguyên tử): bên còn lại tự dừng và xử thua khi đồng bộ.
         public async Task<PhongDau?> HoanThanhAsync(
             string maPhong, bool laNguoi1, int maLuot, int soCap, int soLuot, int thoiGianMs)
         {
             string sql = laNguoi1
                 ? $@"
                     UPDATE public.phong_dau
-                    SET so_cap_1 = CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoCap ELSE so_cap_1 END,
-                        so_luot_1 = CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoLuot ELSE so_luot_1 END,
-                        thoi_gian_ms_1 = COALESCE(thoi_gian_ms_1, @ThoiGianMs),
+                    SET so_cap_1 = @SoCap,
+                        so_luot_1 = @SoLuot,
+                        thoi_gian_ms_1 = @ThoiGianMs,
                         nhip_tim_1 = now(),
-                        trang_thai = CASE WHEN thoi_gian_ms_2 IS NOT NULL THEN 'ket_thuc' ELSE trang_thai END,
-                        nguoi_thang = CASE
-                            WHEN thoi_gian_ms_2 IS NULL THEN nguoi_thang
-                            WHEN COALESCE(thoi_gian_ms_1, @ThoiGianMs) < thoi_gian_ms_2 THEN ten_nguoi_1
-                            WHEN COALESCE(thoi_gian_ms_1, @ThoiGianMs) > thoi_gian_ms_2 THEN ten_nguoi_2
-                            WHEN (CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoLuot ELSE so_luot_1 END) < so_luot_2 THEN ten_nguoi_1
-                            WHEN (CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoLuot ELSE so_luot_1 END) > so_luot_2 THEN ten_nguoi_2
-                            ELSE 'HOA'
-                        END,
-                        nguoi_thua = CASE
-                            WHEN thoi_gian_ms_2 IS NULL THEN nguoi_thua
-                            WHEN COALESCE(thoi_gian_ms_1, @ThoiGianMs) < thoi_gian_ms_2 THEN ten_nguoi_2
-                            WHEN COALESCE(thoi_gian_ms_1, @ThoiGianMs) > thoi_gian_ms_2 THEN ten_nguoi_1
-                            WHEN (CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoLuot ELSE so_luot_1 END) < so_luot_2 THEN ten_nguoi_2
-                            WHEN (CASE WHEN thoi_gian_ms_1 IS NULL THEN @SoLuot ELSE so_luot_1 END) > so_luot_2 THEN ten_nguoi_1
-                            ELSE 'HOA'
-                        END
+                        trang_thai = 'ket_thuc',
+                        nguoi_thang = ten_nguoi_1,
+                        nguoi_thua = ten_nguoi_2
                     WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi'
                     RETURNING {CotPhong};"
                 : $@"
                     UPDATE public.phong_dau
-                    SET so_cap_2 = CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoCap ELSE so_cap_2 END,
-                        so_luot_2 = CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoLuot ELSE so_luot_2 END,
-                        thoi_gian_ms_2 = COALESCE(thoi_gian_ms_2, @ThoiGianMs),
+                    SET so_cap_2 = @SoCap,
+                        so_luot_2 = @SoLuot,
+                        thoi_gian_ms_2 = @ThoiGianMs,
                         nhip_tim_2 = now(),
-                        trang_thai = CASE WHEN thoi_gian_ms_1 IS NOT NULL THEN 'ket_thuc' ELSE trang_thai END,
-                        nguoi_thang = CASE
-                            WHEN thoi_gian_ms_1 IS NULL THEN nguoi_thang
-                            WHEN COALESCE(thoi_gian_ms_2, @ThoiGianMs) < thoi_gian_ms_1 THEN ten_nguoi_2
-                            WHEN COALESCE(thoi_gian_ms_2, @ThoiGianMs) > thoi_gian_ms_1 THEN ten_nguoi_1
-                            WHEN (CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoLuot ELSE so_luot_2 END) < so_luot_1 THEN ten_nguoi_2
-                            WHEN (CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoLuot ELSE so_luot_2 END) > so_luot_1 THEN ten_nguoi_1
-                            ELSE 'HOA'
-                        END,
-                        nguoi_thua = CASE
-                            WHEN thoi_gian_ms_1 IS NULL THEN nguoi_thua
-                            WHEN COALESCE(thoi_gian_ms_2, @ThoiGianMs) < thoi_gian_ms_1 THEN ten_nguoi_1
-                            WHEN COALESCE(thoi_gian_ms_2, @ThoiGianMs) > thoi_gian_ms_1 THEN ten_nguoi_2
-                            WHEN (CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoLuot ELSE so_luot_2 END) < so_luot_1 THEN ten_nguoi_1
-                            WHEN (CASE WHEN thoi_gian_ms_2 IS NULL THEN @SoLuot ELSE so_luot_2 END) > so_luot_1 THEN ten_nguoi_2
-                            ELSE 'HOA'
-                        END
+                        trang_thai = 'ket_thuc',
+                        nguoi_thang = ten_nguoi_2,
+                        nguoi_thua = ten_nguoi_1
                     WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai = 'dang_choi'
                     RETURNING {CotPhong};";
 
@@ -212,6 +238,9 @@ namespace TroChoiLatHinh.DuLieu
                 ? @"
                     UPDATE public.phong_dau
                     SET bo_cuoc_1 = CASE WHEN trang_thai IN ('cho', 'dang_choi') THEN true ELSE bo_cuoc_1 END,
+                        san_sang_1 = CASE WHEN trang_thai = 'cho' THEN false ELSE san_sang_1 END,
+                        san_sang_2 = CASE WHEN trang_thai = 'cho' THEN false ELSE san_sang_2 END,
+                        bat_dau_luc = CASE WHEN trang_thai = 'cho' THEN NULL ELSE bat_dau_luc END,
                         san_sang_tai_dau_1 = false,
                         trang_thai = CASE
                             WHEN trang_thai = 'cho' THEN 'huy'
@@ -223,12 +252,17 @@ namespace TroChoiLatHinh.DuLieu
                     WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('cho', 'dang_choi', 'ket_thuc');"
                 : @"
                     UPDATE public.phong_dau
-                    SET bo_cuoc_2 = CASE WHEN trang_thai = 'dang_choi' THEN true ELSE bo_cuoc_2 END,
+                    SET ten_nguoi_2 = CASE WHEN trang_thai = 'cho' THEN NULL ELSE ten_nguoi_2 END,
+                        san_sang_1 = CASE WHEN trang_thai = 'cho' THEN false ELSE san_sang_1 END,
+                        san_sang_2 = CASE WHEN trang_thai = 'cho' THEN false ELSE san_sang_2 END,
+                        bat_dau_luc = CASE WHEN trang_thai = 'cho' THEN NULL ELSE bat_dau_luc END,
+                        nhip_tim_2 = CASE WHEN trang_thai = 'cho' THEN NULL ELSE nhip_tim_2 END,
+                        bo_cuoc_2 = CASE WHEN trang_thai = 'dang_choi' THEN true ELSE bo_cuoc_2 END,
                         san_sang_tai_dau_2 = false,
                         trang_thai = CASE WHEN trang_thai = 'dang_choi' THEN 'ket_thuc' ELSE trang_thai END,
                         nguoi_thang = CASE WHEN trang_thai = 'dang_choi' THEN ten_nguoi_1 ELSE nguoi_thang END,
                         nguoi_thua = CASE WHEN trang_thai = 'dang_choi' THEN ten_nguoi_2 ELSE nguoi_thua END
-                    WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('dang_choi', 'ket_thuc');";
+                    WHERE ma_phong = @MaPhong AND ma_luot = @MaLuot AND trang_thai IN ('cho', 'dang_choi', 'ket_thuc');";
 
             await using var ketNoi = await _ketNoiDuLieu.MoKetNoiAsync();
             await using var lenh = new NpgsqlCommand(sql, ketNoi);
@@ -322,6 +356,7 @@ namespace TroChoiLatHinh.DuLieu
                     thoi_gian_ms_1 = NULL,
                     bo_cuoc_1 = false,
                     mat_ket_noi_1 = false,
+                    san_sang_1 = true,
                     san_sang_tai_dau_1 = false,
                     nhip_tim_1 = now(),
                     so_cap_2 = 0,
@@ -329,10 +364,12 @@ namespace TroChoiLatHinh.DuLieu
                     thoi_gian_ms_2 = NULL,
                     bo_cuoc_2 = false,
                     mat_ket_noi_2 = false,
+                    san_sang_2 = true,
                     san_sang_tai_dau_2 = false,
                     nhip_tim_2 = now(),
                     nguoi_thang = NULL,
                     nguoi_thua = NULL,
+                    bat_dau_luc = now() + interval '2 seconds',
                     ngay_tao = now()
                 WHERE ma_phong = @MaPhong
                   AND ma_luot = @MaLuot
@@ -427,17 +464,20 @@ namespace TroChoiLatHinh.DuLieu
             ThoiGianMs1 = doc.IsDBNull(8) ? null : doc.GetInt32(8),
             BoCuoc1 = doc.GetBoolean(9),
             MatKetNoi1 = doc.GetBoolean(10),
-            SanSangTaiDau1 = doc.GetBoolean(11),
-            TenNguoi2 = doc.IsDBNull(12) ? null : doc.GetString(12),
-            SoCap2 = doc.GetInt32(13),
-            SoLuot2 = doc.GetInt32(14),
-            ThoiGianMs2 = doc.IsDBNull(15) ? null : doc.GetInt32(15),
-            BoCuoc2 = doc.GetBoolean(16),
-            MatKetNoi2 = doc.GetBoolean(17),
-            SanSangTaiDau2 = doc.GetBoolean(18),
-            NguoiThang = doc.IsDBNull(19) ? null : doc.GetString(19),
-            NguoiThua = doc.IsDBNull(20) ? null : doc.GetString(20),
-            NgayTao = doc.GetDateTime(21).ToLocalTime()
+            SanSang1 = doc.GetBoolean(11),
+            SanSangTaiDau1 = doc.GetBoolean(12),
+            TenNguoi2 = doc.IsDBNull(13) ? null : doc.GetString(13),
+            SoCap2 = doc.GetInt32(14),
+            SoLuot2 = doc.GetInt32(15),
+            ThoiGianMs2 = doc.IsDBNull(16) ? null : doc.GetInt32(16),
+            BoCuoc2 = doc.GetBoolean(17),
+            MatKetNoi2 = doc.GetBoolean(18),
+            SanSang2 = doc.GetBoolean(19),
+            SanSangTaiDau2 = doc.GetBoolean(20),
+            NguoiThang = doc.IsDBNull(21) ? null : doc.GetString(21),
+            NguoiThua = doc.IsDBNull(22) ? null : doc.GetString(22),
+            NgayTao = doc.GetDateTime(23).ToLocalTime(),
+            ChoBatDauMs = doc.GetInt32(24)
         };
     }
 }

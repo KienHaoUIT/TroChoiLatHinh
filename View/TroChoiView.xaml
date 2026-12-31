@@ -272,7 +272,7 @@
                                 </TextBlock>
                                 <TextBlock Text="{Binding TienDoDoiThuHienThi}" FontWeight="SemiBold"
                                            Foreground="{DynamicResource MauChu}" TextWrapping="Wrap" Margin="0,6,0,0"/>
-                                <TextBlock Text="Giải nhanh hơn đối thủ để thắng!"
+                                <TextBlock Text="Ai giải xong trước sẽ thắng ngay lập tức!"
                                            Style="{StaticResource MoTa}" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0"/>
                             </StackPanel>
                         </Border>

@@ -11,13 +11,23 @@ namespace TroChoiLatHinh.ViewModel
     {
         private readonly KhoPhongDau _khoPhongDau = new();
         private readonly DispatcherTimer _dongHoDauOnline = new();
+        private readonly DispatcherTimer _dongHoDemNguocBatDau = new();
 
         private bool _dangDauOnline;
         private bool _dangTaiDauOnline;
         private bool _dangDongBoOnline;
         private bool _laNguoi1;
-        private bool _daHoanThanh1v1;
-        private int _buocDauOnline; // 0: chọn phòng, 1: chờ đối thủ, 2: kết quả 1v1
+        private int _buocDauOnline; // 0: chọn phòng, 1: chờ đối thủ / sẵn sàng, 2: kết quả 1v1
+        private PhongDau? _phongChoBatDau;
+        private long _mocBatDauTranMs;
+        private bool _dangChoSanSang;
+        private bool _dangDemNguocBatDau;
+        private int _giayDemNguocBatDau;
+        private bool _daCoDoiThuTrongPhong;
+        private string _tenPhongNguoi1 = string.Empty;
+        private string _tenPhongNguoi2 = string.Empty;
+        private bool _sanSangNguoi1;
+        private bool _sanSangNguoi2;
 
         private sealed record KetQuaChoGuiOnline(
             string MaPhong, bool LaNguoi1, int MaLuot, int SoCap, int SoLuot, int ThoiGianMs);
@@ -61,6 +71,7 @@ namespace TroChoiLatHinh.ViewModel
         public LenhCoBan MoDauOnlineCommand { get; private set; } = null!;
         public LenhBatDongBo TaoPhongCommand { get; private set; } = null!;
         public LenhBatDongBo VaoPhongCommand { get; private set; } = null!;
+        public LenhBatDongBo SanSangCommand { get; private set; } = null!;
         public LenhCoBan SaoChepMaPhongCommand { get; private set; } = null!;
         public LenhBatDongBo RoiPhongCommand { get; private set; } = null!;
         public LenhCoBan DauLaiOnlineCommand { get; private set; } = null!;
@@ -69,6 +80,90 @@ namespace TroChoiLatHinh.ViewModel
         public bool CoTheTaiDau => !string.IsNullOrEmpty(_maPhongVuaDau);
         public bool DoiThuMoiTaiDau => _doiThuMoiTaiDau;
         public string NhanNutTaiDau => _doiThuMoiTaiDau ? "⚔  CHẤP NHẬN TÁI ĐẤU!" : "🔁  TÁI ĐẤU";
+
+        public bool DangChoSanSang
+        {
+            get => _dangChoSanSang;
+            private set
+            {
+                if (SetProperty(ref _dangChoSanSang, value))
+                    CapNhatTrangThaiSanSang();
+            }
+        }
+
+        public bool DangDemNguocBatDau
+        {
+            get => _dangDemNguocBatDau;
+            private set
+            {
+                if (SetProperty(ref _dangDemNguocBatDau, value))
+                {
+                    CapNhatTrangThaiSanSang();
+                    RoiPhongCommand?.CapNhatTrangThai();
+                }
+            }
+        }
+
+        public int GiayDemNguocBatDau
+        {
+            get => _giayDemNguocBatDau;
+            private set => SetProperty(ref _giayDemNguocBatDau, value);
+        }
+
+        public bool DaCoDoiThuTrongPhong
+        {
+            get => _daCoDoiThuTrongPhong;
+            private set
+            {
+                if (SetProperty(ref _daCoDoiThuTrongPhong, value))
+                    CapNhatTrangThaiSanSang();
+            }
+        }
+
+        public string TenPhongNguoi1
+        {
+            get => _tenPhongNguoi1;
+            private set => SetProperty(ref _tenPhongNguoi1, value);
+        }
+
+        public string TenPhongNguoi2
+        {
+            get => _tenPhongNguoi2;
+            private set => SetProperty(ref _tenPhongNguoi2, value);
+        }
+
+        public bool SanSangNguoi1
+        {
+            get => _sanSangNguoi1;
+            private set
+            {
+                if (SetProperty(ref _sanSangNguoi1, value))
+                    CapNhatTrangThaiSanSang();
+            }
+        }
+
+        public bool SanSangNguoi2
+        {
+            get => _sanSangNguoi2;
+            private set
+            {
+                if (SetProperty(ref _sanSangNguoi2, value))
+                    CapNhatTrangThaiSanSang();
+            }
+        }
+
+        public string NhanVaiTroNguoi1 => _laNguoi1 ? "👑 CHỦ PHÒNG (BẠN)" : "👑 CHỦ PHÒNG";
+        public string NhanVaiTroNguoi2 => !_laNguoi1 ? "⚔ ĐỐI THỦ (BẠN)" : "⚔ ĐỐI THỦ";
+        public string TrangThaiSanSangNguoi1 => SanSangNguoi1 ? "✅ ĐÃ SẴN SÀNG" : "⏳ CHƯA SẴN SÀNG";
+        public string TrangThaiSanSangNguoi2 => !DaCoDoiThuTrongPhong
+            ? "🔍 ĐANG CHỜ VÀO..."
+            : (SanSangNguoi2 ? "✅ ĐÃ SẴN SÀNG" : "⏳ CHƯA SẴN SÀNG");
+        public bool ToiDaSanSang => _laNguoi1 ? SanSangNguoi1 : SanSangNguoi2;
+        public bool HienNutSanSang => DangChoSanSang && !DangDemNguocBatDau;
+        public string NhanNutSanSang => !DaCoDoiThuTrongPhong
+            ? "⏳  ĐANG CHỜ ĐỐI THỦ..."
+            : (ToiDaSanSang ? "✖  HỦY SẴN SÀNG" : "✅  SẴN SÀNG");
+        public bool HienThanhTienDoCho => !DangChoSanSang || !DaCoDoiThuTrongPhong || DangDemNguocBatDau;
 
         public bool DangDauOnline
         {
@@ -231,9 +326,12 @@ namespace TroChoiLatHinh.ViewModel
 
         private void KhoiTaoDauOnline()
         {
-            // Hỏi trạng thái phòng mỗi 1 giây khi đang chờ hoặc đang thi đấu.
-            _dongHoDauOnline.Interval = TimeSpan.FromSeconds(1);
+            // Hỏi trạng thái phòng mỗi 600ms để đồng bộ sẵn sàng và dừng trận ngay khi có người thắng.
+            _dongHoDauOnline.Interval = TimeSpan.FromMilliseconds(600);
             _dongHoDauOnline.Tick += (_, _) => _ = DongBoPhongOnlineAsync();
+
+            _dongHoDemNguocBatDau.Interval = TimeSpan.FromMilliseconds(100);
+            _dongHoDemNguocBatDau.Tick += DongHoDemNguocBatDau_Tick;
 
             MoDauOnlineCommand = new LenhCoBan(
                 _ => MoManHinhDauOnline(),
@@ -249,13 +347,18 @@ namespace TroChoiLatHinh.ViewModel
                 _ => VaoPhongAsync(), BaoLoiLenh,
                 _ => !DangTaiDauOnline && MaPhongNhap.Trim().Length == 6);
 
+            SanSangCommand = new LenhBatDongBo(
+                _ => ChuyenTrangThaiSanSangAsync(), BaoLoiLenh,
+                _ => !DangTaiDauOnline && !DangDemNguocBatDau && DangChoSanSang
+                     && DaCoDoiThuTrongPhong && !string.IsNullOrEmpty(MaPhongHienTai));
+
             SaoChepMaPhongCommand = new LenhCoBan(
                 _ => SaoChepMaPhong(),
                 _ => !string.IsNullOrEmpty(MaPhongHienTai));
 
             RoiPhongCommand = new LenhBatDongBo(
                 _ => RoiPhongVeSanhAsync(), BaoLoiLenh,
-                _ => !DangTaiDauOnline);
+                _ => !DangTaiDauOnline && !DangDemNguocBatDau);
 
             DauLaiOnlineCommand = new LenhCoBan(_ => MoManHinhDauOnline());
 
@@ -264,6 +367,17 @@ namespace TroChoiLatHinh.ViewModel
                 _ => !DangTaiDauOnline
                      && !string.IsNullOrEmpty(_maPhongVuaDau)
                      && !string.IsNullOrWhiteSpace(TenNguoiChoi));
+        }
+
+        private void CapNhatTrangThaiSanSang()
+        {
+            OnPropertyChanged(nameof(TrangThaiSanSangNguoi1));
+            OnPropertyChanged(nameof(TrangThaiSanSangNguoi2));
+            OnPropertyChanged(nameof(ToiDaSanSang));
+            OnPropertyChanged(nameof(HienNutSanSang));
+            OnPropertyChanged(nameof(NhanNutSanSang));
+            OnPropertyChanged(nameof(HienThanhTienDoCho));
+            SanSangCommand?.CapNhatTrangThai();
         }
 
         private void CapNhatTrangThaiTaiDau()
@@ -287,6 +401,7 @@ namespace TroChoiLatHinh.ViewModel
             MoDauOnlineCommand?.CapNhatTrangThai();
             TaoPhongCommand?.CapNhatTrangThai();
             VaoPhongCommand?.CapNhatTrangThai();
+            SanSangCommand?.CapNhatTrangThai();
             RoiPhongCommand?.CapNhatTrangThai();
             TaiDauOnlineCommand?.CapNhatTrangThai();
             QuayLaiCommand?.CapNhatTrangThai();
@@ -315,22 +430,7 @@ namespace TroChoiLatHinh.ViewModel
             {
                 int seed = Random.Shared.Next(1, int.MaxValue);
                 var phong = await _khoPhongDau.TaoPhongAsync(TenNguoiChoi, KichThuocBan, seed);
-
-                _laNguoi1 = true;
-                _daHoanThanh1v1 = false;
-                _toiDaXacNhanTaiDau = false;
-                _ketQuaChoGui = null;
-                _soLanLoiMangLienTiep = 0;
-                _maLuotHienTai = phong.MaLuot;
-                MaPhongHienTai = phong.MaPhong;
-                TenDoiThu = string.Empty;
-                SoCapDoiThu = 0;
-                HienNutSaoChepMa = true;
-                TieuDeChoDoiThu = "ĐANG CHỜ ĐỐI THỦ VÀO PHÒNG...";
-                MoTaChoDoiThu = $"Chế độ {TenCheDo} • Chia sẻ mã phòng bên trên cho bạn bè để bắt đầu ngay.";
-                ThongBaoDauOnline = "Phòng đã sẵn sàng. Trận đấu tự bắt đầu ngay khi đối thủ vào phòng.";
-                DatBuocDauOnline(1);
-                _dongHoDauOnline.Start();
+                VaoPhongChoSanSang(phong, laNguoi1: true);
             }
             catch (Exception loi)
             {
@@ -360,8 +460,7 @@ namespace TroChoiLatHinh.ViewModel
                     return;
                 }
 
-                _laNguoi1 = false;
-                BatDauTran1v1(phong);
+                VaoPhongChoSanSang(phong, laNguoi1: false);
             }
             catch (Exception loi)
             {
@@ -370,15 +469,216 @@ namespace TroChoiLatHinh.ViewModel
             finally { DangTaiDauOnline = false; }
         }
 
+        private void VaoPhongChoSanSang(PhongDau phong, bool laNguoi1)
+        {
+            _laNguoi1 = laNguoi1;
+            _toiDaXacNhanTaiDau = false;
+            _ketQuaChoGui = null;
+            _soLanLoiMangLienTiep = 0;
+            _phongChoBatDau = null;
+            _dongHoDemNguocBatDau.Stop();
+
+            _maLuotHienTai = phong.MaLuot;
+            KichThuocBan = phong.KichThuocBan;
+            MaPhongHienTai = phong.MaPhong;
+            SoCapDoiThu = 0;
+            DangDemNguocBatDau = false;
+            DangChoSanSang = true;
+            HienNutSaoChepMa = true;
+            OnPropertyChanged(nameof(NhanVaiTroNguoi1));
+            OnPropertyChanged(nameof(NhanVaiTroNguoi2));
+
+            CapNhatThongTinPhongCho(phong, laLanDau: true);
+            DatBuocDauOnline(1);
+            _dongHoDauOnline.Start();
+        }
+
+        private void CapNhatThongTinPhongCho(PhongDau phong, bool laLanDau = false)
+        {
+            bool truocCoDoiThu = _daCoDoiThuTrongPhong;
+            bool coDoiThu = !string.IsNullOrWhiteSpace(phong.TenNguoi2);
+
+            TenPhongNguoi1 = phong.TenNguoi1;
+            TenPhongNguoi2 = coDoiThu ? phong.TenNguoi2! : "Đang chờ đối thủ vào phòng...";
+            TenDoiThu = _laNguoi1 ? (phong.TenNguoi2 ?? string.Empty) : phong.TenNguoi1;
+            DaCoDoiThuTrongPhong = coDoiThu;
+            SanSangNguoi1 = phong.SanSang1;
+            SanSangNguoi2 = phong.SanSang2;
+
+            if (!coDoiThu)
+            {
+                TieuDeChoDoiThu = "ĐANG CHỜ ĐỐI THỦ VÀO PHÒNG...";
+                MoTaChoDoiThu = $"Chế độ {TenCheDo} • Chia sẻ mã phòng bên trên cho bạn bè. Khi đủ 2 người, cả hai bấm Sẵn sàng để vào trận.";
+                if (!laLanDau && truocCoDoiThu)
+                {
+                    ThongBaoDauOnline = "Đối thủ vừa rời phòng chờ. Đang chờ đối thủ khác vào phòng...";
+                }
+                else if (laLanDau)
+                {
+                    ThongBaoDauOnline = "Phòng đã tạo. Trận đấu chỉ bắt đầu khi cả hai người cùng bấm Sẵn sàng.";
+                }
+            }
+            else
+            {
+                if (!laLanDau && !truocCoDoiThu)
+                {
+                    _amThanh.Phat("ghep-dung");
+                    ThongBaoDauOnline = $"🔥 {TenDoiThu} đã vào phòng! Cả hai bấm 'SẴN SÀNG' để bắt đầu đồng thời.";
+                }
+
+                bool doiThuDaSanSang = _laNguoi1 ? SanSangNguoi2 : SanSangNguoi1;
+                if (ToiDaSanSang)
+                {
+                    TieuDeChoDoiThu = "BẠN ĐÃ SẴN SÀNG! ĐANG CHỜ ĐỐI THỦ...";
+                    MoTaChoDoiThu = $"Chế độ {TenCheDo} • Trận đấu sẽ bắt đầu đồng thời ngay khi {TenDoiThu} bấm Sẵn sàng.";
+                    if (laLanDau)
+                        ThongBaoDauOnline = $"Đã sẵn sàng. Đang chờ {TenDoiThu} xác nhận...";
+                }
+                else if (doiThuDaSanSang)
+                {
+                    TieuDeChoDoiThu = $"{TenDoiThu.ToUpperInvariant()} ĐÃ SẴN SÀNG!";
+                    MoTaChoDoiThu = $"Chế độ {TenCheDo} • Bấm 'SẴN SÀNG' để cả hai cùng vào trận ngay!";
+                    if (laLanDau)
+                        ThongBaoDauOnline = $"{TenDoiThu} đang chờ bạn bấm Sẵn sàng để vào trận.";
+                }
+                else
+                {
+                    TieuDeChoDoiThu = "PHÒNG ĐÃ ĐỦ 2 NGƯỜI — BẤM SẴN SÀNG!";
+                    MoTaChoDoiThu = $"Chế độ {TenCheDo} • Cả hai người chơi bấm Sẵn sàng để bắt đầu đồng thời.";
+                    if (laLanDau)
+                        ThongBaoDauOnline = "Đã vào phòng chờ! Bấm 'SẴN SÀNG' khi bạn đã chuẩn bị xong.";
+                }
+            }
+
+            CapNhatTrangThaiSanSang();
+        }
+
+        private async Task ChuyenTrangThaiSanSangAsync()
+        {
+            if (DangTaiDauOnline || DangDemNguocBatDau || !DangChoSanSang
+                || !DaCoDoiThuTrongPhong || string.IsNullOrEmpty(MaPhongHienTai))
+                return;
+
+            bool sanSangMoi = !ToiDaSanSang;
+            DangTaiDauOnline = true;
+            ThongBaoDauOnline = sanSangMoi ? "Đang gửi trạng thái Sẵn sàng..." : "Đang hủy trạng thái Sẵn sàng...";
+            try
+            {
+                var phong = await _khoPhongDau.CapNhatSanSangAsync(
+                    MaPhongHienTai, _laNguoi1, _maLuotHienTai, sanSangMoi);
+
+                if (phong == null || phong.TrangThai == "huy")
+                {
+                    DungTrangThaiDauOnline();
+                    ThongBaoDauOnline = "Phòng đấu đã bị hủy hoặc chủ phòng đã rời đi.";
+                    DatBuocDauOnline(0);
+                    return;
+                }
+
+                if (phong.TrangThai == "dang_choi")
+                {
+                    BatDauHoacDemNguocTran1v1(phong);
+                }
+                else if (phong.TrangThai == "cho")
+                {
+                    CapNhatThongTinPhongCho(phong);
+                    if (string.IsNullOrWhiteSpace(phong.TenNguoi2))
+                    {
+                        ThongBaoDauOnline = "Đối thủ vừa rời phòng chờ. Đang chờ đối thủ khác vào phòng...";
+                    }
+                    else
+                    {
+                        ThongBaoDauOnline = sanSangMoi
+                            ? $"Bạn đã sẵn sàng! Đang chờ {TenDoiThu} bấm Sẵn sàng..."
+                            : "Bạn đã hủy Sẵn sàng.";
+                    }
+                }
+                else if (phong.TrangThai == "ket_thuc" && phong.MaLuot == _maLuotHienTai)
+                {
+                    HienKetQua1v1(phong);
+                }
+            }
+            catch (Exception loi)
+            {
+                ThongBaoDauOnline = "Không cập nhật được trạng thái sẵn sàng: " + loi.Message;
+            }
+            finally { DangTaiDauOnline = false; }
+        }
+
+        private void BatDauHoacDemNguocTran1v1(PhongDau phong)
+        {
+            DangChoSanSang = true;
+            DaCoDoiThuTrongPhong = true;
+            TenPhongNguoi1 = phong.TenNguoi1;
+            TenPhongNguoi2 = phong.TenNguoi2 ?? "Đối thủ";
+            SanSangNguoi1 = true;
+            SanSangNguoi2 = true;
+            MaPhongHienTai = phong.MaPhong;
+            _maLuotHienTai = phong.MaLuot;
+            KichThuocBan = phong.KichThuocBan;
+            _toiDaXacNhanTaiDau = false;
+            HienNutSaoChepMa = false;
+            OnPropertyChanged(nameof(NhanVaiTroNguoi1));
+            OnPropertyChanged(nameof(NhanVaiTroNguoi2));
+
+            if (phong.ChoBatDauMs <= 150)
+            {
+                BatDauTran1v1(phong);
+                return;
+            }
+
+            _dongHoDauOnline.Stop();
+            _phongChoBatDau = phong;
+            _mocBatDauTranMs = Environment.TickCount64 + phong.ChoBatDauMs;
+            DangDemNguocBatDau = true;
+            GiayDemNguocBatDau = Math.Max(1, (int)Math.Ceiling(phong.ChoBatDauMs / 1000.0));
+            TieuDeChoDoiThu = $"🚀 CẢ HAI ĐÃ SẴN SÀNG! VÀO TRẬN SAU {GiayDemNguocBatDau}s...";
+            MoTaChoDoiThu = $"Chế độ {TenCheDo} • Hai máy sẽ vào bàn bài cùng một thời điểm!";
+            ThongBaoDauOnline = "Đồng bộ bắt đầu trận đấu...";
+            ChuyenManHinh(ManHinh.DauOnline);
+            DatBuocDauOnline(1);
+            _dongHoDemNguocBatDau.Start();
+        }
+
+        private void DongHoDemNguocBatDau_Tick(object? sender, EventArgs e)
+        {
+            if (_daDong || !DangDemNguocBatDau || _phongChoBatDau == null)
+            {
+                _dongHoDemNguocBatDau.Stop();
+                return;
+            }
+
+            long conLaiMs = _mocBatDauTranMs - Environment.TickCount64;
+            if (conLaiMs <= 0)
+            {
+                _dongHoDemNguocBatDau.Stop();
+                var phong = _phongChoBatDau;
+                _phongChoBatDau = null;
+                DangDemNguocBatDau = false;
+                BatDauTran1v1(phong);
+                return;
+            }
+
+            int giayMoi = Math.Max(1, (int)Math.Ceiling(conLaiMs / 1000.0));
+            if (giayMoi != GiayDemNguocBatDau)
+            {
+                GiayDemNguocBatDau = giayMoi;
+                TieuDeChoDoiThu = $"🚀 CẢ HAI ĐÃ SẴN SÀNG! VÀO TRẬN SAU {giayMoi}s...";
+            }
+        }
+
         private void BatDauTran1v1(PhongDau phong)
         {
             _dongHo.Stop();
             _dongHoLatSai.Stop();
+            _dongHoDemNguocBatDau.Stop();
 
+            _phongChoBatDau = null;
+            DangDemNguocBatDau = false;
+            DangChoSanSang = false;
             _dangChoLatLai = false;
             _laBaiThuNhat = null;
             _laBaiThuHai = null;
-            _daHoanThanh1v1 = false;
             _toiDaXacNhanTaiDau = false;
             _ketQuaChoGui = null;
             _soLanLoiMangLienTiep = 0;
@@ -433,7 +733,6 @@ namespace TroChoiLatHinh.ViewModel
 
             _thoiGianHoanThanhMs = (int)Math.Max(1, _thoiGianHoatDong.ElapsedMilliseconds);
             _dangChoLatLai = true;
-            _daHoanThanh1v1 = true;
             _ketQuaChoGui = new KetQuaChoGuiOnline(
                 MaPhongHienTai, _laNguoi1, _maLuotHienTai, SoCapDaTim, SoLuotLat, _thoiGianHoanThanhMs);
             DangLuuKetQua = true;
@@ -441,9 +740,7 @@ namespace TroChoiLatHinh.ViewModel
 
             try
             {
-                if (BatHieuUngChuyenDong) await Task.Delay(520);
-                if (_daDong) return;
-
+                // Chốt thắng/thua lên Supabase ngay lập tức để không bị thiệt khi bật hiệu ứng lật bài.
                 var choGui = _ketQuaChoGui;
                 var phong = await _khoPhongDau.HoanThanhAsync(
                     choGui.MaPhong, choGui.LaNguoi1, choGui.MaLuot,
@@ -453,6 +750,10 @@ namespace TroChoiLatHinh.ViewModel
 
                 _ketQuaChoGui = null;
                 _soLanLoiMangLienTiep = 0;
+
+                if (BatHieuUngChuyenDong) await Task.Delay(350);
+                if (_daDong || !DangDauOnline) return;
+
                 ChuyenManHinh(ManHinh.DauOnline);
 
                 if (phong != null && phong.TrangThai == "ket_thuc")
@@ -466,7 +767,9 @@ namespace TroChoiLatHinh.ViewModel
             }
             catch (Exception loi)
             {
-                if (_daDong) return;
+                if (_daDong || !DangDauOnline) return;
+                DangChoSanSang = false;
+                DangDemNguocBatDau = false;
                 ChuyenManHinh(ManHinh.DauOnline);
                 HienNutSaoChepMa = false;
                 TieuDeChoDoiThu = "MẤT KẾT NỐI — ĐANG THỬ GỬI LẠI KẾT QUẢ...";
@@ -484,11 +787,13 @@ namespace TroChoiLatHinh.ViewModel
 
         private void HienManHinhChoSauHoanThanh()
         {
+            DangChoSanSang = false;
+            DangDemNguocBatDau = false;
             HienNutSaoChepMa = false;
             TieuDeChoDoiThu = "BẠN ĐÃ HOÀN THÀNH!";
             MoTaChoDoiThu = $"Thời gian của bạn: {PhongDau.DinhDangThoiGian(_thoiGianHoanThanhMs, false)} ({SoLuotLat} lượt). " +
-                            $"Đang chờ {TenDoiThu} ({SoCapDoiThu}/{SoCapCanTim} cặp)...";
-            ThongBaoDauOnline = "Kết quả sẽ tự động hiển thị ngay khi đối thủ hoàn thành (hoặc quá hạn mất kết nối).";
+                            "Đang đồng bộ kết quả trận đấu...";
+            ThongBaoDauOnline = "Đang chốt kết quả từ máy chủ...";
             DatBuocDauOnline(1);
             _dongHoDauOnline.Start();
         }
@@ -580,16 +885,23 @@ namespace TroChoiLatHinh.ViewModel
 
                 if (LaManHinhDauOnline && LaBuocChoDoiThu && !DangDauOnline)
                 {
+                    if (DangDemNguocBatDau) return;
+
                     if (_toiDaXacNhanTaiDau)
                     {
                         if (phong.MaLuot > _maLuotHienTai && phong.TrangThai == "dang_choi")
-                            BatDauTran1v1(phong);
+                            BatDauHoacDemNguocTran1v1(phong);
                         return;
                     }
 
+                    if (phong.TrangThai == "cho")
+                    {
+                        CapNhatThongTinPhongCho(phong);
+                        return;
+                    }
                     if (phong.TrangThai == "dang_choi")
                     {
-                        BatDauTran1v1(phong);
+                        BatDauHoacDemNguocTran1v1(phong);
                         return;
                     }
                     if (phong.TrangThai == "ket_thuc" && phong.MaLuot == _maLuotHienTai)
@@ -604,13 +916,7 @@ namespace TroChoiLatHinh.ViewModel
                     TenDoiThu = _laNguoi1 ? (phong.TenNguoi2 ?? "Đối thủ") : phong.TenNguoi1;
                     SoCapDoiThu = _laNguoi1 ? phong.SoCap2 : phong.SoCap1;
 
-                    if (_daHoanThanh1v1 && LaManHinhDauOnline && LaBuocChoDoiThu)
-                    {
-                        MoTaChoDoiThu = $"Thời gian của bạn: {PhongDau.DinhDangThoiGian(_thoiGianHoanThanhMs, false)} ({SoLuotLat} lượt). " +
-                                        $"Đang chờ {TenDoiThu} ({SoCapDoiThu}/{SoCapCanTim} cặp)...";
-                    }
-
-                    if (phong.TrangThai == "ket_thuc")
+                    if (phong.TrangThai == "ket_thuc" && !DangLuuKetQua)
                     {
                         HienKetQua1v1(phong);
                     }
@@ -631,30 +937,61 @@ namespace TroChoiLatHinh.ViewModel
 
         private void HienKetQua1v1(PhongDau phong)
         {
+            if (!DangDauOnline && LaManHinhDauOnline && LaBuocKetQua1v1
+                && _maPhongVuaDau == phong.MaPhong && _maLuotVuaDau == phong.MaLuot)
+                return;
+
             _dongHo.Stop();
             _dongHoLatSai.Stop();
             _dongHoDauOnline.Stop();
+            _dongHoDemNguocBatDau.Stop();
             _thoiGianHoatDong.Stop();
+            _phongChoBatDau = null;
+            DangDemNguocBatDau = false;
+            DangChoSanSang = false;
+            _dangChoLatLai = false;
+            _laBaiThuNhat = null;
+            _laBaiThuHai = null;
+            DatLaiHoTroChoi();
 
+            int tongCap = phong.KichThuocBan switch
+            {
+                2 => 2,
+                3 => 4,
+                4 => 8,
+                5 => 12,
+                6 => 18,
+                _ => 2
+            };
             int slotThang = phong.XacDinhSlotThang();
             string ten1 = phong.TenNguoi1;
             string ten2 = phong.TenNguoi2 ?? "Đối thủ";
             string tg1 = PhongDau.DinhDangThoiGian(phong.ThoiGianMs1, phong.BoCuoc1, phong.MatKetNoi1);
             string tg2 = PhongDau.DinhDangThoiGian(phong.ThoiGianMs2, phong.BoCuoc2, phong.MatKetNoi2);
-            string luot1 = $"{phong.SoLuot1} lượt";
-            string luot2 = $"{phong.SoLuot2} lượt";
+            string luot1 = phong.ThoiGianMs1 is null && !phong.BoCuoc1 && !phong.MatKetNoi1
+                ? $"{phong.SoCap1}/{tongCap} cặp • {phong.SoLuot1} lượt"
+                : $"{phong.SoLuot1} lượt";
+            string luot2 = phong.ThoiGianMs2 is null && !phong.BoCuoc2 && !phong.MatKetNoi2
+                ? $"{phong.SoCap2}/{tongCap} cặp • {phong.SoLuot2} lượt"
+                : $"{phong.SoLuot2} lượt";
 
             bool toiThang = (slotThang == 1 && _laNguoi1) || (slotThang == 2 && !_laNguoi1);
             bool doiThuBoCuoc = (_laNguoi1 && phong.BoCuoc2) || (!_laNguoi1 && phong.BoCuoc1);
             bool doiThuMatKetNoi = (_laNguoi1 && phong.MatKetNoi2) || (!_laNguoi1 && phong.MatKetNoi1);
             bool toiMatKetNoi = (_laNguoi1 && phong.MatKetNoi1) || (!_laNguoi1 && phong.MatKetNoi2);
+            bool toiBoCuoc = (_laNguoi1 && phong.BoCuoc1) || (!_laNguoi1 && phong.BoCuoc2);
+            string tenNguoiThang = slotThang == 1 ? ten1 : ten2;
 
             string phuDeThang = doiThuMatKetNoi
                 ? "Đối thủ đã mất kết nối quá thời hạn — bạn được xử thắng!"
-                : (doiThuBoCuoc ? "Đối thủ đã bỏ cuộc — bạn được xử thắng!" : "Chúc mừng, bạn đã giải nhanh hơn đối thủ!");
+                : (doiThuBoCuoc
+                    ? "Đối thủ đã bỏ cuộc — bạn được xử thắng!"
+                    : "Chúc mừng, bạn đã hoàn thành trước — trận đấu kết thúc ngay lập tức!");
             string phuDeThua = toiMatKetNoi
                 ? "Bạn đã bị xử thua do mất kết nối quá thời hạn."
-                : "Bạn đã thua trận này — thử phục thù ván mới nhé!";
+                : (toiBoCuoc
+                    ? "Bạn đã bỏ cuộc trận đấu này."
+                    : $"{tenNguoiThang} đã hoàn thành trước — ván đấu của bạn đã dừng và xử thua!");
 
             int diem1 = phong.ThoiGianMs1.HasValue
                 ? DichVu.TinhDiem.Tinh(phong.SoLuot1, (int)Math.Round(phong.ThoiGianMs1.Value / 1000.0), 0, 0)
@@ -772,7 +1109,7 @@ namespace TroChoiLatHinh.ViewModel
 
                 if (daBatDauLuotMoi)
                 {
-                    BatDauTran1v1(phong);
+                    BatDauHoacDemNguocTran1v1(phong);
                 }
                 else
                 {
@@ -780,7 +1117,8 @@ namespace TroChoiLatHinh.ViewModel
                     _maLuotVuaDau = 0;
                     _doiThuMoiTaiDau = false;
                     _toiDaXacNhanTaiDau = true;
-                    _daHoanThanh1v1 = false;
+                    DangChoSanSang = false;
+                    DangDemNguocBatDau = false;
                     _maLuotHienTai = phong.MaLuot;
                     KichThuocBan = phong.KichThuocBan;
                     MaPhongHienTai = phong.MaPhong;
@@ -819,9 +1157,9 @@ namespace TroChoiLatHinh.ViewModel
         private async Task RoiPhongVeSanhAsync()
         {
             if (DangTaiDauOnline) return;
-            if (!string.IsNullOrEmpty(MaPhongHienTai) && DangDauOnline && _daHoanThanh1v1)
+            if (_ketQuaChoGui != null)
             {
-                if (MessageBox.Show("Bạn đã hoàn thành nhưng đối thủ chưa xong. Rời phòng ngay sẽ bị xử thua, bạn chắc chắn chứ?",
+                if (MessageBox.Show("Kết quả của bạn đang chờ gửi lên máy chủ. Rời phòng ngay có thể làm mất kết quả, bạn chắc chắn chứ?",
                     "Xác nhận rời phòng", MessageBoxButton.YesNo, MessageBoxImage.Warning,
                     MessageBoxResult.No) != MessageBoxResult.Yes) return;
             }
@@ -858,8 +1196,9 @@ namespace TroChoiLatHinh.ViewModel
         private void DungTrangThaiDauOnline()
         {
             _dongHoDauOnline.Stop();
+            _dongHoDemNguocBatDau.Stop();
+            _phongChoBatDau = null;
             _dangDongBoOnline = false;
-            _daHoanThanh1v1 = false;
             _toiDaXacNhanTaiDau = false;
             _ketQuaChoGui = null;
             _soLanLoiMangLienTiep = 0;
@@ -870,6 +1209,13 @@ namespace TroChoiLatHinh.ViewModel
             _doiThuMoiTaiDau = false;
             TenDoiThu = string.Empty;
             SoCapDoiThu = 0;
+            DangDemNguocBatDau = false;
+            DangChoSanSang = false;
+            DaCoDoiThuTrongPhong = false;
+            SanSangNguoi1 = false;
+            SanSangNguoi2 = false;
+            TenPhongNguoi1 = string.Empty;
+            TenPhongNguoi2 = string.Empty;
             DangDauOnline = false;
             CapNhatTrangThaiTaiDau();
         }
